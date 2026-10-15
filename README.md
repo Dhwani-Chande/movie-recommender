@@ -1,6 +1,8 @@
 # CS 544 Group Project - Team 4
 
-Movie Recommendation System. CS 544 Machine Learning in Production, UIC, Fall 2026.
+Movie Recommendation System
+
+CS 544 Machine Learning in Production, UIC, Fall 2026.
 
 ## Team
 
@@ -65,5 +67,5 @@ https://github.com/mlip-cmu/s2024/blob/main/assignments/project.md
 
 ## Working here
 
-Everyone on the team has push access. Keep all project code, reports and infrastructure config in
-this repository, since milestone grading reads it.
+Everyone on the team has push access. Keep all project code, experiments and reports in this
+repository, since milestone grading reads it.
