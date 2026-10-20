@@ -72,6 +72,18 @@ is where your recommendation service has to listen.
 The DNS name `team04.cs544.cs.uic.edu` is still being set up and does not resolve yet, so use the IP
 address for now.
 
+### Model B artifact
+
+The trained Model B JSON is larger than GitHub's normal 100 MB file limit. Compress it before
+committing:
+
+```bash
+gzip -c models/model_b.json > models/model_b.json.gz
+```
+
+`service.py` accepts either `models/model_b.json` or the compressed `models/model_b.json.gz`
+artifact. The compressed artifact is the synchronized model copy used by the VM deployment.
+
 Full project description, including the later milestones:
 https://github.com/mlip-cmu/s2024/blob/main/assignments/project.md
 
