@@ -1,2 +1,5 @@
 data/
 .DS_Store
+models/model_b.json
+.venv/
+__pycache__/
