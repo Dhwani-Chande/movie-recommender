@@ -52,15 +52,25 @@ Serve an ordered, comma-separated list of up to 20 movie IDs, highest recommenda
 single line:
 
 ```
-GET http://<your-team-vm>:8082/recommend/<userid>
+GET http://131.193.32.34:8082/recommend/<userid>
 ```
 
 The grader waits at most **800ms** per request. When your answer parses, it comes back in your own
 Kafka topic as `<time>,<userid>,recommendation request <server>, status 200, result:
 <recommendations>, <responsetime>`.
 
-Team VMs are being provisioned by campus IT. Hostnames go in your Slack channel as soon as they
-exist; develop locally until then.
+## Your VM
+
+```
+ssh <NetID>@131.193.32.34
+```
+
+Ubuntu 24.04, 4 vCPU, 16 GB RAM, 50 GB disk. Log in with your NetID and password. Everyone on the
+team has sudo, so install what you need. The simulator calls port **8082** on this machine, so that
+is where your recommendation service has to listen.
+
+The DNS name `team04.cs544.cs.uic.edu` is still being set up and does not resolve yet, so use the IP
+address for now.
 
 Full project description, including the later milestones:
 https://github.com/mlip-cmu/s2024/blob/main/assignments/project.md
