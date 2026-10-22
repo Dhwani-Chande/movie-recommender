@@ -18,7 +18,7 @@ def open_csv(path: Path):
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--train", type=Path, default=Path("data/processed/train.csv"))
-    parser.add_argument("--output", type=Path, default=Path("models/model_b.json"))
+    parser.add_argument("--output", type=Path, default=Path("models/model_b/model_b.json"))
     parser.add_argument("--limit", type=int, default=20)
     args = parser.parse_args()
     if args.limit < 1:

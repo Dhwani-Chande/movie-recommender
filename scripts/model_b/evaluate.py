@@ -31,7 +31,7 @@ def main() -> None:
         help="Training watches used to exclude already-seen movies.",
     )
     parser.add_argument("--test", type=Path, default=Path("data/processed/test.csv"))
-    parser.add_argument("--model", type=Path, default=Path("models/model_b.json"))
+    parser.add_argument("--model", type=Path, default=Path("models/model_b/model_b.json"))
     args = parser.parse_args()
 
     model = json.loads(args.model.read_text())

@@ -1,0 +1,34 @@
+{
+  "model": "implicit_als",
+  "dataset": "movielog4_data_20261021.zip",
+  "training": {
+    "users": 201651,
+    "watch_pairs": 825283,
+    "ratings": 573362,
+    "factors": 32,
+    "iterations": 20,
+    "regularization": 0.1
+  },
+  "evaluation": {
+    "watch": {
+      "users_evaluated": 171973,
+      "hit_rate_at_20": 0.050153,
+      "macro_recall_at_20": 0.03821,
+      "macro_ndcg_at_20": 0.015265,
+      "catalog_coverage": 0.01057
+    },
+    "high_rating_4_or_5": {
+      "users_evaluated": 82664,
+      "hit_rate_at_20": 0.053107,
+      "macro_recall_at_20": 0.047237,
+      "macro_ndcg_at_20": 0.018319
+    }
+  },
+  "performance": {
+    "training_seconds": 22.943,
+    "pipeline_seconds": 241.339,
+    "ranking_p99_ms": 0.595,
+    "training_peak_memory_mib": 1098.2,
+    "serving_artifact_bytes": 11411423
+  }
+}

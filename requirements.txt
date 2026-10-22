@@ -1,1 +1,6 @@
 Flask>=3.0,<4
+gunicorn==26.2.0
+numpy==1.26.4
+scipy==1.13.1
+implicit==0.7.3
+threadpoolctl==3.6.0

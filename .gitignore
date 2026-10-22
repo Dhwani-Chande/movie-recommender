@@ -1,5 +1,13 @@
-data/
+/data/
+/deploy/
 .DS_Store
-models/model_b.json
+/models/model_b/*.json
 .venv/
 __pycache__/
+.coverage
+htmlcov/
+.venv-c/
+/models/model_c/**/*.npz
+/models/model_c/**/mapping.json.gz
+/results/coverage/
+/results/kafka/raw/

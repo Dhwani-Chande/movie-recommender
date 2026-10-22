@@ -78,10 +78,10 @@ The trained Model B JSON is larger than GitHub's normal 100 MB file limit. Compr
 committing:
 
 ```bash
-gzip -c models/model_b.json > models/model_b.json.gz
+gzip -c models/model_b/model_b.json > models/model_b/model_b.json.gz
 ```
 
-`service.py` accepts either `models/model_b.json` or the compressed `models/model_b.json.gz`
+`service.py` accepts either `models/model_b/model_b.json` or the compressed `models/model_b/model_b.json.gz`
 artifact. The compressed artifact is the synchronized model copy used by the VM deployment.
 
 ### Shared Model B evaluation
@@ -94,14 +94,24 @@ are located at `~/project-team04/data/split/`.
 ```bash
 cd ~/project-team04
 source .venv/bin/activate
-python scripts/train_model_b.py \
+python -m scripts.model_b.train \
   --train data/split/train_watches.csv.gz \
-  --output models/model_b.json
-python scripts/evaluate_model_b.py \
+  --output models/model_b/model_b.json
+python -m scripts.model_b.evaluate \
   --train data/split/train_watches.csv.gz \
   --test data/split/test_watches.csv.gz \
-  --model models/model_b.json
+  --model models/model_b/model_b.json
 ```
+
+### Model C
+
+Implicit ALS trained on 201,651 users using watches, ratings, recency, and
+engagement. The full model uses 32 factors and 20 iterations.
+
+- Code: [`scripts/model_c/`](scripts/model_c/).
+- Serving model: `models/model_c/featured-als-full-v1/model_c.json.gz`.
+- [Results](results/model_c/metrics.json): Hit Rate@20 **5.02%**, macro Recall@20 **3.82%**, NDCG@20 **0.015265**.
+- [Training and evaluation commands](docs/models/model_c.md). Install `requirements.txt` with Python 3.11 or 3.12.
 
 Full project description, including the later milestones:
 https://github.com/mlip-cmu/s2024/blob/main/assignments/project.md

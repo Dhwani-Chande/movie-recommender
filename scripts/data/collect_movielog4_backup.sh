@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-# Consume only new events. The Kafka topic has seven-day retention, so start this
-# collector as soon as the tunnel is available and keep the raw files unchanged.
+# Persist Kafka events to timestamped raw files.
 BROKER="${KAFKA_BROKER:-localhost:9092}"
 TOPIC="${KAFKA_TOPIC:-movielog4}"
 OUTPUT_DIR="${KAFKA_OUTPUT_DIR:-data/raw}"
