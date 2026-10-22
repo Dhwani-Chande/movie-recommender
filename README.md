@@ -84,6 +84,25 @@ gzip -c models/model_b.json > models/model_b.json.gz
 `service.py` accepts either `models/model_b.json` or the compressed `models/model_b.json.gz`
 artifact. The compressed artifact is the synchronized model copy used by the VM deployment.
 
+### Shared Model B evaluation
+
+Use Sravya's shared `data/split/` files for comparison with Model A. The evaluator computes
+macro-averaged recall@20: it counts each user's unique test movies once, excludes movies already
+seen by that user in training, and gives every evaluated user equal weight. On the VM, the files
+are located at `~/project-team04/data/split/`.
+
+```bash
+cd ~/project-team04
+source .venv/bin/activate
+python scripts/train_model_b.py \
+  --train data/split/train_watches.csv.gz \
+  --output models/model_b.json
+python scripts/evaluate_model_b.py \
+  --train data/split/train_watches.csv.gz \
+  --test data/split/test_watches.csv.gz \
+  --model models/model_b.json
+```
+
 Full project description, including the later milestones:
 https://github.com/mlip-cmu/s2024/blob/main/assignments/project.md
 
