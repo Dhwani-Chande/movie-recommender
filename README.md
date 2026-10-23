@@ -72,6 +72,18 @@ is where your recommendation service has to listen.
 The DNS name `team04.cs544.cs.uic.edu` is still being set up and does not resolve yet, so use the IP
 address for now.
 
+### Model A: Popularity + BM25 Hybrid
+
+Hybrid recommender combining 75% movie popularity and 25% BM25 Item-KNN.
+Trained on 825,283 watch interactions from 201,651 users.
+
+- Code: [`scripts/model_a/`](scripts/model_a/).
+- Serving model: `models/model_a/model_a.json.gz`.
+- [Results](results/model_a/metrics.json): Macro Recall@20 **6.93%**, training time **69.67s**, mean inference latency **0.1987ms**, model size **1.48 MiB**.
+- [Training, evaluation, and benchmark details](docs/models/model_a.md).
+
+Inference latency was measured on the UIC VM using Flask's test client.
+
 ### Model B artifact
 
 The trained Model B JSON is larger than GitHub's normal 100 MB file limit. Compress it before
