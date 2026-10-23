@@ -1,0 +1,61 @@
+
+{
+  "model": "popularity-bm25-hybrid",
+  "dataset": "movielog4_data_20261021",
+  "training": {
+    "users": 201651,
+    "watch_pairs": 825283,
+    "movies": 26714,
+    "popularity_weight": 0.75,
+    "bm25_weight": 0.25,
+    "bm25_neighbors": 100,
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75
+  },
+  "validation": {
+    "users_evaluated": 147346,
+    "relevant_user_movies": 218123,
+    "popularity_macro_recall_at_20": 0.068015,
+    "hybrid_macro_recall_at_20": 0.068028,
+    "hybrid_micro_recall_at_20": 0.068053,
+    "hybrid_hits": 14844
+  },
+  "evaluation": {
+    "users_evaluated": 171973,
+    "relevant_user_movies": 228987,
+    "hits": 15774,
+    "macro_recall_at_20": 0.069330,
+    "micro_recall_at_20": 0.068886
+  },
+  "performance": {
+    "training_and_export_seconds_mac": 32.62,
+    "training_and_export_seconds_vm": 69.67,
+    "serving_artifact_bytes": 1548859,
+    "serving_artifact_mib": 1.4771,
+    "mac_inference": {
+      "environment": "MacBook Pro, Flask test client",
+      "requests": 10000,
+      "mean_latency_ms": 0.1071,
+      "median_latency_ms": 0.0863,
+      "p95_latency_ms": 0.1113,
+      "p99_latency_ms": 0.3263,
+      "throughput_requests_per_second": 9303.86
+    },
+    "vm_inference": {
+      "environment": "UIC VM, Flask test client",
+      "requests": 10000,
+      "mean_latency_ms": 0.1987,
+      "median_latency_ms": 0.1763,
+      "p95_latency_ms": 0.2062,
+      "p99_latency_ms": 0.2934,
+      "throughput_requests_per_second": 5014.67
+    }
+  },
+  "personalization_sample": {
+    "users_tested": 1000,
+    "distinct_recommendation_lists": 128,
+    "users_receiving_most_common_list": 701,
+    "users_receiving_different_list": 299,
+    "different_list_fraction": 0.299
+  }
+}
