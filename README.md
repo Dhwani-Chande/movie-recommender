@@ -72,61 +72,25 @@ is where your recommendation service has to listen.
 The DNS name `team04.cs544.cs.uic.edu` is still being set up and does not resolve yet, so use the IP
 address for now.
 
-### Model A: Popularity + BM25 Hybrid
+### What Milestone 1 is graded on
 
-Hybrid recommender combining 75% movie popularity and 25% BM25 Item-KNN.
-Trained on 825,283 watch interactions from 201,651 users.
-
-- Code: [`scripts/model_a/`](scripts/model_a/).
-- Serving model: `models/model_a/model_a.json.gz`.
-- [Results](results/model_a/metrics.json): Macro Recall@20 **6.93%**, training time **69.67s**, mean inference latency **0.1987ms**, model size **1.48 MiB**.
-- [Training, evaluation, and benchmark details](docs/models/model_a.md).
-
-Inference latency was measured on the UIC VM using Flask's test client.
-
-### Model B artifact
-
-The trained Model B JSON is larger than GitHub's normal 100 MB file limit. Compress it before
-committing:
-
-```bash
-gzip -c models/model_b/model_b.json > models/model_b/model_b.json.gz
-```
-
-`service.py` accepts either `models/model_b/model_b.json` or the compressed `models/model_b/model_b.json.gz`
-artifact. The compressed artifact is the synchronized model copy used by the VM deployment.
-
-### Shared Model B evaluation
-
-Use Sravya's shared `data/split/` files for comparison with Model A. The evaluator computes
-macro-averaged recall@20: it counts each user's unique test movies once, excludes movies already
-seen by that user in training, and gives every evaluated user equal weight. On the VM, the files
-are located at `~/project-team04/data/split/`.
-
-```bash
-cd ~/project-team04
-source .venv/bin/activate
-python -m scripts.model_b.train \
-  --train data/split/train_watches.csv.gz \
-  --output models/model_b/model_b.json
-python -m scripts.model_b.evaluate \
-  --train data/split/train_watches.csv.gz \
-  --test data/split/test_watches.csv.gz \
-  --model models/model_b/model_b.json
-```
-
-### Model C
-
-Implicit ALS trained on 201,651 users using watches, ratings, recency, and
-engagement. The full model uses 32 factors and 20 iterations.
-
-- Code: [`scripts/model_c/`](scripts/model_c/).
-- Serving model: `models/model_c/featured-als-full-v1/model_c.json.gz`.
-- [Results](results/model_c/metrics.json): Hit Rate@20 **5.02%**, macro Recall@20 **3.82%**, NDCG@20 **0.015265**.
-- [Training and evaluation commands](docs/models/model_c.md). Install `requirements.txt` with Python 3.11 or 3.12.
-
-Full project description, including the later milestones:
+The full specification is here, and these points come straight from it:
 https://github.com/mlip-cmu/s2024/blob/main/assignments/project.md
+
+Two of them catch teams out every year, so plan for them now:
+
+- **At least 2,000 successful requests** in the 24 hours before or after you submit. Successful means
+  a well-formed answer inside the time limit, counted from the `status 200` lines in your own topic.
+  A service that only goes up the night before will not clear this.
+- **At least 10% of answers must be personalized**, meaning not the same list for every user. Returning
+  one popularity ranking to everybody scores zero on that line even though every request returns 200.
+
+The report also needs a comparison of **two different models** across four qualities, accuracy,
+training cost, inference cost, and model size, each defined as metric, data, and operationalization,
+with an argument for which one you would put in production.
+
+Keep **meeting notes** from the start. The notes have to say who was doing what, by when. Notes
+without a due date on each task lose the full 10 points for that section, however well written.
 
 ## Working here
 
