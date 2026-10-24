@@ -323,3 +323,37 @@ Possible future improvements include:
 Future experiments should use a separate validation set to reduce the risk of overfitting model choices to the final test data.
 
 Overall, Model A provides a working hybrid recommendation system with reproducible offline evaluation, low inference latency, and a relatively small serving artifact. The experiments also demonstrate the challenges of personalization when user interaction histories are sparse.
+
+## October 23 Dataset Update
+
+Model A was retrained using the October 23 MovieLog4 snapshot containing
+1,116,128 training watch interactions from 227,198 users and 26,779 movies.
+
+Additional validation experiments compared fixed popularity/BM25 weights,
+adaptive hybrid weighting based on user history, and BM25 reranking.
+Popularity-only achieved the highest validation Macro Recall@20 (0.067838).
+The fixed 75/25 hybrid achieved 0.067775, while the adaptive hybrid
+matched popularity-only. BM25 reranking did not improve validation recall.
+
+The final 75% popularity + 25% BM25 hybrid was evaluated on the October 23
+held-out test set.
+
+| Metric | Result |
+|---|---:|
+| Evaluated users | 198,405 |
+| Correct recommendations | 20,764 |
+| Macro Recall@20 | 0.069340 |
+| Micro Recall@20 | 0.068953 |
+| Training + export time (Mac) | 37.10 seconds |
+| Model size | 1.53 MiB |
+| Mean inference latency (Mac) | 0.1011 ms |
+| P95 inference latency (Mac) | 0.0933 ms |
+
+Inference measurements use Flask's in-process test client and exclude
+network latency.
+
+The October 23 model is saved at
+`models/model_a/model_a_20261023.json.gz`.
+
+Detailed metrics are available in
+`results/model_a/metrics_20261023.json`.
