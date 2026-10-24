@@ -1,0 +1,39 @@
+{
+  "data_sha256": "24faad4aa2faacf78f8a48ba8e943795fe1d96e8390566f2998133a7cd9ccde8",
+  "artifacts": {
+    "factors.npz": {
+      "bytes": 32261478,
+      "sha256": "e29b71e1035884650b4dbf2df0429bbb7f9d2ada11e16b699024b3982b538137"
+    },
+    "confidence.npz": {
+      "bytes": 7676936,
+      "sha256": "a8bc9d0a5df12d010d88e034215f6e832e79d4dde645592a97bff98c79f2e12f"
+    },
+    "mapping.json.gz": {
+      "bytes": 12350096,
+      "sha256": "549a69d8d6f6518ea7e9acc84c85aacfeb4250d769de57516b59bc7ef9e7354d"
+    },
+    "model_c.json.gz": {
+      "bytes": 13720084,
+      "sha256": "d3f2958b890a0910e10f3e640b1fed9b0419455ef26f4f4bddbc8770c0f7a872"
+    }
+  },
+  "configuration": {
+    "factors": 32,
+    "regularization": 0.1,
+    "iterations": 20,
+    "seed": 42,
+    "threads": 4,
+    "fit_blas_threads": 1,
+    "ranking_blas_threads": 4,
+    "library_alpha": 1.0
+  },
+  "features": {
+    "confidence_scale": 10,
+    "rating_weight": 2,
+    "negative_weight": 2,
+    "half_life_days": 7,
+    "engagement_weight": 0.25,
+    "engagement_cap_minutes": 90
+  }
+}

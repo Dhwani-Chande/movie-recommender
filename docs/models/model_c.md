@@ -1,206 +1,154 @@
 # Model C
 
-Model C uses implicit ALS to learn user/movie vectors from watches and ratings.
-Recommendations score movies by vector dot product, remove training-seen movies,
-and return the top 20. Users without positive training evidence receive a
-training-popularity fallback.
+Confidence-weighted implicit ALS trained on watches and ratings. It ranks unseen
+movies by user/movie vector dot product and exports top-20 lists for the API.
+Users without positive training evidence receive a popularity fallback.
 
-## Files
+- Training and evaluation: `scripts/model_c/`
+- Artifact format: [model files](../../models/model_c/README.md)
+- Latest run: `models/model_c/featured-als-20261024-v1/`
+- Latest results: [October 24 metrics](../../results/model_c/snapshot-20261024-v1/metrics.json)
+- Dependencies: `requirements.txt`, Python 3.11 or 3.12
 
-- Code: `scripts/model_c/`
-- Saved full-data model: `models/model_c/featured-als-full-v1/`
-- Results: [`results/model_c/metrics.json`](../../results/model_c/metrics.json)
-- Dependencies: `requirements.txt`
+## Training
 
-The model directory contains factors, ID mappings, the confidence matrix,
-precomputed recommendations, and metadata. See the
-[artifact guide](../../models/model_c/README.md).
+All runs use 32 factors, regularization 0.1, 20 iterations, and seed 42.
+Fitting uses four ALS threads and one BLAS thread. Ranking uses up to four
+BLAS threads. The October 24 run uses the same code and weights as October 21.
 
-## Data and training
+| Signal | Weight |
+| --- | --- |
+| Watch | One positive interaction per user/movie pair |
+| Recency | Seven-day half-life relative to the user's observation cutoff |
+| Engagement | Up to 25% extra watch strength, capped at 90 minutes |
+| Rating 4 or 5 | Add `2 * (rating - 3) * recency` |
+| Rating 1 or 2 | Override watch interest with `-2 * (3 - rating) * recency` |
+| Rating 3 | Keep the watch signal |
 
-Source: the team's [data-20261021 release](https://github.com/uic-cs544-f2026/project-team04/releases/tag/data-20261021).
-The ZIP contains deduplicated watch/rating CSVs and shared train/test splits.
-The full model uses **201,651 users, 825,283 watch pairs, and 573,362 ratings**.
-Ratings annotate watch pairs rather than adding another row for each streamed minute.
+Engagement uses `log1p(min(max_minute, 90)) / log1p(90)` only when `last_ts`
+is at or before the cutoff. Positive strength `s` becomes confidence `1 + 10*s`.
+Negative strength becomes `-(1 + 10*abs(s))`, which the library interprets as
+preference zero with stronger confidence. Missing interactions have preference
+zero and confidence 1. Library `alpha` is 1.
 
-Training combines these signals:
+Ranking excludes movies watched or rated in training. Candidates need positive
+support from at least one training user. Ties are broken by movie ID.
 
-- **Watches:** one positive interaction per user/movie pair.
-- **Recency:** confidence decays with a seven-day half-life, relative to the
-  user's observation cutoff.
-- **Engagement:** add up to 25% watch strength using
-  `log1p(min(max_minute, 90)) / log1p(90)`. Use it only when `last_ts` is at or
-  before the cutoff; otherwise use the watch signal alone.
-- **Ratings 4–5:** add `2 * (rating - 3) * recency` to positive strength.
-- **Ratings 1–2:** override watch interest with negative strength
-  `-2 * (3 - rating) * recency`.
-- **Rating 3:** retain the watch signal without adding rating strength.
+## Evaluation
 
-Positive strength `s` becomes confidence `1 + 10*s`. Negative strength becomes
-signed confidence `-(1 + 10*abs(s))`, which the library treats as preference zero
-with stronger confidence. Library `alpha` is 1. Missing interactions have
-preference zero and confidence 1.
+Each snapshot provides a per-user chronological train/test split. Validation
+holds out each eligible user's latest distinct training-watch timestamp,
+including ties, and excludes ratings at or after it. The initial settings were
+selected using validation NDCG@20; later runs kept them fixed with `--no-tune`.
 
-The saved model uses **32 factors, regularization 0.1, 20 iterations, and seed 42**.
-ALS fits with four native threads and one BLAS thread; ranking uses up to four
-BLAS threads. Movie scores are sorted descending, with movie-ID tie breaking.
-Movies watched or rated in training are excluded, and candidates require positive
-support from at least one training user.
-
-## Validation and evaluation
-
-Validation holds out each eligible user's latest distinct training-watch
-timestamp, including ties, and excludes ratings at or after that timestamp.
-Settings are selected using validation NDCG@20. The full-data run uses the fixed
-settings above, then refits on the shared training split.
-
-Evaluation regenerates rankings from saved factors and checks them against:
-
-- Unique held-out watches per user.
-- Held-out movies rated 4 or 5, reported separately.
-
-Training-seen targets are excluded. Users with no eligible targets are skipped.
-Targets outside the candidate catalog remain misses. Each user receives one
-static top-20 list for the held-out block.
+Evaluation uses one top-20 list per user against unique held-out watches and,
+separately, movies rated 4 or 5. Training-seen targets are excluded. Users without
+eligible targets are skipped; targets outside the candidate catalog count as
+misses.
 
 | Metric | Definition |
 | --- | --- |
-| Hit Rate@20 | Fraction of evaluated users with at least one hit. |
-| Macro Recall@20 | Average of each user's hits divided by their target count. |
-| NDCG@20 | Average rank-discounted gain, normalized by each user's ideal ranking. |
-| Catalog coverage | Fraction of candidate movies appearing in the evaluated lists. |
+| Hit Rate@20 | Fraction of users with at least one hit |
+| Macro Recall@20 | Mean of each user's hits divided by their target count |
+| NDCG@20 | Mean rank-discounted gain normalized by each user's ideal ranking |
+| Catalog coverage | Fraction of candidate movies appearing in the lists |
 
-The shared split is chronological within users. Users have different cutoffs,
-so another user's later training events can contribute to an earlier user's
-prediction.
+Users have different cutoffs, so another user's later training events can
+contribute to an earlier user's prediction.
 
-## Full-model results
+## Results
 
-The saved summary evaluates **171,973 users** on watch targets.
+Data releases: [October 21](https://github.com/uic-cs544-f2026/project-team04/releases/tag/data-20261021)
+and [October 24](https://github.com/uic-cs544-f2026/project-team04/releases/tag/data-20261024).
 
-| Metric | Watches | Ratings 4–5 |
+| Measure | October 21 | October 24 |
 | --- | ---: | ---: |
-| Hit Rate@20 | 5.0153% | 5.3107% |
-| Macro Recall@20 | 3.8210% | 4.7237% |
-| NDCG@20 | 0.015265 | 0.018319 |
+| Training users | 201,651 | 242,053 |
+| Training watch pairs | 825,283 | 1,291,260 |
+| Training ratings | 573,362 | 894,745 |
+| Evaluated users, watches | 171,973 | 213,292 |
+| Watch Hit Rate@20 | 5.0153% | 6.1048% |
+| Watch macro Recall@20 | 3.8210% | 3.8472% |
+| Watch NDCG@20 | 0.015265 | 0.016266 |
+| Watch catalog coverage | 1.0570% | 1.0107% |
+| Evaluated users, ratings 4 or 5 | 82,664 | 110,543 |
+| High-rating Hit Rate@20 | 5.3107% | 5.8475% |
+| High-rating macro Recall@20 | 4.7237% | 4.7974% |
+| High-rating NDCG@20 | 0.018319 | 0.018968 |
+| Final ALS fit | 22.943 s | 25.502 s |
+| Complete pipeline | 241.339 s | 302.441 s |
+| Warm ranking p99 | 0.595 ms | 0.558 ms |
+| Peak training memory | 1,098.2 MiB | 1,435.7 MiB |
+| Compressed serving artifact | 11,411,423 bytes | 13,720,084 bytes |
 
-| Performance measure | Result |
-| --- | ---: |
-| Final ALS fit | 22.943 s |
-| Complete pipeline | 241.339 s |
-| Warm full-catalog ranking p99 | 0.595 ms |
-| Training-process peak memory | 1,098.2 MiB |
-| Compressed serving artifact | 11,411,423 bytes |
+Hit rate and NDCG increased, but recall barely changed and coverage fell.
+The test sets and user populations differ, so this is not a controlled comparison.
+Ranking latency measures factor scoring and top-20 selection, not HTTP latency.
+The API serves precomputed lists.
 
-Catalog coverage is **1.057%**, indicating concentrated recommendations.
-Ranking latency measures factor scoring and top-20 selection; the API serves
-precomputed lists through an in-memory lookup.
+## Why recall is low
 
-## Why ranking quality is limited
+- **Concentrated recommendations.** October 21 lists contained only 281 movies
+  from 26,584 candidates. About two-thirds of held-out watch pairs were outside
+  that set. October 24 coverage remains near 1%.
+- **Sparse histories.** The October 21 median was four training movies per user.
+  Recall was 4.13% for users with one movie and 3.82% for users with nine or more,
+  suggesting the current model gains little from longer histories.
+- **Unvalidated signal weights.** Watches do not guarantee enjoyment, low ratings
+  override watch interest, and engagement is only a proxy. Each signal needs an
+  ablation test.
+- **Limited tuning.** ALS optimizes reconstruction error, not top-20 ranking.
+  The initial search tested only three configurations.
 
-Hit Rate@20 of 5.02% means about five in 100 evaluated users received at least
-one movie they subsequently watched. Macro Recall@20 of 3.82% is the average
-fraction of each user's held-out movies retrieved. Serving is fast; the weak
-part is selecting and ranking relevant movies.
+Only 0.073% of October 21 watch targets were outside the candidate catalog,
+so cold items explain little of the low recall. Next, test binary-watch-only ALS,
+then add ratings, recency, and engagement separately using validation NDCG.
 
-### Concentration on popular movies
+## Saved runs
 
-Across 171,973 test users, the top-20 lists contain only **281 distinct movies**
-out of 26,584 eligible candidates. About two-thirds of held-out watch pairs
-involve movies outside that recommendation union, making them guaranteed misses
-for these predictions. ALS personalizes the ordering, but mostly within a narrow
-collection of popular titles.
+| Snapshot | Model directory | Results file |
+| --- | --- | --- |
+| October 21 | `models/model_c/featured-als-full-v1/` | `results/model_c/metrics.json` |
+| October 23 | `models/model_c/featured-als-20261023-v1/` | `results/model_c/snapshot-20261023-v1/metrics.json` |
+| October 24 | `models/model_c/featured-als-20261024-v1/` | `results/model_c/snapshot-20261024-v1/metrics.json` |
 
-### Sparse histories and limited benefit from additional history
-
-The median user has four training movies. That provides little evidence for
-learning preferences. Longer histories also barely improve recall in this run:
-
-| Training movies | Macro Recall@20 |
-| --- | ---: |
-| 1 | 4.13% |
-| 2–4 | 3.73% |
-| 5–8 | 3.79% |
-| 9+ | 3.82% |
-
-This suggests the current settings are not extracting much additional value
-from richer histories; sparsity alone does not explain the result.
-
-### Signal weights need validation
-
-Watches indicate interest rather than guaranteed enjoyment. Low ratings override
-watch-positive evidence, while the primary evaluation rewards predicting future
-watches. `max_minute` is an imperfect engagement signal, and the rating and
-recency weights are initial choices. Controlled experiments are needed to
-determine which signals help or hurt ranking quality.
-
-### ALS objective and tuning
-
-ALS minimizes confidence-weighted reconstruction error rather than optimizing
-top-20 recall or NDCG directly. The initial validation search tested only three
-configurations. Confidence strength, feature weights, factor count, and iteration
-count remain underexplored.
-
-Unretrievable movies account for only **0.073%** of full-data watch targets, so
-cold items explain little of the low recall. Faster hardware also does not
-address the ranking issue.
-
-The next experiment should establish binary-watch-only ALS, then add ratings,
-recency, and engagement individually. Select settings using validation NDCG
-and monitor catalog concentration alongside recall. Use a fresh held-out period
-for the final assessment after further experimentation.
+October 24 is the latest run. Each run includes its serving artifact, metadata,
+and metrics in Git. Factors, confidence matrices, mappings, and snapshots remain
+on the VM under `/home/kprab/project-team04` and are ignored by Git.
+Earlier runs are preserved. Model C is not deployed.
 
 ## Commands
 
-Run from the repository root with Python **3.11 or 3.12**. On the VM, `python3`
-is Python 3.12; on the Mac, use `python3.11`:
+Evaluate the October 24 run on the VM:
 
 ```bash
-python3.11 -m venv .venv-c
-.venv-c/bin/python -m pip install -r requirements.txt
+cd /home/kprab/project-team04
+OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 /home/kprab/model-c-study/.venv/bin/python -m scripts.model_c.evaluate \
+  --data-zip data/snapshots/movielog4_data_20261024.zip \
+  --model-dir models/model_c/featured-als-20261024-v1 \
+  --results-dir results/model_c/snapshot-20261024-v1
 ```
 
-Evaluate the retained full-data model:
+The evaluator verifies dataset and artifact hashes, regenerates rankings, and
+compares metrics with the saved results.
 
-```bash
-OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 .venv-c/bin/python -m scripts.model_c.evaluate \
-  --data-zip data/snapshots/movielog4_data_20261021.zip \
-  --model-dir models/model_c/featured-als-full-v1 \
-  --results-dir results/model_c
-```
-
-The evaluator checks the dataset/model hashes in `metadata.json`, compares the
-metrics with `metrics.json`, and prints the main scores. `--output` optionally
-saves the evaluation to a new file.
-
-Train again into new directories:
+Retrain into new directories on the VM:
 
 ```bash
 nice -n 10 env OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
-  .venv-c/bin/python -m scripts.model_c.train \
-  --data-zip data/snapshots/movielog4_data_20261021.zip \
+  /home/kprab/model-c-study/.venv/bin/python -m scripts.model_c.train \
+  --data-zip data/snapshots/movielog4_data_20261024.zip \
   --model-dir models/model_c/full-retrain \
   --results-dir results/model_c/full-retrain \
   --all-users --no-tune --factors 32 --regularization 0.1 \
   --iterations 20 --seed 42 --threads 4
 ```
 
-`--all-users` includes all training watch/rating users. `--no-tune` evaluates
-the specified configuration on validation data and refits it. Training writes
-model files plus `metadata.json` to the model directory and one `metrics.json`
-to the results directory. The test split stays held out.
-
-The VM snapshot is currently at
-`/home/kprab/model-c-study/data-20261021/movielog4_data_20261021.zip`;
-use that path for `--data-zip` when running there.
-
-Test the code and HTTP serving:
+For local tests, install `requirements.txt` in a Python 3.11 or 3.12 environment:
 
 ```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv-c/bin/python -m unittest discover -s tests/model_c -v
-.venv-c/bin/python -m unittest discover -s tests -v
-.venv-c/bin/python -m scripts.serving.test_local_serving \
-  --model models/model_c/featured-als-full-v1/model_c.json.gz
+python3.11 -m venv .venv-c
+.venv-c/bin/python -m pip install -r requirements.txt
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv-c/bin/python -m unittest discover -s tests/model_c
+.venv-c/bin/python -m unittest discover -s tests
 ```
-
-The HTTP test starts Gunicorn on a temporary loopback port and prints its results.
