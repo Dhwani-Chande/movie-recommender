@@ -90,7 +90,7 @@ def create_app(model_path: Path | str | None = None) -> Flask:
             return Response("invalid user ID\n", status=400, mimetype="text/plain")
         g.fallback = user_id not in recommendations
         result = recommendations.get(user_id, fallback)[:limit]
-        return Response(",".join(result) + "\n", mimetype="text/plain")
+        return Response(",".join(result), mimetype="text/plain")
 
     @app.get("/health")
     def health() -> Response:

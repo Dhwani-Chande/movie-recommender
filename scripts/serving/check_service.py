@@ -59,7 +59,7 @@ def main() -> None:
 
     def check(index: int) -> dict:
         user = users[index % len(users)]
-        expected = ",".join(recommendations.get(user, fallback)[:limit]) + "\n"
+        expected = ",".join(recommendations.get(user, fallback)[:limit])
         started = time.perf_counter()
         try:
             with urlopen(base + "/recommend/" + user, timeout=5) as response:

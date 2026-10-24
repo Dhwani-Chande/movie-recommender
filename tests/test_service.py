@@ -37,11 +37,11 @@ class ServiceTests(unittest.TestCase):
         response = self.client().get("/recommend/6")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.mimetype, "text/plain")
-        self.assertEqual(response.data, b"personal+2002,other+2001\n")
+        self.assertEqual(response.data, b"personal+2002,other+2001")
         self.assertEqual(response.headers["X-Model-SHA256"], hashlib.sha256(self.path.read_bytes()).hexdigest())
 
     def test_unknown_user_fallback(self):
-        self.assertEqual(self.client().get("/recommend/999").data, b"popular+2000,other+2001\n")
+        self.assertEqual(self.client().get("/recommend/999").data, b"popular+2000,other+2001")
 
     def test_health(self):
         response = self.client().get("/health")
@@ -75,13 +75,13 @@ class ServiceTests(unittest.TestCase):
         del self.model["limit"]
         self.model["recommendations"] = {}
         self.write_model(self.model)
-        self.assertEqual(self.client().get("/recommend/6").data, b"popular+2000,other+2001\n")
+        self.assertEqual(self.client().get("/recommend/6").data, b"popular+2000,other+2001")
 
     def test_gzip(self):
         path = self.path.with_suffix(".json.gz")
         with gzip.open(path, "wt", encoding="utf-8") as handle:
             json.dump(self.model, handle)
-        self.assertEqual(create_app(path).test_client().get("/recommend/6").data, b"personal+2002,other+2001\n")
+        self.assertEqual(create_app(path).test_client().get("/recommend/6").data, b"personal+2002,other+2001")
 
     def test_environment_model_path(self):
         with patch.dict(os.environ, {"MODEL_PATH": str(self.path)}):
