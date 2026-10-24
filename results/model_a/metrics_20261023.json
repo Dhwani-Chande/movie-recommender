@@ -1,0 +1,55 @@
+{
+  "model": "popularity-bm25-hybrid",
+  "dataset": "movielog4_data_20261023",
+  "training": {
+    "users": 227198,
+    "watch_pairs": 1116128,
+    "movies": 26779,
+    "popularity_weight": 0.75,
+    "bm25_weight": 0.25,
+    "bm25_neighbors": 100,
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75
+  },
+  "validation": {
+    "training_interactions": 831188,
+    "validation_interactions": 284940,
+    "users_evaluated": 174211,
+    "popularity_macro_recall_at_20": 0.067838,
+    "fixed_hybrid_macro_recall_at_20": 0.067775,
+    "fixed_hybrid_hits": 19348,
+    "adaptive_hybrid_macro_recall_at_20": 0.067838,
+    "adaptive_hybrid_hits": 19359,
+    "best_validation_model": "popularity-only",
+    "best_macro_recall_at_20": 0.067838,
+    "best_hits": 19359,
+    "notes": "Popularity-only performed slightly better than the fixed 75/25 hybrid. The adaptive hybrid matched popularity, while BM25 reranking did not improve recall."
+  },
+  "evaluation": {
+    "users_evaluated": 198405,
+    "relevant_user_movies": 301132,
+    "hits": 20764,
+    "macro_recall_at_20": 0.069340,
+    "micro_recall_at_20": 0.068953
+  },
+  "performance": {
+    "training_and_export_seconds": 37.10,
+    "training_environment": "MacBook Pro",
+    "serving_artifact_bytes": 1606131,
+    "serving_artifact_mib": 1.5317,
+    "benchmark_environment": "MacBook Pro",
+    "benchmark_type": "Flask in-process test client",
+    "benchmark_requests": 10000,
+    "mean_latency_ms": 0.1011,
+    "median_latency_ms": 0.0823,
+    "p95_latency_ms": 0.0933,
+    "p99_latency_ms": 0.1630,
+    "throughput_requests_per_second": 9860.28,
+    "benchmark_total_seconds": 1.01
+  },
+  "artifact": {
+    "path": "models/model_a/model_a_20261023.json.gz",
+    "format": "gzip-compressed JSON",
+    "recommendations_per_user": 20
+  }
+}
