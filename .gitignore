@@ -11,3 +11,4 @@ htmlcov/
 /models/model_c/**/mapping.json.gz
 /results/coverage/
 /results/kafka/raw/
+docs/milestone1/*

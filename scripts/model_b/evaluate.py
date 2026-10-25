@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate Model B with macro-averaged per-user recall@20."""
+"""Evaluate Model B with macro-averaged per-user Recall@20."""
 
 from __future__ import annotations
 
@@ -24,26 +24,28 @@ def load_watch_history(path: Path) -> dict[str, set[str]]:
     return history
 
 
+def load_model(path: Path) -> dict:
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--train", type=Path, default=Path("data/processed/train.csv"),
-        help="Training watches used to exclude already-seen movies.",
-    )
+    parser.add_argument("--train", type=Path, default=Path("data/processed/train.csv"))
     parser.add_argument("--test", type=Path, default=Path("data/processed/test.csv"))
-    parser.add_argument("--model", type=Path, default=Path("models/model_b/model_b.json"))
+    parser.add_argument("--model", type=Path, default=Path("models/model_b/model_b.json.gz"))
+    parser.add_argument("--output", type=Path, help="Optional JSON evaluation results")
     args = parser.parse_args()
 
-    model = json.loads(args.model.read_text())
+    model = load_model(args.model)
     recommendations = model["recommendations"]
     fallback = model["popular_movies"]
+    limit = model.get("limit", 20)
+    if type(limit) is not int or limit < 1:
+        raise ValueError("model limit must be a positive integer")
     train_history = load_watch_history(args.train)
-    test_history: dict[str, set[str]] = defaultdict(set)
-    with open_csv(args.test) as handle:
-        for row in csv.DictReader(handle):
-            if row.get("event_type", "watch") != "watch":
-                continue
-            test_history[row["user_id"]].add(row["movie_id"])
+    test_history = load_watch_history(args.test)
 
     user_recalls: list[float] = []
     relevant_movies = hits = 0
@@ -51,19 +53,31 @@ def main() -> None:
         eligible = test_movies - train_history.get(user_id, set())
         if not eligible:
             continue
-        predicted = recommendations.get(user_id, fallback)
+        predicted = recommendations.get(user_id, fallback)[:min(limit, 20)]
         user_hits = len(eligible.intersection(predicted))
         relevant_movies += len(eligible)
         hits += user_hits
         user_recalls.append(user_hits / len(eligible))
 
-    macro_recall = sum(user_recalls) / len(user_recalls) if user_recalls else 0.0
-    micro_recall = hits / relevant_movies if relevant_movies else 0.0
-    print(
-        f"users_evaluated={len(user_recalls)} relevant_user_movies={relevant_movies} "
-        f"hits={hits} macro_recall_at_20={macro_recall:.6f} "
-        f"micro_recall_at_20={micro_recall:.6f}"
-    )
+    if not user_recalls:
+        raise ValueError("no eligible test users; Recall@20 cannot be measured")
+    metrics = {
+        "users_evaluated": len(user_recalls),
+        "relevant_user_movies": relevant_movies,
+        "hits": hits,
+        "macro_recall_at_20": sum(user_recalls) / len(user_recalls),
+        "micro_recall_at_20": hits / relevant_movies,
+    }
+    print("\nModel B Evaluation Results")
+    print("---------------------------")
+    print("Users evaluated:", metrics["users_evaluated"])
+    print("Relevant user-movie pairs:", metrics["relevant_user_movies"])
+    print("Correct recommendations (hits):", metrics["hits"])
+    print(f"Macro Recall@20: {metrics['macro_recall_at_20']:.6f}")
+    print(f"Micro Recall@20: {metrics['micro_recall_at_20']:.6f}")
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

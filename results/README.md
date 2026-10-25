@@ -1,5 +1,9 @@
 # Results
 
+[Latest Model B metrics](model_b/data_20261024.json): October 24 VM macro/micro Recall@20,
+training/export time, warm Flask test-client latency, artifact size, and checksums.
+The artifact is `models/model_b/model_b.json.gz`.
+
 [Latest Model C metrics](model_c/snapshot-20261024-v1/metrics.json): training size/settings, Hit Rate@20,
 Recall@20, NDCG@20, catalog coverage, training time, inference time, and size.
 
