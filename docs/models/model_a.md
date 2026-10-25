@@ -357,3 +357,34 @@ The October 23 model is saved at
 
 Detailed metrics are available in
 `results/model_a/metrics_20261023.json`.
+
+## October 24 Dataset Update
+
+Model A was retrained on the October 24 MovieLog4 snapshot using
+1,291,260 training watch interactions from 242,053 users and 26,797 movies.
+
+Validation compared popularity-only, fixed popularity/BM25 mixtures,
+and adaptive hybrid weighting. The 99% popularity + 1% BM25 configuration
+achieved the highest validation Macro Recall@20 (0.068261), just one
+additional hit over popularity-only.
+
+The exported Model A remains the fixed 75% popularity + 25% BM25 hybrid
+for consistency with earlier versions.
+
+| Metric | October 24 Result |
+|---|---:|
+| Evaluated users | 213,292 |
+| Correct recommendations | 23,956 |
+| Macro Recall@20 | 0.070129 |
+| Micro Recall@20 | 0.069387 |
+| Training + export time (Mac) | 39.31 seconds |
+| Model size | 1.60 MiB |
+| Mean inference latency (Mac) | 0.1032 ms |
+| P95 inference latency (Mac) | 0.0961 ms |
+
+Inference measurements use Flask's in-process test client and exclude
+network latency.
+
+Model artifact: `models/model_a/model_a_20261024.json.gz`
+
+Detailed results: `results/model_a/metrics_20261024.json`
