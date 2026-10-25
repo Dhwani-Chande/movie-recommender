@@ -1,0 +1,56 @@
+{
+  "model": "popularity-bm25-hybrid",
+  "dataset": "movielog4_data_20261024",
+  "training": {
+    "users": 242053,
+    "watch_pairs": 1291260,
+    "movies": 26797,
+    "popularity_weight": 0.75,
+    "bm25_weight": 0.25,
+    "bm25_neighbors": 100,
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75
+  },
+  "validation": {
+    "training_interactions": 966428,
+    "validation_interactions": 324832,
+    "users_evaluated": 188923,
+    "popularity_macro_recall_at_20": 0.068255,
+    "popularity_hits": 22275,
+    "fixed_hybrid_macro_recall_at_20": 0.068223,
+    "fixed_hybrid_hits": 22269,
+    "adaptive_hybrid_macro_recall_at_20": 0.068255,
+    "adaptive_hybrid_hits": 22275,
+    "best_validation_model": "99% popularity + 1% BM25",
+    "best_macro_recall_at_20": 0.068261,
+    "best_hits": 22276,
+    "notes": "The 99/1 hybrid achieved one more validation hit than popularity. The final exported model remains the fixed 75/25 hybrid for consistency with previous versions."
+  },
+  "evaluation": {
+    "users_evaluated": 213292,
+    "relevant_user_movies": 345253,
+    "hits": 23956,
+    "macro_recall_at_20": 0.070129,
+    "micro_recall_at_20": 0.069387
+  },
+  "performance": {
+    "training_and_export_seconds": 39.31,
+    "training_environment": "MacBook Pro",
+    "serving_artifact_bytes": 1679324,
+    "serving_artifact_mib": 1.6015,
+    "benchmark_environment": "MacBook Pro",
+    "benchmark_type": "Flask in-process test client",
+    "benchmark_requests": 10000,
+    "mean_latency_ms": 0.1032,
+    "median_latency_ms": 0.0813,
+    "p95_latency_ms": 0.0961,
+    "p99_latency_ms": 0.1327,
+    "throughput_requests_per_second": 9664.83,
+    "benchmark_total_seconds": 1.03
+  },
+  "artifact": {
+    "path": "models/model_a/model_a_20261024.json.gz",
+    "format": "gzip-compressed JSON",
+    "recommendations_per_user": 20
+  }
+}
