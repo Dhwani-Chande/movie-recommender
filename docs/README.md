@@ -1,5 +1,6 @@
 # Documentation
 
+- [Prediction service](serving/setup.md): deployed Model A, ranking, version, and verification.
 - [Model B](models/model_b.md): popularity baseline, evaluation, and serving commands.
 - [Latest Model B results](../results/model_b/data_20261024.json): October 24 VM evaluation and performance.
 - [Model A](models/model_a.md): hybrid popularity and BM25 recommender.

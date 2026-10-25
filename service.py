@@ -17,7 +17,7 @@ from flask import Flask, Response, g, request
 
 LOGGER = logging.getLogger(__name__)
 MAX_RECOMMENDATIONS = 20
-DEFAULT_MODEL_PATH = Path(__file__).resolve().parent / "models/model_b/model_b.json.gz"
+DEFAULT_MODEL_PATH = Path(__file__).resolve().parent / "models/model_a/model_a_20261024.json.gz"
 
 
 def load_model(model_path: Path) -> tuple[dict, str]:
