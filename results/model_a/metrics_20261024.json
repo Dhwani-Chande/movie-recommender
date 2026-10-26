@@ -34,11 +34,23 @@
     "micro_recall_at_20": 0.069387
   },
   "performance": {
-    "training_and_export_seconds": 39.31,
-    "training_environment": "MacBook Pro",
+    "training_and_export_seconds": 88.01,
+    "training_environment": "Team 4 VM, Ubuntu Linux, 4 vCPU, 16 GB RAM",
     "serving_artifact_bytes": 1679324,
     "serving_artifact_mib": 1.6015,
-    "benchmark_environment": "MacBook Pro",
+    "benchmark_environment": "Team 4 VM, Ubuntu Linux",
+    "benchmark_type": "Flask in-process test client",
+    "benchmark_requests": 10000,
+    "mean_latency_ms": 0.2039,
+    "median_latency_ms": 0.1788,
+    "p95_latency_ms": 0.2099,
+    "p99_latency_ms": 0.3089,
+    "throughput_requests_per_second": 4887.87,
+    "benchmark_total_seconds": 2.05
+  },
+  "mac_benchmark": {
+    "training_and_export_seconds": 39.31,
+    "training_environment": "MacBook Pro",
     "benchmark_type": "Flask in-process test client",
     "benchmark_requests": 10000,
     "mean_latency_ms": 0.1032,

@@ -2,389 +2,217 @@
 
 ## 1. Overview
 
-Model A is a hybrid movie recommendation model that combines global movie popularity with item-based collaborative filtering using BM25.
+Model A is a hybrid movie recommendation system that combines global movie popularity with personalized BM25 Item-KNN recommendations.
 
-The goal is to recommend up to 20 movies for each user based on their previous watch history.
+The final model uses:
+- 75% popularity score
+- 25% BM25 personalized score
 
-The final model combines:
+It recommends up to 20 movies per user while excluding movies they have already watched.
 
-- 75% global popularity score
-- 25% personalized BM25 score
-
-This configuration was selected through offline validation experiments. Although the hybrid achieved slightly higher Recall@20 than popularity alone, the improvement was very small.
+We also experimented with other configurations, but BM25 did not show a meaningful accuracy improvement over popularity alone.
 
 ## 2. Dataset
 
-We used the team's October 21 MovieLog4 dataset.
+We used the team's October 24 MovieLog4 dataset.
 
-Training data:
-
-- 201,651 users
-- 26,714 movies
-- 825,283 unique user–movie watch interactions
-
-The main features used for training are:
-
-- `user_id`
-- `movie_id`
-
-Watch interactions are treated as implicit positive feedback.
-
-We also experimented with movie ratings. However, ratings-weighted popularity did not improve validation Recall@20, so the final hybrid model uses watch interactions only.
-
-## 3. Data Preparation
-
-We used the team's existing chronological train/test split.
-
-For model development, we created an additional chronological validation split from the original training dataset.
-
-| Dataset | Watch interactions |
+| Dataset Information | Count |
 |---|---:|
-| Validation-training | 607,160 |
-| Validation | 218,123 |
-| Original full training | 825,283 |
+| Training users | 242,053 |
+| Unique movies in training | 26,797 |
+| Training watch interactions | 1,291,260 |
+| Test watch interactions | 345,253 |
 
-For users with at least two training watches, the most recent 20% were assigned to validation. Users with only one watch remained in training.
+The main features used were `user_id` and `movie_id`.
 
-This allowed us to evaluate recommendations against later interactions without using those validation interactions during training.
+Watch interactions were treated as implicit positive feedback.
 
-After selecting the hybrid configuration, the final model was retrained using all 825,283 original training interactions.
+We also experimented with ratings-weighted popularity, but it did not improve validation Recall@20 on the earlier dataset.
 
-## 4. Model Architecture
+## 3. Model Architecture
 
-Model A combines two recommendation signals: global popularity and BM25 Item-KNN.
+Model A combines two recommendation methods.
 
-### 4.1 Popularity
+### Popularity
 
 We count how many training users watched each movie.
 
-Popularity scores are log-transformed and normalized:
+Popularity scores are log-transformed and normalized to reduce large differences between popular and less popular movies.
 
-\[
-P(m)=\frac{\log(1+\operatorname{count}(m))}{\max_j\log(1+\operatorname{count}(j))}
-\]
+### BM25 Item-KNN
 
-This reduces the effect of large differences in movie popularity.
+We construct a sparse user-movie interaction matrix.
 
-### 4.2 BM25 Item-KNN
+BM25 Item-KNN uses users' watch histories to identify relationships between movies and generate personalized recommendations.
 
-We construct a sparse user–movie interaction matrix, where each observed watch is represented as a positive interaction.
-
-BM25 Item-KNN learns similarities between movies based on their shared user watch histories.
-
-We used the Python `implicit` library with the following parameters:
+We used the `implicit` Python library with:
 
 | Parameter | Value |
 |---|---:|
-| Number of neighbors (K) | 100 |
+| Neighbors (K) | 100 |
 | K1 | 1.2 |
 | B | 0.75 |
-| Training threads | 4 |
+| Threads | 4 |
 
-For each user, we obtain up to 100 personalized BM25 candidates.
+### Hybrid Ranking
 
-Positive BM25 scores are normalized by the highest positive candidate score for that user.
+The final score is:
 
-### 4.3 Hybrid Ranking
+`Score(user, movie) = 0.75 × Popularity + 0.25 × BM25`
 
-The final recommendation score is:
-
-\[
-S(u,m)=0.75P(m)+0.25B(u,m)
-\]
-
-where:
-
-- \(P(m)\) is the normalized popularity score.
-- \(B(u,m)\) is the normalized BM25 score for user \(u\) and movie \(m\).
-
-Candidate movies are collected from:
-
-- The top 200 globally popular movies
+Candidates are collected from:
+- The top 200 popular movies
 - Up to 100 personalized BM25 recommendations
 
-The candidates are ranked according to their combined hybrid scores.
+The model combines these scores, removes previously watched movies, and returns the top 20 recommendations.
 
-Movies already watched by the user are excluded.
+Popular unseen movies are used as a fallback when needed.
 
-If fewer than 20 recommendations are available, the remaining positions are filled using popular unseen movies.
+Recommendations are precomputed during training and stored in a compressed JSON file for fast inference.
 
-The final output contains up to 20 unique movie IDs.
+## 4. Validation Experiments
 
-## 5. Validation Experiments
+We created a chronological validation split from the October 24 training dataset.
 
-We compared several recommendation approaches on the same chronological validation split.
+| Validation Data | Interactions |
+|---|---:|
+| Validation training | 966,428 |
+| Validation | 324,832 |
+
+We compared different popularity and BM25 combinations.
 
 | Model | Macro Recall@20 |
 |---|---:|
-| BM25 Item-KNN | 0.000559 |
-| Standard popularity | 0.068015 |
-| Ratings-weighted popularity | 0.067880 |
-| Hybrid (75% popularity, 25% BM25) | **0.068028** |
+| 100% Popularity | 0.068255 |
+| 99% Popularity + 1% BM25 | **0.068261** |
+| 95% Popularity + 5% BM25 | 0.068255 |
+| 90% Popularity + 10% BM25 | 0.068239 |
+| 75% Popularity + 25% BM25 | 0.068223 |
+| Adaptive Hybrid | 0.068255 |
 
-The hybrid achieved the highest validation Recall@20.
+We also experimented with BM25 reranking and ratings-weighted popularity.
 
-However, it produced only three additional correct recommendations compared with standard popularity.
+The 99/1 configuration achieved the highest October 24 validation recall, but it produced only one additional correct recommendation compared with popularity.
 
-Therefore, the improvement is too small to establish that the hybrid meaningfully outperforms popularity.
+The final model uses the original 75/25 hybrid configuration for consistency with our previous experiments and to maintain a distinct approach from Model B.
 
-These experiments also showed that standalone item-based collaborative filtering struggled with the sparse watch histories.
+These results do not establish that BM25 meaningfully improves accuracy.
 
-## 6. Offline Evaluation
+## 5. Final Evaluation
 
-We evaluated the final trained hybrid model using the team's held-out test watches.
+We evaluated Model A on the October 24 held-out test dataset.
 
-For each user:
+For each user, we excluded movies already watched during training and calculated how many eligible test movies appeared in the top 20 recommendations.
 
-1. Collect the unique movies watched in the test set.
-2. Exclude movies already watched during training.
-3. Retrieve the model's top 20 recommendations.
-4. Count how many eligible test movies appear in the recommendations.
-5. Calculate Recall@20 for that user.
+Macro Recall@20 averages recall across users, while Micro Recall@20 calculates total hits divided by total eligible user-movie pairs.
 
-Per-user Recall@20 is defined as:
-
-\[
-Recall@20(u)=\frac{\text{Eligible test movies recommended}}{\text{Total eligible test movies}}
-\]
-
-Macro Recall@20 is calculated by averaging Recall@20 across all evaluated users.
-
-Micro Recall@20 is calculated by dividing the total number of correct recommendations by the total number of eligible user–movie pairs.
-
-### 6.1 Final Test Results
+### October 24 Test Results
 
 | Metric | Result |
 |---|---:|
-| Users evaluated | 171,973 |
-| Relevant user–movie pairs | 228,987 |
-| Correct recommendations | 15,774 |
-| Macro Recall@20 | **0.069330** |
-| Micro Recall@20 | **0.068886** |
+| Users evaluated | 213,292 |
+| Relevant user-movie pairs | 345,253 |
+| Correct recommendations | 23,956 |
+| **Macro Recall@20** | **0.070129** |
+| Micro Recall@20 | 0.069387 |
 
-We repeated the evaluation on both the MacBook Pro and the UIC VM using the same saved model and dataset.
+Model A and Model B achieved nearly identical test accuracy. Model B recorded 23,958 hits compared with Model A's 23,956.
 
-Both environments produced identical evaluation results.
+## 6. Model Performance
 
-## 7. Model Performance
+Model A was trained and benchmarked on the Team 4 VM using the October 24 dataset.
 
-We measured Model A's training cost, inference latency, and storage size on a MacBook Pro and the UIC team VM.
+The VM has 4 vCPU cores and 16 GB RAM.
 
-### 7.1 Training Cost
-
-Training includes:
-
-- Loading the dataset
-- Constructing the sparse interaction matrix
-- Training BM25 Item-KNN
-- Generating recommendations for training users
-- Exporting the compressed model artifact
-
-| Environment | Training + Export Time |
+| Metric | VM Result |
 |---|---:|
-| MacBook Pro | 32.62 seconds |
-| UIC VM | 69.67 seconds |
+| Training + export time | **88.01 seconds** |
+| Model size | 1.60 MiB |
+| Mean inference latency | **0.2039 ms** |
+| Median inference latency | 0.1788 ms |
+| P95 latency | 0.2099 ms |
+| P99 latency | 0.3089 ms |
+| Throughput | 4,887.87 requests/sec |
 
-The UIC VM has 4 virtual CPU cores and 16 GB RAM.
+Training time includes loading data, building the interaction matrix, training BM25, generating recommendations, and exporting the model.
 
-### 7.2 Inference Performance
+Inference was measured using Flask's in-process test client with 100 warm-up requests and 10,000 measured requests.
 
-We measured inference latency using Flask's in-process test client.
+Model loading and network latency were excluded.
 
-The model was loaded before timing. We performed 100 warm-up requests followed by 10,000 measured recommendation requests.
+On the same VM, Model B required 8.65 seconds for training and export and had a mean inference latency of 0.2099 ms.
 
-| Metric | MacBook Pro | UIC VM |
-|---|---:|---:|
-| Mean latency | 0.1071 ms | 0.1987 ms |
-| Median latency | 0.0863 ms | 0.1763 ms |
-| P95 latency | 0.1113 ms | 0.2062 ms |
-| P99 latency | 0.3263 ms | 0.2934 ms |
-| Throughput | 9,303.86 req/s | 5,014.67 req/s |
+Model B trains significantly faster, while both models have similar inference latency.
 
-The saved model contains precomputed recommendations. During inference, the Flask service retrieves the user's recommendation list without running BM25 again.
-
-This makes inference relatively inexpensive.
-
-These measurements represent in-process application request handling and exclude network latency and production-server overhead.
-
-### 7.3 Model Storage Size
-
-The compressed model artifact occupies:
-
-| Measurement | Result |
-|---|---:|
-| File size | 1,548,859 bytes |
-| File size | Approximately 1.48 MiB |
-| Format | Compressed JSON (`.json.gz`) |
-
-Artifact location:
-
-`models/model_a/model_a.json.gz`
-
-### 7.4 Performance Summary
-
-The four main model-quality measurements are:
-
-| Quality Attribute | Metric | Model A Result |
-|---|---|---:|
-| Prediction accuracy | Macro Recall@20 | 0.069330 |
-| Training cost | Training + export time on VM | 69.67 sec |
-| Inference cost | Mean latency on VM | 0.1987 ms |
-| Model size | Compressed artifact size | 1.48 MiB |
-
-The latency measurement uses Flask's in-process test client on the VM.
-
-## 8. Personalization Check
-
-We tested recommendations for 1,000 user IDs using Flask's test client.
-
-Results:
-
-- 1,000 users tested
-- 128 distinct recommendation lists
-- 701 users received the most common recommendation list
-- 299 users received a different recommendation list
-- 29.90% received a list different from the most common one
-
-This shows that the model generates different recommendation lists for some users.
-
-However, this is a preliminary offline diversity check and does not directly establish compliance with the project's production personalization requirement.
-
-## 9. Implementation
-
-The Model A implementation is organized under `scripts/model_a/`.
+## 7. Implementation
 
 | File | Purpose |
 |---|---|
-| `scripts/model_a/train.py` | Train the hybrid model and export recommendations |
-| `scripts/model_a/experiment.py` | Compare hybrid weights and validation Recall@20 |
-| `scripts/model_a/create_validation_split.py` | Create the chronological validation split |
-| `scripts/model_a/evaluate.py` | Evaluate the final model using Recall@20 |
-| `scripts/model_a/benchmark.py` | Measure Flask inference latency |
-| `scripts/model_a/__init__.py` | Python package initialization |
+| `scripts/model_a/train.py` | Train Model A and export recommendations |
+| `scripts/model_a/evaluate.py` | Evaluate Recall@20 |
+| `scripts/model_a/experiment.py` | Compare fixed and adaptive hybrid weights |
+| `scripts/model_a/experiment_reranking.py` | Evaluate BM25 reranking |
+| `scripts/model_a/create_validation_split.py` | Create validation data |
+| `scripts/model_a/benchmark.py` | Measure inference latency |
+| `models/model_a/model_a_20261024.json.gz` | Saved October 24 model |
+| `results/model_a/metrics_20261024.json` | Evaluation and performance results |
 
-Additional files:
+The saved model uses the recommendation format supported by the team's Flask service.
 
-| File | Purpose |
-|---|---|
-| `models/model_a/model_a.json.gz` | Saved model for serving |
-| `results/model_a/metrics.json` | Evaluation and performance results |
-| `service.py` | Shared Flask recommendation service |
+### Training
 
-The model artifact uses the recommendation format expected by the team's Flask service.
-
-We verified that the service successfully loaded the saved artifact and returned HTTP 200 responses containing 20 movie recommendations.
-
-### Reproduction Commands
-
-Train Model A:
+Run from the project root:
 
 ```bash
-python3 -m scripts.model_a.train
+python3 -m scripts.model_a.train \
+  --train data/movielog4_data_20261024/split/train_watches.csv.gz \
+  --output models/model_a/model_a_20261024.json.gz
 ```
 
-Evaluate the saved model:
+### Evaluation
 
 ```bash
 python3 -m scripts.model_a.evaluate \
-  --train data/movielog4_data_20261021/split/train_watches.csv.gz \
-  --test data/movielog4_data_20261021/split/test_watches.csv.gz \
-  --model models/model_a/model_a.json.gz
+  --train data/movielog4_data_20261024/split/train_watches.csv.gz \
+  --test data/movielog4_data_20261024/split/test_watches.csv.gz \
+  --model models/model_a/model_a_20261024.json.gz
 ```
 
-Benchmark inference:
+### Inference Benchmark
 
 ```bash
-python3 -m scripts.model_a.benchmark
+python3 -m scripts.model_a.benchmark \
+  --model models/model_a/model_a_20261024.json.gz
 ```
 
-The commands should be executed from the project root after installing the required Python dependencies.
+For a fair comparison with Model B, the performance measurements reported above were collected on the Team 4 VM.
 
-## 10. Limitations and Future Improvements
+## 8. Limitations and Future Improvements
 
-The dataset is sparse, with relatively few watched movies per user.
+The dataset is sparse, with many users having only a few watched movies.
 
-BM25 Item-KNN performed poorly as a standalone recommendation model, while global popularity provided a much stronger baseline.
+BM25 Item-KNN performed poorly as a standalone recommender, and adding BM25 did not meaningfully improve accuracy over popularity.
 
-The hybrid achieved only a very small validation improvement over popularity.
+The model also uses precomputed recommendations, so new user activity is not reflected until retraining.
 
-The recommendation model also relies on precomputed recommendations, meaning new user behavior is not reflected until the model is retrained and exported.
-
-Possible future improvements include:
-
+Possible improvements include:
 - Collecting longer user watch histories
-- Exploring different similarity weighting methods
 - Using watch completion information
 - Incorporating ratings into personalized models
-- Comparing with Implicit ALS and other ranking models
-- Experimenting with stronger personalization techniques
-- Automating retraining as new interaction data becomes available
+- Exploring alternative similarity methods
+- Improving personalization for users with longer histories
+- Automating retraining as new data becomes available
 
-Future experiments should use a separate validation set to reduce the risk of overfitting model choices to the final test data.
+Overall, Model A provides a working hybrid recommender with reproducible evaluation and low inference latency. Our experiments also show that global popularity remains a strong baseline for this dataset.
 
-Overall, Model A provides a working hybrid recommendation system with reproducible offline evaluation, low inference latency, and a relatively small serving artifact. The experiments also demonstrate the challenges of personalization when user interaction histories are sparse.
+## 9. Previous Results
 
-## October 23 Dataset Update
+Earlier trained models and evaluation results are preserved for reproducibility.
 
-Model A was retrained using the October 23 MovieLog4 snapshot containing
-1,116,128 training watch interactions from 227,198 users and 26,779 movies.
+| Snapshot | Macro Recall@20 | Results |
+|---|---:|---|
+| October 21 | 0.069330 | `results/model_a/metrics.json` |
+| October 23 | 0.069340 | `results/model_a/metrics_20261023.json` |
+| October 24 | 0.070129 | `results/model_a/metrics_20261024.json` |
 
-Additional validation experiments compared fixed popularity/BM25 weights,
-adaptive hybrid weighting based on user history, and BM25 reranking.
-Popularity-only achieved the highest validation Macro Recall@20 (0.067838).
-The fixed 75/25 hybrid achieved 0.067775, while the adaptive hybrid
-matched popularity-only. BM25 reranking did not improve validation recall.
-
-The final 75% popularity + 25% BM25 hybrid was evaluated on the October 23
-held-out test set.
-
-| Metric | Result |
-|---|---:|
-| Evaluated users | 198,405 |
-| Correct recommendations | 20,764 |
-| Macro Recall@20 | 0.069340 |
-| Micro Recall@20 | 0.068953 |
-| Training + export time (Mac) | 37.10 seconds |
-| Model size | 1.53 MiB |
-| Mean inference latency (Mac) | 0.1011 ms |
-| P95 inference latency (Mac) | 0.0933 ms |
-
-Inference measurements use Flask's in-process test client and exclude
-network latency.
-
-The October 23 model is saved at
-`models/model_a/model_a_20261023.json.gz`.
-
-Detailed metrics are available in
-`results/model_a/metrics_20261023.json`.
-
-## October 24 Dataset Update
-
-Model A was retrained on the October 24 MovieLog4 snapshot using
-1,291,260 training watch interactions from 242,053 users and 26,797 movies.
-
-Validation compared popularity-only, fixed popularity/BM25 mixtures,
-and adaptive hybrid weighting. The 99% popularity + 1% BM25 configuration
-achieved the highest validation Macro Recall@20 (0.068261), just one
-additional hit over popularity-only.
-
-The exported Model A remains the fixed 75% popularity + 25% BM25 hybrid
-for consistency with earlier versions.
-
-| Metric | October 24 Result |
-|---|---:|
-| Evaluated users | 213,292 |
-| Correct recommendations | 23,956 |
-| Macro Recall@20 | 0.070129 |
-| Micro Recall@20 | 0.069387 |
-| Training + export time (Mac) | 39.31 seconds |
-| Model size | 1.60 MiB |
-| Mean inference latency (Mac) | 0.1032 ms |
-| P95 inference latency (Mac) | 0.0961 ms |
-
-Inference measurements use Flask's in-process test client and exclude
-network latency.
-
-Model artifact: `models/model_a/model_a_20261024.json.gz`
-
-Detailed results: `results/model_a/metrics_20261024.json`
+The snapshots contain different test sets, so changes in recall should not be interpreted as improvements caused only by the model.
