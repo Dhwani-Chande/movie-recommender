@@ -74,10 +74,7 @@ address for now.
 
 ### What Milestone 1 is graded on
 
-The full specification is here, and these points come straight from it:
-https://github.com/mlip-cmu/s2024/blob/main/assignments/project.md
-
-Two of them catch teams out every year, so plan for them now:
+**100 points.** Two of them catch teams out every year, so plan for them now:
 
 - **At least 2,000 successful requests** in the 24 hours before or after you submit. Successful means
   a well-formed answer inside the time limit, counted from the `status 200` lines in your own topic.
@@ -85,12 +82,29 @@ Two of them catch teams out every year, so plan for them now:
 - **At least 10% of answers must be personalized**, meaning not the same list for every user. Returning
   one popularity ranking to everybody scores zero on that line even though every request returns 200.
 
-The report also needs a comparison of **two different models** across four qualities, accuracy,
-training cost, inference cost, and model size, each defined as metric, data, and operationalization,
-with an argument for which one you would put in production.
+The report also needs a comparison of **at least two different models** across four qualities,
+accuracy, training cost, inference cost, and model size, each defined as metric, data, and
+operationalization, with an argument for which one you would put in production.
 
 Keep **meeting notes** from the start. The notes have to say who was doing what, by when. Notes
 without a due date on each task lose the full 10 points for that section, however well written.
+
+The full breakdown:
+
+| Points | What |
+|---|---|
+| 10 | The data used and the learning technique selected are described, with an explanation of why the approach suits the problem |
+| 10 | A link to the implementation of the learning step, matching the description |
+| 20 | Metrics for all four qualities, each in the three steps of metric, data and operationalization, with results reported for every candidate compared |
+| 10 | An argument for which of the compared models should go to production, referring to the measurements |
+| 10 | The prediction service described, including how a ranking is computed from the model |
+| 10 | A link to the implementation of the prediction service, matching the description |
+| 10 | Team organization: communication channels, processes, and meeting notes that say who was doing what by when |
+| 10 | At least 2,000 recommendation requests answered successfully in the 24-hour window |
+| 10 | At least 10% of answers in that window personalized |
+| **100** | |
+
+The last two rows are measured from `movielog4` rather than from the report.
 
 ## Working here
 
