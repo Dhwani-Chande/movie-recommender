@@ -104,7 +104,7 @@ The full breakdown:
 | 10 | At least 10% of answers in that window personalized |
 | **100** | |
 
-The last two rows are measured from `movielog1` rather than from the report.
+The last two rows are measured from `movielog4` rather than from the report.
 
 ## Working here
 
