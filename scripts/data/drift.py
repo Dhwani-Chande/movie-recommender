@@ -8,7 +8,7 @@ compared with later windows.
 ``compare(reference, current)`` returns findings of three kinds:
 
   schema   absolute limits on the current window alone: share of unparseable
-           lines, share of events with out-of-range values, API answers that
+           lines, share of each event kind with out-of-range values, API answers that
            break the schema, /recommend failures, latency, personalization.
   drift    Population Stability Index (PSI) per distribution. PSI < 0.1 is
            stable, 0.1-0.25 a moderate shift (warn), > 0.25 a strong one (alert).
@@ -111,10 +111,11 @@ class ProfileBuilder:
         violations = check_event(result, self.now)
         if violations:
             self.counts["violating_events"] += 1
+            self.counts[f"violating_events.{result.kind}"] += 1
             for violation in violations:
                 key = f"{result.kind}.{violation.field}.{violation.code}"
                 self._inc("violation", key)
-                self.add_example(key, str(result))
+                self.add_example(key, f"user {result.user_id} at {result.timestamp:%Y-%m-%dT%H:%M:%S}: {violation}")
             return  # keep invalid values out of the distributions
         if isinstance(result, WatchEvent):
             self._inc("watch_minute", _bin(result.minute, MINUTE_EDGES, MINUTE_LABELS))
@@ -204,13 +205,13 @@ def _rate(numerator: float, denominator: float) -> float | None:
     return numerator / denominator if denominator else None
 
 
-def _upper(metric: str, value: float | None, t: dict[str, float], message: str) -> Finding:
-    """Higher is worse."""
+def _upper(metric: str, value: float | None, t: dict[str, float], message: str, name: str | None = None) -> Finding:
+    """Higher is worse. ``metric`` selects the thresholds; ``name`` labels the finding."""
     warn, alert = t.get(f"{metric}.warn"), t.get(f"{metric}.alert")
     if value is None:
-        return Finding("schema", metric, "skipped", None, "", "no data in this window")
+        return Finding("schema", name or metric, "skipped", None, "", "no data in this window")
     severity = "alert" if alert is not None and value > alert else "warn" if warn is not None and value > warn else "ok"
-    return Finding("schema", metric, severity, round(value, 6), f"warn > {warn}, alert > {alert}", message)
+    return Finding("schema", name or metric, severity, round(value, 6), f"warn > {warn}, alert > {alert}", message)
 
 
 def _lower(metric: str, value: float | None, t: dict[str, float], message: str) -> Finding:
@@ -229,9 +230,13 @@ def schema_findings(profile: dict[str, Any], t: dict[str, float]) -> list[Findin
     out = [
         _upper("parse_failure_rate", _rate(c.get("data_failures", 0), data_lines), t,
                "Kafka lines that do not parse: " + _top(d.get("parse_failure", {}), exclude=NOT_DATA_PROBLEMS)),
-        _upper("violation_rate", _rate(c.get("violating_events", 0), c.get("events", 0)), t,
-               "parsed events with out-of-range values: " + _top(d.get("violation", {}))),
     ]
+    # per event kind, so 100 bad ratings are not diluted by 100,000 watch events
+    kinds = d.get("event_kind", {})
+    for kind in ("watch", "rate", "request"):
+        bad = {k: v for k, v in d.get("violation", {}).items() if k.startswith(kind + ".")}
+        out.append(_upper("violation_rate", _rate(c.get(f"violating_events.{kind}", 0), kinds.get(kind, 0)), t,
+                          f"{kind} events with out-of-range values: " + _top(bad), name=f"violation_rate[{kind}]"))
     api = d.get("api_outcome", {})
     for kind in ("user", "movie"):
         answered = sum(api.get(f"{kind}.{o}", 0) for o in ("ok", "not_found", "schema_error", "error"))

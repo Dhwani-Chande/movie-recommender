@@ -75,6 +75,8 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(c["distinct_result_lists"], 5)
         self.assertEqual(d["response_time"], {"<50": 4, "800+": 1})
         self.assertEqual(p["examples"]["bad_field_count"], ["corrupted line", "corrupted line"])
+        self.assertEqual(p["examples"]["rate.rating.out_of_range"], ["user 0 at 2026-11-01T11:00:00: rating: out_of_range (9)"])
+        self.assertEqual(c["violating_events.rate"], 1)
         self.assertEqual(p["meta"]["first_event"], "2026-11-01T10:00:00+00:00")
         self.assertEqual(p["meta"]["last_event"], "2026-11-01T12:00:00.500000+00:00")
 
@@ -105,7 +107,9 @@ class CompareTests(unittest.TestCase):
         findings = by_metric(compare(self.reference, profile(stream(junk=50, bad_ratings=30))), "schema")
         self.assertEqual(findings["parse_failure_rate"].severity, "alert")
         self.assertIn("bad_field_count=50", findings["parse_failure_rate"].message)
-        self.assertEqual(findings["violation_rate"].severity, "alert")
+        self.assertEqual(findings["violation_rate[rate]"].severity, "alert")
+        self.assertIn("rate.rating.out_of_range=30", findings["violation_rate[rate]"].message)
+        self.assertEqual(findings["violation_rate[watch]"].severity, "ok")
 
     def test_rating_drift_alerts(self):
         drifted = profile(stream(ratings=(1, 1, 1, 1, 2)))
