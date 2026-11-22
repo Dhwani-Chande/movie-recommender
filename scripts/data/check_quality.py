@@ -13,7 +13,11 @@ Compare two profiles and write a report; exits 1 if anything reaches --fail-on:
     python -m scripts.data.check_quality compare results/data_quality/reference_profile.json \\
         results/data_quality/current.json --report results/data_quality/report.md
 
-``check`` does both in one step.
+``check`` does both in one step. ``summarize`` tabulates many profiles against one
+reference (see scripts/data/quality_history.sh, which samples the whole topic):
+
+    python -m scripts.data.check_quality summarize --reference results/data_quality/reference_profile.json \
+        results/data_quality/history/profile_*.json --out results/data_quality/history/summary.md
 """
 
 from __future__ import annotations
@@ -30,7 +34,8 @@ from typing import Any, Iterable, TextIO
 
 from scripts.data.api_client import ApiError, ApiUnavailable, MetadataClient
 from scripts.data.drift import (
-    DEFAULT_THRESHOLDS, SEVERITY_ORDER, ProfileBuilder, compare, findings_as_dicts, render_report, worst,
+    DEFAULT_THRESHOLDS, SEVERITY_ORDER, ProfileBuilder, compare, findings_as_dicts, render_report, render_summary,
+    summary_row, worst,
 )
 from scripts.data.kafka_parser import ParseFailure, iter_events
 from scripts.data.schema import SchemaError
@@ -143,10 +148,13 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--sample-movies", type=int, default=200)
         p.add_argument("--label", help="name for this window in reports (default: the log path)")
 
+    def thresholds_option(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--thresholds", help="JSON file overriding DEFAULT_THRESHOLDS")
+
     def compare_options(p: argparse.ArgumentParser) -> None:
         p.add_argument("--report", help="write the Markdown report here")
         p.add_argument("--findings", help="write findings as JSON here")
-        p.add_argument("--thresholds", help="JSON file overriding DEFAULT_THRESHOLDS")
+        thresholds_option(p)
         p.add_argument("--fail-on", choices=["alert", "warn", "never"], default="alert")
 
     p = sub.add_parser("profile", help="build a profile from a Kafka log")
@@ -164,7 +172,26 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--save-profile", help="also write the new profile here")
     compare_options(p)
 
+    p = sub.add_parser("summarize", help="tabulate many profiles against one reference")
+    p.add_argument("profiles", nargs="+")
+    p.add_argument("--reference", required=True)
+    p.add_argument("--out", help="write the Markdown table here")
+    p.add_argument("--json", help="write the rows as JSON here")
+    thresholds_option(p)
+
     args = parser.parse_args(argv)
+    if args.command == "summarize":
+        reference = json.loads(Path(args.reference).read_text())
+        thresholds = json.loads(Path(args.thresholds).read_text()) if args.thresholds else None
+        rows = [summary_row(reference, json.loads(Path(path).read_text()), thresholds) for path in args.profiles]
+        text = render_summary(rows)
+        if args.out:
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.out).write_text(text)
+        if args.json:
+            write_json(args.json, rows)
+        sys.stdout.write(text)
+        return 0
     if args.command == "profile":
         write_json(args.out, build_profile(args))
         return 0

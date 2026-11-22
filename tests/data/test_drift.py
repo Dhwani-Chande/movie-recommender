@@ -4,7 +4,7 @@ from datetime import date, datetime, timezone
 import unittest
 
 from scripts.data.drift import (
-    DEFAULT_THRESHOLDS, Finding, ProfileBuilder, compare, psi, render_report, worst,
+    DEFAULT_THRESHOLDS, Finding, ProfileBuilder, compare, psi, render_report, render_summary, summary_row, worst,
 )
 from scripts.data.kafka_parser import iter_events
 from scripts.data.schema import MovieInfo, UserProfile
@@ -185,6 +185,29 @@ class ReportTests(unittest.TestCase):
     def test_worst(self):
         self.assertEqual(worst([]), "ok")
         self.assertEqual(worst([Finding("x", "m", "skipped", None, "", ""), Finding("x", "m", "warn", 1, "", "")]), "warn")
+
+
+class SummaryTests(unittest.TestCase):
+    def test_rows_and_table(self):
+        reference = profile(stream())
+        clean = summary_row(reference, profile(stream()))
+        self.assertEqual((clean["overall"], clean["flagged"], clean["request_success_rate"]), ("ok", [], 1.0))
+        self.assertEqual(clean["lines"], 1400)
+        bad = summary_row(reference, profile(stream(ratings=(1,), junk=50, bad_ratings=30)))
+        self.assertEqual(bad["overall"], "alert")
+        self.assertEqual(bad["max_psi_metric"], "rating")
+        self.assertGreater(bad["max_violation_rate"], 0.1)
+        self.assertIn("parse_failure_rate (alert)", bad["flagged"])
+
+        empty = summary_row(reference, profile([]))
+        self.assertIsNone(empty["max_psi"])
+
+        text = render_summary([bad, clean, empty])
+        self.assertIn("3 windows: 1 alert, 1 ok, 1 skipped.", text)
+        rows = [line for line in text.splitlines() if line.startswith("| 2026") or line.startswith("| ?")]
+        self.assertEqual(len(rows), 3)
+        self.assertTrue(rows[0].startswith("| ?"))  # windows sorted by start; unknown first
+        self.assertIn("| 100.0% |", rows[1])
 
 
 if __name__ == "__main__":

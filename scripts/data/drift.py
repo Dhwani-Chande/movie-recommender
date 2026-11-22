@@ -335,6 +335,54 @@ def render_report(findings: list[Finding], reference: dict[str, Any], current: d
     return "\n".join(lines) + "\n"
 
 
+def summary_row(reference: dict[str, Any], current: dict[str, Any], thresholds: dict[str, float] | None = None) -> dict[str, Any]:
+    """The headline numbers of one window, for a table across many windows."""
+    findings = compare(reference, current, thresholds)
+    by = {f.metric: f for f in findings}
+    drift = [f for f in findings if f.check == "drift" and f.value is not None]
+    top = max(drift, key=lambda f: f.value, default=None)
+    flagged = [f"{f.metric} ({f.severity})" for f in findings if f.severity in ("warn", "alert")]
+    violations = [f.value for f in findings if f.metric.startswith("violation_rate[") and f.value is not None]
+    return {
+        "window": current["meta"].get("first_event"),
+        "lines": current["counts"].get("lines", 0),
+        "overall": worst(findings),
+        "parse_failure_rate": by["parse_failure_rate"].value,
+        "max_violation_rate": max(violations, default=None),
+        "request_success_rate": by["request_success_rate"].value,
+        "over_latency_budget_rate": by["over_latency_budget_rate"].value,
+        "personalization_rate": by["personalization_rate"].value,
+        "max_psi": top.value if top else None,
+        "max_psi_metric": top.metric if top else None,
+        "flagged": flagged,
+    }
+
+
+def render_summary(rows: list[dict[str, Any]]) -> str:
+    def pct(value: float | None) -> str:
+        return "" if value is None else f"{value:.1%}"
+
+    rows = sorted(rows, key=lambda r: r["window"] or "")
+    counts = Counter(r["overall"] for r in rows)
+    lines = [
+        "# Data quality across windows",
+        "",
+        f"{len(rows)} windows: " + ", ".join(f"{counts[s]} {s}" for s in ("alert", "warn", "ok", "skipped") if counts[s]) + ".",
+        "",
+        "| Window start (UTC) | Lines | Overall | Unparseable | Out-of-range (worst kind) | /recommend 200 | > 800 ms "
+        "| Distinct lists | Largest PSI | Flagged |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for r in rows:
+        psi_text = "" if r["max_psi"] is None else f"{r['max_psi']:.3f} ({r['max_psi_metric']})"
+        lines.append(
+            f"| {(r['window'] or '?')[:16]} | {r['lines']:,} | {r['overall']} | {pct(r['parse_failure_rate'])} "
+            f"| {pct(r['max_violation_rate'])} | {pct(r['request_success_rate'])} | {pct(r['over_latency_budget_rate'])} "
+            f"| {pct(r['personalization_rate'])} | {psi_text} | {_cell(', '.join(r['flagged'])) or '-'} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
 def _cell(text: str) -> str:
     return text.replace("|", "\\|").replace("`", "'").replace("\n", " ")
 

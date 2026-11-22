@@ -124,6 +124,26 @@ class CliTests(unittest.TestCase):
         self.assertEqual(known["known"], 100)  # movie+1 and movie+2: 2 of 40 movies, 2000 watches
 
 
+class SummarizeTests(CliTests):
+    def test_summarize(self):
+        ref, same, bad = (self.tmp / f"{n}.json" for n in ("ref", "same", "bad"))
+        for log, out in (("ref.log", ref), ("same.log", same), ("bad.log", bad)):
+            self.run_cli("profile", self.tmp / log, "--out", out)
+        table, rows = self.tmp / "s" / "summary.md", self.tmp / "s" / "summary.json"
+        code, text = self.run_cli("summarize", "--reference", ref, same, bad, "--out", table, "--json", rows)
+        self.assertEqual(code, 0)
+        self.assertEqual(table.read_text(), text)
+        self.assertIn("2 windows: 1 alert, 1 ok.", text)
+        self.assertEqual(sorted(r["overall"] for r in json.loads(rows.read_text())), ["alert", "ok"])
+
+        thresholds = self.tmp / "t.json"
+        thresholds.write_text(json.dumps({"psi.alert": 1000, "psi.warn": 1000, "parse_failure_rate.alert": 1,
+                                          "parse_failure_rate.warn": 1, "share_ratio.alert": 1e9, "share_ratio.warn": 1e9,
+                                          "new_category_min_share": 1.1}))
+        _, text = self.run_cli("summarize", "--reference", ref, bad, "--thresholds", thresholds)
+        self.assertIn("1 windows: 1 ok.", text)
+
+
 class HelperTests(unittest.TestCase):
     def test_catalog_formats(self):
         with tempfile.TemporaryDirectory() as tmp:
