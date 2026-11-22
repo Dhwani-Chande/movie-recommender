@@ -20,45 +20,54 @@ import pandas as pd
 TEST_FRAC = 0.2
 TS_FMT = "%Y-%m-%dT%H:%M:%S"
 
-out = Path(sys.argv[1])
-w = pd.read_csv(out / "watches.csv.gz", parse_dates=["first_ts", "last_ts"])
-events = pd.read_csv(out / "ratings_events.csv.gz", parse_dates=["ts"])
-requests = pd.read_csv(out / "requests.csv.gz")
 
-# a user can rate the same movie more than once; keep their latest rating
-r = (events.sort_values("ts", kind="stable")
-           .drop_duplicates(["user_id", "movie_id"], keep="last")
-           .reset_index(drop=True))
-r.to_csv(out / "ratings.csv.gz", index=False, date_format=TS_FMT)
+def dedupe_ratings(events: pd.DataFrame) -> pd.DataFrame:
+    """A user can rate the same movie more than once; keep their latest rating."""
+    return (events.sort_values("ts", kind="stable")
+                  .drop_duplicates(["user_id", "movie_id"], keep="last")
+                  .reset_index(drop=True))
 
-w = w.sort_values(["user_id", "first_ts", "movie_id"], kind="stable").reset_index(drop=True)
-n = w.groupby("user_id")["movie_id"].transform("size")
-k = (n * TEST_FRAC).round().clip(lower=1).where(n >= 2, 0)
-rank_from_end = w.groupby("user_id").cumcount(ascending=False)
-is_test = rank_from_end < k
 
-cutoff = w[is_test].groupby("user_id")["first_ts"].min()
-r_cut = r["user_id"].map(cutoff)
-r_test = r_cut.notna() & (r["ts"] >= r_cut)
+def split_by_time(w: pd.DataFrame, r: pd.DataFrame, test_frac: float = TEST_FRAC):
+    """Per-user time split (see module docstring). Returns sorted watches and
+    (train_w, test_w, train_r, test_r)."""
+    w = w.sort_values(["user_id", "first_ts", "movie_id"], kind="stable").reset_index(drop=True)
+    n = w.groupby("user_id")["movie_id"].transform("size")
+    k = (n * test_frac).round().clip(lower=1).where(n >= 2, 0)
+    rank_from_end = w.groupby("user_id").cumcount(ascending=False)
+    is_test = rank_from_end < k
 
-split = out / "split"
-split.mkdir(exist_ok=True)
-train_w, test_w = w[~is_test], w[is_test]
-train_r, test_r = r[~r_test], r[r_test]
-train_w.to_csv(split / "train_watches.csv.gz", index=False, date_format=TS_FMT)
-test_w.to_csv(split / "test_watches.csv.gz", index=False, date_format=TS_FMT)
-train_r.to_csv(split / "train_ratings.csv.gz", index=False, date_format=TS_FMT)
-test_r.to_csv(split / "test_ratings.csv.gz", index=False, date_format=TS_FMT)
-(out / "ratings_events.csv.gz").unlink()
+    cutoff = w[is_test].groupby("user_id")["first_ts"].min()
+    r_cut = r["user_id"].map(cutoff)
+    r_test = r_cut.notna() & (r["ts"] >= r_cut)
+    return w, (w[~is_test], w[is_test], r[~r_test], r[r_test])
 
-ts_min = min(w["first_ts"].min(), r["ts"].min())
-ts_max = max(w["last_ts"].max(), r["ts"].max())
-stats = (out / "stats.txt").read_text().rstrip()
-status_counts = requests["status"].value_counts().sort_index()
-status_summary = ", ".join(f"{s}: {c:,}" for s, c in status_counts.items()) or "none yet"
-built = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
 
-(out / "README.txt").write_text(f"""movielog4 data snapshot (team 4), built {built}
+def main(out: Path) -> None:
+    w = pd.read_csv(out / "watches.csv.gz", parse_dates=["first_ts", "last_ts"])
+    events = pd.read_csv(out / "ratings_events.csv.gz", parse_dates=["ts"])
+    requests = pd.read_csv(out / "requests.csv.gz")
+
+    r = dedupe_ratings(events)
+    r.to_csv(out / "ratings.csv.gz", index=False, date_format=TS_FMT)
+
+    w, (train_w, test_w, train_r, test_r) = split_by_time(w, r)
+    split = out / "split"
+    split.mkdir(exist_ok=True)
+    train_w.to_csv(split / "train_watches.csv.gz", index=False, date_format=TS_FMT)
+    test_w.to_csv(split / "test_watches.csv.gz", index=False, date_format=TS_FMT)
+    train_r.to_csv(split / "train_ratings.csv.gz", index=False, date_format=TS_FMT)
+    test_r.to_csv(split / "test_ratings.csv.gz", index=False, date_format=TS_FMT)
+    (out / "ratings_events.csv.gz").unlink()
+
+    ts_min = min(w["first_ts"].min(), r["ts"].min())
+    ts_max = max(w["last_ts"].max(), r["ts"].max())
+    stats = (out / "stats.txt").read_text().rstrip()
+    status_counts = requests["status"].value_counts().sort_index()
+    status_summary = ", ".join(f"{s}: {c:,}" for s, c in status_counts.items()) or "none yet"
+    built = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+
+    (out / "README.txt").write_text(f"""movielog4 data snapshot (team 4), built {built}
 Events from {ts_min:%Y-%m-%dT%H:%M:%S} to {ts_max:%Y-%m-%dT%H:%M:%S} UTC.
 
 FILES
@@ -106,4 +115,8 @@ LOAD
   r = pd.read_csv("ratings.csv.gz", parse_dates=["ts"])
   train = pd.read_csv("split/train_ratings.csv.gz", parse_dates=["ts"])
 """)
-print((out / "README.txt").read_text())
+    print((out / "README.txt").read_text())
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))
