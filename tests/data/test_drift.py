@@ -90,6 +90,7 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(d["watch_movie_known"], {"known": 1, "unknown": 9})
         self.assertEqual((c["requests"], c["requests_ok"], c["requests_over_budget"]), (5, 5, 1))
         self.assertEqual(c["distinct_result_lists"], 5)
+        self.assertEqual(c["most_common_list_count"], 1)
         self.assertEqual(d["response_time"], {"<50": 4, "800+": 1})
         self.assertEqual(p["examples"]["bad_field_count"], ["corrupted line", "corrupted line"])
         self.assertEqual(p["examples"]["rate.rating.out_of_range"], ["user 0 at 2026-11-01T11:00:00: rating: out_of_range (9)"])
@@ -154,6 +155,19 @@ class CompareTests(unittest.TestCase):
     def test_tiny_new_category_is_ignored(self):
         current = profile(stream(extra=["2026-11-01T12:00:00,1,recommendation request h:8082, status 502, result: x, 1 ms"]))
         self.assertNotIn("request_status[502]", by_metric(compare(self.reference, current), "shift"))
+
+    def test_personalization_follows_the_m1_definition(self):
+        # 70% get the same fallback list, 30% share one other list: few distinct lists, but 30% personalized
+        lines = [f"2026-11-01T12:00:00,{i},recommendation request h:8082, status 200, result: "
+                 + ("top+1, top+2" if i % 10 < 7 else "mine+1, mine+2") + ", 20 ms" for i in range(200)]
+        finding = by_metric(compare(self.reference, profile(lines)))["personalization_rate"]
+        self.assertEqual((finding.severity, finding.value), ("ok", 0.3))
+        self.assertIn("2 distinct lists in 200 answers", finding.message)
+
+    def test_old_profiles_without_list_counts_are_skipped(self):
+        old = profile(stream())
+        del old["counts"]["most_common_list_count"]
+        self.assertEqual(by_metric(compare(self.reference, old))["personalization_rate"].severity, "skipped")
 
     def test_latency_and_personalization(self):
         findings = by_metric(compare(self.reference, profile(stream(ms=950, personalized=False))), "schema")

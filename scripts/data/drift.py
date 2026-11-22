@@ -84,7 +84,7 @@ class ProfileBuilder:
         self.first: datetime | None = None
         self.last: datetime | None = None
         self._users: set[str] = set()
-        self._result_lists: set[bytes] = set()
+        self._result_lists: Counter[bytes] = Counter()
 
     def _inc(self, dist: str, key: str, n: int = 1) -> None:
         self.dists.setdefault(dist, Counter())[key] += n
@@ -130,7 +130,7 @@ class ProfileBuilder:
             self._inc("response_time", _bin(result.response_time_ms, LATENCY_EDGES, LATENCY_LABELS))
             if result.status == 200:
                 self.counts["requests_ok"] += 1
-                self._result_lists.add(hashlib.sha1(",".join(result.results).encode()).digest())
+                self._result_lists[hashlib.sha1(",".join(result.results).encode()).digest()] += 1
                 if result.response_time_ms > LATENCY_BUDGET_MS:
                     self.counts["requests_over_budget"] += 1
 
@@ -162,6 +162,7 @@ class ProfileBuilder:
         counts = dict(self.counts)
         counts["distinct_users"] = len(self._users)
         counts["distinct_result_lists"] = len(self._result_lists)
+        counts["most_common_list_count"] = max(self._result_lists.values(), default=0)
         return {
             "version": PROFILE_VERSION,
             "meta": {
@@ -261,8 +262,13 @@ def schema_findings(profile: dict[str, Any], t: dict[str, float]) -> list[Findin
                       "/recommend calls answered with status 200: " + _top(d.get("request_status", {}))))
     out.append(_upper("over_latency_budget_rate", _rate(c.get("requests_over_budget", 0), c.get("requests_ok", 0)), t,
                       f"status-200 answers slower than {LATENCY_BUDGET_MS} ms"))
-    out.append(_lower("personalization_rate", _rate(c.get("distinct_result_lists", 0), c.get("requests_ok", 0)), t,
-                      "distinct recommendation lists per successful request (1.0 = all different)"))
+    # M1's definition: an answer is personalized when it is not the list everyone gets.
+    # Profiles written before most_common_list_count existed cannot be judged.
+    ok = c.get("requests_ok", 0)
+    personalized = _rate(ok - c["most_common_list_count"], ok) if "most_common_list_count" in c else None
+    out.append(_lower("personalization_rate", personalized, t,
+                      f"successful answers that differ from the most common list "
+                      f"({c.get('distinct_result_lists', 0):,} distinct lists in {ok:,} answers)"))
     return out
 
 
@@ -385,7 +391,7 @@ def render_summary(rows: list[dict[str, Any]]) -> str:
         f"{len(rows)} windows: " + ", ".join(f"{counts[s]} {s}" for s in ("alert", "warn", "ok", "skipped") if counts[s]) + ".",
         "",
         "| Window start (UTC) | Lines | Overall | Unparseable | Out-of-range (worst kind) | /recommend 200 | > 800 ms "
-        "| Distinct lists | Largest PSI | Flagged |",
+        "| Personalized | Largest PSI | Flagged |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in rows:
