@@ -30,6 +30,12 @@ Thresholds are in `DEFAULT_THRESHOLDS` and can be overridden with `--thresholds 
 PSI warn > 0.1, alert > 0.25; category share x3 warn, x10 alert (this catches rare categories such as
 ratings, where PSI barely moves); parse failures and out-of-range values warn > 0.1%, alert > 1%.
 
+PSI thresholds apply to PSI *minus the noise floor*, the PSI that sampling alone produces when nothing
+has changed: about (K − 1)(1/n_ref + 1/n_cur) for K categories. Without this correction the first
+weekly run raised false alerts on user occupation: 16 categories and 100 vs 200 sampled users give a
+floor of 0.225, almost the 0.25 alert line, even though the user table never changes. A test checks the
+formula against simulated samples.
+
 ## Running it
 
 ```
@@ -48,7 +54,7 @@ kcat -b localhost:9092 -t movielog4 -C -o -100000 -e -q \
 python -m pytest tests/data --cov=scripts/data --cov-report=term-missing
 ```
 
-80 tests; 99% line coverage of `scripts/data` (the misses are `if __name__ == "__main__"` lines).
+89 tests; 99% line coverage of `scripts/data` (the misses are `if __name__ == "__main__"` lines).
 
 ## Results, 2026-11-22
 
@@ -62,6 +68,26 @@ The reference profile ([`reference_profile.json`](../../results/data_quality/ref
 - [Fault injection](../../results/data_quality/report_injected_example.md), the same window with truncated
   lines, a new action type, broken watch paths, out-of-range ratings and ratings shifted to 1: every fault
   raises an alert, and the report lists example lines for each.
+
+### Across the full Kafka retention, Nov 15-22
+
+[`quality_history.sh`](../../scripts/data/quality_history.sh) samples 100k messages every 6 hours across the
+7 days Kafka keeps (29 windows, 2.9M messages, plus 100 users and 100 movies from the API per window), and
+[`summary.md`](../../results/data_quality/history/summary.md) tabulates them. Rerunning it adds only new windows.
+
+- **Inputs are clean.** No unparseable lines and no out-of-range values in any window, and no API
+  schema errors. User and movie metadata show no drift.
+- **Ratings drifted moderately** (warn in 4 of 29 windows). 5-star ratings rose from 20% of ratings in
+  October to about 30-34%, and 3-star ratings fell from 25% to about 16%. One plausible cause is that we
+  recommend popular, highly rated films, so users rate what they were shown. Worth discussing with the
+  online evaluation.
+- **Our latency follows the time of day** (alert in 14 windows). The share of answers taking 50-199 ms
+  (instead of under 50 ms) averages 24% in the 00:00 UTC windows and 18% at 18:00 UTC, against 1-4% at
+  06:00 and 12:00 UTC and 1.6% in October, and it is rising (14.5% on Nov 16 to 35.8% on Nov 22 at 00:00).
+  Nothing comes near the 800 ms budget, so this is load, not failure.
+- **Two persistent service problems.** Status-200 answers range from 94.8% to 98.8% (below 98% in 26 of
+  29 windows; the rest are connection resets), and only 5.6-9.1% of answers are distinct lists, below the
+  10% personalization bar in every window.
 
 The README's "roughly one rating in 3,000 messages" does not match the data. Ratings were about 0.5% of
 messages in October and still are, so rating volume has not drifted.

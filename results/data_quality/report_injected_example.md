@@ -8,8 +8,8 @@ Overall: **ALERT**
 
 | Severity | Check | Metric | Value | Threshold | Detail |
 |---|---|---|---|---|---|
-| alert | drift | `event_kind` | 0.2812 | PSI warn > 0.1, alert > 0.25 | reference 300,000 vs current 100,588 observations |
-| alert | drift | `rating` | 8.6701 | PSI warn > 0.1, alert > 0.25 | reference 1,603 vs current 489 observations |
+| alert | drift | `event_kind` | 0.2812 | PSI - noise floor: warn > 0.1, alert > 0.25 | reference 300,000 vs current 100,588 observations; noise floor 0.000 |
+| alert | drift | `rating` | 8.6701 | PSI - noise floor: warn > 0.1, alert > 0.25 | reference 1,603 vs current 489 observations; noise floor 0.011 |
 | alert | schema | `parse_failure_rate` | 0.028652 | warn > 0.001, alert > 0.01 | Kafka lines that do not parse: bad_field_count=2,440, unknown_action=241, bad_watch_path=201 |
 | alert | schema | `violation_rate[rate]` | 0.140598 | warn > 0.001, alert > 0.01 | rate events with out-of-range values: rate.rating.out_of_range=80 |
 | alert | shift | `rating[1]` | 261.594 | x3 warn, x10 alert | share 0.312% -> 81.595% |
@@ -18,10 +18,10 @@ Overall: **ALERT**
 | warn | schema | `personalization_rate` | 0.085987 | warn < 0.1 | distinct recommendation lists per successful request (1.0 = all different) |
 | warn | schema | `request_success_rate` | 0.95586 | warn < 0.98, alert < 0.9 | /recommend calls answered with status 200: 200=628, 0=29 |
 | warn | shift | `event_kind[failure]` | 0.028652 | absent from reference | new category: 2,882 observations (2.87%) |
-| ok | drift | `request_status` | 0.0092 | PSI warn > 0.1, alert > 0.25 | reference 1,344 vs current 657 observations |
-| ok | drift | `response_time` | 0.0012 | PSI warn > 0.1, alert > 0.25 | reference 1,344 vs current 657 observations |
-| ok | drift | `watch_minute` | 0.0947 | PSI warn > 0.1, alert > 0.25 | reference 297,053 vs current 96,480 observations |
-| ok | drift | `watch_movie_known` | 0.0001 | PSI warn > 0.1, alert > 0.25 | reference 297,053 vs current 96,480 observations |
+| ok | drift | `request_status` | 0.0092 | PSI - noise floor: warn > 0.1, alert > 0.25 | reference 1,344 vs current 657 observations; noise floor 0.002 |
+| ok | drift | `response_time` | 0.0012 | PSI - noise floor: warn > 0.1, alert > 0.25 | reference 1,344 vs current 657 observations; noise floor 0.002 |
+| ok | drift | `watch_minute` | 0.0947 | PSI - noise floor: warn > 0.1, alert > 0.25 | reference 297,053 vs current 96,480 observations; noise floor 0.000 |
+| ok | drift | `watch_movie_known` | 0.0001 | PSI - noise floor: warn > 0.1, alert > 0.25 | reference 297,053 vs current 96,480 observations; noise floor 0.000 |
 | ok | schema | `over_latency_budget_rate` | 0 | warn > 0.01, alert > 0.05 | status-200 answers slower than 800 ms |
 | ok | schema | `violation_rate[request]` | 0 | warn > 0.001, alert > 0.01 | request events with out-of-range values: none |
 | ok | schema | `violation_rate[watch]` | 0 | warn > 0.001, alert > 0.01 | watch events with out-of-range values: none |

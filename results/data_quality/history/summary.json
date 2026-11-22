@@ -1,0 +1,507 @@
+[
+  {
+    "flagged": [
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.2571,
+    "max_psi_metric": "user_occupation",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.091205,
+    "request_success_rate": 0.968454,
+    "window": "2026-11-15T06:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "personalization_rate (warn)",
+      "request_success_rate (warn)",
+      "response_time[50-199] (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.1561,
+    "max_psi_metric": "movie_decade",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.066752,
+    "request_success_rate": 0.970112,
+    "window": "2026-11-15T12:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (alert)",
+      "response_time[50-199] (alert)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.4292,
+    "max_psi_metric": "response_time",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "alert",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.063183,
+    "request_success_rate": 0.969376,
+    "window": "2026-11-15T18:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (alert)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)",
+      "response_time[50-199] (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.3045,
+    "max_psi_metric": "response_time",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "alert",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.070605,
+    "request_success_rate": 0.967922,
+    "window": "2026-11-16T00:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "rating (warn)",
+      "user_age (warn)",
+      "watch_minute (warn)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)",
+      "rating[2] (warn)",
+      "user_age[18-24] (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.2527,
+    "max_psi_metric": "user_occupation",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.074313,
+    "request_success_rate": 0.967187,
+    "window": "2026-11-16T06:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.1323,
+    "max_psi_metric": "user_occupation",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.064087,
+    "request_success_rate": 0.975236,
+    "window": "2026-11-16T12:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (alert)",
+      "response_time[50-199] (alert)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.4119,
+    "max_psi_metric": "response_time",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "alert",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.055809,
+    "request_success_rate": 0.975556,
+    "window": "2026-11-16T18:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (alert)",
+      "response_time[50-199] (alert)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.6156,
+    "max_psi_metric": "response_time",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "alert",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.073171,
+    "request_success_rate": 0.977483,
+    "window": "2026-11-17T00:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.2955,
+    "max_psi_metric": "user_occupation",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.086614,
+    "request_success_rate": 0.954887,
+    "window": "2026-11-17T06:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.1997,
+    "max_psi_metric": "user_occupation",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.07702,
+    "request_success_rate": 0.956522,
+    "window": "2026-11-17T12:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (alert)",
+      "response_time[50-199] (alert)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.4799,
+    "max_psi_metric": "response_time",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "alert",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.059371,
+    "request_success_rate": 0.97282,
+    "window": "2026-11-17T18:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (alert)",
+      "response_time[50-199] (alert)",
+      "personalization_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.5471,
+    "max_psi_metric": "response_time",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "alert",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.071629,
+    "request_success_rate": 0.987517,
+    "window": "2026-11-18T00:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "rating (warn)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)",
+      "rating[2] (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.2442,
+    "max_psi_metric": "user_occupation",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.076299,
+    "request_success_rate": 0.958009,
+    "window": "2026-11-18T06:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "personalization_rate (warn)",
+      "request_success_rate (warn)",
+      "response_time[50-199] (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.1769,
+    "max_psi_metric": "user_occupation",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.070292,
+    "request_success_rate": 0.961735,
+    "window": "2026-11-18T12:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (alert)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)",
+      "response_time[50-199] (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.3426,
+    "max_psi_metric": "response_time",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "alert",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.069175,
+    "request_success_rate": 0.975148,
+    "window": "2026-11-18T18:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (alert)",
+      "response_time[50-199] (alert)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.5941,
+    "max_psi_metric": "response_time",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "alert",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.069348,
+    "request_success_rate": 0.97829,
+    "window": "2026-11-19T00:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.1137,
+    "max_psi_metric": "user_occupation",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.076246,
+    "request_success_rate": 0.956522,
+    "window": "2026-11-19T06:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "personalization_rate (warn)",
+      "request_success_rate (warn)",
+      "rating[2] (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.1354,
+    "max_psi_metric": "user_occupation",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.071244,
+    "request_success_rate": 0.957816,
+    "window": "2026-11-19T12:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (alert)",
+      "response_time[50-199] (alert)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.4063,
+    "max_psi_metric": "response_time",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "alert",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.057279,
+    "request_success_rate": 0.972158,
+    "window": "2026-11-19T18:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (alert)",
+      "response_time[50-199] (alert)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.86,
+    "max_psi_metric": "response_time",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "alert",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.074453,
+    "request_success_rate": 0.964789,
+    "window": "2026-11-20T00:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "rating (warn)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)",
+      "rating[2] (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.2831,
+    "max_psi_metric": "user_occupation",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.088481,
+    "request_success_rate": 0.973984,
+    "window": "2026-11-20T06:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.1351,
+    "max_psi_metric": "user_occupation",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.060881,
+    "request_success_rate": 0.974747,
+    "window": "2026-11-20T12:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (alert)",
+      "response_time[50-199] (alert)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.3535,
+    "max_psi_metric": "response_time",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "alert",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.059859,
+    "request_success_rate": 0.962712,
+    "window": "2026-11-20T18:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (alert)",
+      "response_time[50-199] (alert)",
+      "personalization_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.7328,
+    "max_psi_metric": "response_time",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "alert",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.065997,
+    "request_success_rate": 0.984463,
+    "window": "2026-11-21T00:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (warn)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)",
+      "response_time[50-199] (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.245,
+    "max_psi_metric": "user_occupation",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.080128,
+    "request_success_rate": 0.948328,
+    "window": "2026-11-21T06:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.1872,
+    "max_psi_metric": "movie_decade",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.070025,
+    "request_success_rate": 0.959906,
+    "window": "2026-11-21T12:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (alert)",
+      "response_time[50-199] (alert)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.6597,
+    "max_psi_metric": "response_time",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "alert",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.068376,
+    "request_success_rate": 0.966942,
+    "window": "2026-11-21T18:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "response_time (alert)",
+      "response_time[50-199] (alert)",
+      "personalization_rate (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 1.2088,
+    "max_psi_metric": "response_time",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "alert",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.070175,
+    "request_success_rate": 0.985372,
+    "window": "2026-11-22T00:00:00+00:00"
+  },
+  {
+    "flagged": [
+      "rating (warn)",
+      "personalization_rate (warn)",
+      "request_success_rate (warn)",
+      "response_time[50-199] (warn)"
+    ],
+    "lines": 100000,
+    "max_psi": 0.1217,
+    "max_psi_metric": "rating",
+    "max_violation_rate": 0.0,
+    "over_latency_budget_rate": 0.0,
+    "overall": "warn",
+    "parse_failure_rate": 0.0,
+    "personalization_rate": 0.067164,
+    "request_success_rate": 0.966811,
+    "window": "2026-11-22T06:00:00+00:00"
+  }
+]

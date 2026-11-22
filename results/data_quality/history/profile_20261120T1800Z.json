@@ -1,0 +1,118 @@
+{
+  "counts": {
+    "distinct_result_lists": 51,
+    "distinct_users": 47774,
+    "events": 100000,
+    "lines": 100000,
+    "requests": 885,
+    "requests_ok": 852
+  },
+  "distributions": {
+    "api_outcome": {
+      "movie.ok": 100,
+      "user.ok": 100
+    },
+    "event_kind": {
+      "rate": 532,
+      "request": 885,
+      "watch": 98583
+    },
+    "movie_decade": {
+      "1930s": 2,
+      "1940s": 2,
+      "1950s": 5,
+      "1960s": 16,
+      "1970s": 8,
+      "1980s": 6,
+      "1990s": 9,
+      "2000s": 30,
+      "2010s": 22
+    },
+    "movie_genre": {
+      "(none)": 3,
+      "Action": 16,
+      "Adventure": 10,
+      "Animation": 6,
+      "Comedy": 27,
+      "Crime": 13,
+      "Documentary": 5,
+      "Drama": 58,
+      "Family": 4,
+      "Fantasy": 6,
+      "Foreign": 3,
+      "History": 3,
+      "Horror": 9,
+      "Music": 2,
+      "Mystery": 4,
+      "Romance": 18,
+      "Science Fiction": 8,
+      "Thriller": 12,
+      "War": 3,
+      "Western": 2
+    },
+    "rating": {
+      "1": 1,
+      "2": 8,
+      "3": 99,
+      "4": 263,
+      "5": 161
+    },
+    "request_status": {
+      "0": 33,
+      "200": 852
+    },
+    "response_time": {
+      "50-199": 141,
+      "<50": 744
+    },
+    "user_age": {
+      "18-24": 6,
+      "25-34": 79,
+      "35-44": 7,
+      "50-55": 3,
+      "56+": 4,
+      "<18": 1
+    },
+    "user_gender": {
+      "F": 21,
+      "M": 79
+    },
+    "user_occupation": {
+      "K-12 student": 4,
+      "academic/educator": 2,
+      "artist": 4,
+      "clerical/admin": 2,
+      "college/grad student": 24,
+      "executive/managerial": 16,
+      "homemaker": 2,
+      "other or not specified": 7,
+      "programmer": 1,
+      "retired": 3,
+      "sales/marketing": 10,
+      "scientist": 11,
+      "self-employed": 10,
+      "technician/engineer": 2,
+      "writer": 2
+    },
+    "watch_minute": {
+      "0": 888,
+      "1-14": 11771,
+      "120+": 13574,
+      "15-29": 11899,
+      "30-59": 22636,
+      "60-89": 21312,
+      "90-119": 16503
+    },
+    "watch_movie_known": {
+      "known": 98583
+    }
+  },
+  "examples": {},
+  "meta": {
+    "built": "2026-11-22T08:13:06Z",
+    "first_event": "2026-11-20T18:00:00+00:00",
+    "last_event": "2026-11-20T18:02:08+00:00",
+    "source": "movielog4, 100000 messages from 2026-11-20T18:00Z"
+  },
+  "version": 1
+}

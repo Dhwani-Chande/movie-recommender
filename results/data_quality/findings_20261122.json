@@ -17,90 +17,90 @@
   },
   {
     "check": "drift",
-    "message": "reference 300,000 vs current 100,588 observations",
+    "message": "reference 300,000 vs current 100,588 observations; noise floor 0.000",
     "metric": "event_kind",
     "severity": "ok",
-    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "threshold": "PSI - noise floor: warn > 0.1, alert > 0.25",
     "value": 0.001
   },
   {
     "check": "drift",
-    "message": "reference 200 vs current 200 observations",
+    "message": "reference 200 vs current 200 observations; noise floor 0.100",
     "metric": "movie_decade",
     "severity": "ok",
-    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "threshold": "PSI - noise floor: warn > 0.1, alert > 0.25",
     "value": 0.0648
   },
   {
     "check": "drift",
-    "message": "reference 428 vs current 439 observations",
+    "message": "reference 428 vs current 439 observations; noise floor 0.092",
     "metric": "movie_genre",
     "severity": "ok",
-    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "threshold": "PSI - noise floor: warn > 0.1, alert > 0.25",
     "value": 0.0923
   },
   {
     "check": "drift",
-    "message": "reference 1,603 vs current 582 observations",
+    "message": "reference 1,603 vs current 582 observations; noise floor 0.009",
     "metric": "rating",
     "severity": "ok",
-    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "threshold": "PSI - noise floor: warn > 0.1, alert > 0.25",
     "value": 0.0841
   },
   {
     "check": "drift",
-    "message": "reference 1,344 vs current 680 observations",
+    "message": "reference 1,344 vs current 680 observations; noise floor 0.002",
     "metric": "request_status",
     "severity": "ok",
-    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "threshold": "PSI - noise floor: warn > 0.1, alert > 0.25",
     "value": 0.0078
   },
   {
     "check": "drift",
-    "message": "reference 1,344 vs current 680 observations",
+    "message": "reference 1,344 vs current 680 observations; noise floor 0.002",
     "metric": "response_time",
     "severity": "ok",
-    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "threshold": "PSI - noise floor: warn > 0.1, alert > 0.25",
     "value": 0.0008
   },
   {
     "check": "drift",
-    "message": "reference 200 vs current 200 observations",
+    "message": "reference 200 vs current 200 observations; noise floor 0.060",
     "metric": "user_age",
     "severity": "ok",
-    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "threshold": "PSI - noise floor: warn > 0.1, alert > 0.25",
     "value": 0.0219
   },
   {
     "check": "drift",
-    "message": "reference 200 vs current 200 observations",
+    "message": "reference 200 vs current 200 observations; noise floor 0.010",
     "metric": "user_gender",
     "severity": "ok",
-    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "threshold": "PSI - noise floor: warn > 0.1, alert > 0.25",
     "value": 0.0
   },
   {
     "check": "drift",
-    "message": "reference 200 vs current 200 observations",
+    "message": "reference 200 vs current 200 observations; noise floor 0.170",
     "metric": "user_occupation",
     "severity": "ok",
-    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "threshold": "PSI - noise floor: warn > 0.1, alert > 0.25",
     "value": 0.0816
   },
   {
     "check": "drift",
-    "message": "reference 297,053 vs current 99,326 observations",
+    "message": "reference 297,053 vs current 99,326 observations; noise floor 0.000",
     "metric": "watch_minute",
     "severity": "ok",
-    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "threshold": "PSI - noise floor: warn > 0.1, alert > 0.25",
     "value": 0.0949
   },
   {
     "check": "drift",
-    "message": "reference 297,053 vs current 99,326 observations",
+    "message": "reference 297,053 vs current 99,326 observations; noise floor 0.000",
     "metric": "watch_movie_known",
     "severity": "ok",
-    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "threshold": "PSI - noise floor: warn > 0.1, alert > 0.25",
     "value": 0.0002
   },
   {
