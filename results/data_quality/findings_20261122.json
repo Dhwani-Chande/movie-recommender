@@ -1,0 +1,178 @@
+[
+  {
+    "check": "schema",
+    "message": "distinct recommendation lists per successful request (1.0 = all different)",
+    "metric": "personalization_rate",
+    "severity": "warn",
+    "threshold": "warn < 0.1",
+    "value": 0.086022
+  },
+  {
+    "check": "schema",
+    "message": "/recommend calls answered with status 200: 200=651, 0=29",
+    "metric": "request_success_rate",
+    "severity": "warn",
+    "threshold": "warn < 0.98, alert < 0.9",
+    "value": 0.957353
+  },
+  {
+    "check": "drift",
+    "message": "reference 300,000 vs current 100,588 observations",
+    "metric": "event_kind",
+    "severity": "ok",
+    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "value": 0.001
+  },
+  {
+    "check": "drift",
+    "message": "reference 200 vs current 200 observations",
+    "metric": "movie_decade",
+    "severity": "ok",
+    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "value": 0.0648
+  },
+  {
+    "check": "drift",
+    "message": "reference 428 vs current 439 observations",
+    "metric": "movie_genre",
+    "severity": "ok",
+    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "value": 0.0923
+  },
+  {
+    "check": "drift",
+    "message": "reference 1,603 vs current 582 observations",
+    "metric": "rating",
+    "severity": "ok",
+    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "value": 0.0841
+  },
+  {
+    "check": "drift",
+    "message": "reference 1,344 vs current 680 observations",
+    "metric": "request_status",
+    "severity": "ok",
+    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "value": 0.0078
+  },
+  {
+    "check": "drift",
+    "message": "reference 1,344 vs current 680 observations",
+    "metric": "response_time",
+    "severity": "ok",
+    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "value": 0.0008
+  },
+  {
+    "check": "drift",
+    "message": "reference 200 vs current 200 observations",
+    "metric": "user_age",
+    "severity": "ok",
+    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "value": 0.0219
+  },
+  {
+    "check": "drift",
+    "message": "reference 200 vs current 200 observations",
+    "metric": "user_gender",
+    "severity": "ok",
+    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "value": 0.0
+  },
+  {
+    "check": "drift",
+    "message": "reference 200 vs current 200 observations",
+    "metric": "user_occupation",
+    "severity": "ok",
+    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "value": 0.0816
+  },
+  {
+    "check": "drift",
+    "message": "reference 297,053 vs current 99,326 observations",
+    "metric": "watch_minute",
+    "severity": "ok",
+    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "value": 0.0949
+  },
+  {
+    "check": "drift",
+    "message": "reference 297,053 vs current 99,326 observations",
+    "metric": "watch_movie_known",
+    "severity": "ok",
+    "threshold": "PSI warn > 0.1, alert > 0.25",
+    "value": 0.0002
+  },
+  {
+    "check": "schema",
+    "message": "/user answers that break the schema",
+    "metric": "api_schema_error_rate",
+    "severity": "ok",
+    "threshold": "warn > 0.0, alert > 0.01",
+    "value": 0.0
+  },
+  {
+    "check": "schema",
+    "message": "/movie answers that break the schema",
+    "metric": "api_schema_error_rate",
+    "severity": "ok",
+    "threshold": "warn > 0.0, alert > 0.01",
+    "value": 0.0
+  },
+  {
+    "check": "schema",
+    "message": "/user calls that timed out or failed to connect",
+    "metric": "api_unavailable_rate",
+    "severity": "ok",
+    "threshold": "warn > 0.0, alert > 0.2",
+    "value": 0.0
+  },
+  {
+    "check": "schema",
+    "message": "/movie calls that timed out or failed to connect",
+    "metric": "api_unavailable_rate",
+    "severity": "ok",
+    "threshold": "warn > 0.0, alert > 0.2",
+    "value": 0.0
+  },
+  {
+    "check": "schema",
+    "message": "status-200 answers slower than 800 ms",
+    "metric": "over_latency_budget_rate",
+    "severity": "ok",
+    "threshold": "warn > 0.01, alert > 0.05",
+    "value": 0.0
+  },
+  {
+    "check": "schema",
+    "message": "Kafka lines that do not parse: none",
+    "metric": "parse_failure_rate",
+    "severity": "ok",
+    "threshold": "warn > 0.001, alert > 0.01",
+    "value": 0.0
+  },
+  {
+    "check": "schema",
+    "message": "rate events with out-of-range values: none",
+    "metric": "violation_rate[rate]",
+    "severity": "ok",
+    "threshold": "warn > 0.001, alert > 0.01",
+    "value": 0.0
+  },
+  {
+    "check": "schema",
+    "message": "request events with out-of-range values: none",
+    "metric": "violation_rate[request]",
+    "severity": "ok",
+    "threshold": "warn > 0.001, alert > 0.01",
+    "value": 0.0
+  },
+  {
+    "check": "schema",
+    "message": "watch events with out-of-range values: none",
+    "metric": "violation_rate[watch]",
+    "severity": "ok",
+    "threshold": "warn > 0.001, alert > 0.01",
+    "value": 0.0
+  }
+]
