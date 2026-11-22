@@ -158,5 +158,35 @@ class BuildSnapshotTests(unittest.TestCase):
                 self.assertEqual(handle.readline().strip(), "user_id,movie_id,max_minute,first_ts,last_ts")
 
 
+@unittest.skipIf(pd is None or shutil.which("bash") is None or shutil.which("awk") is None, "needs pandas, bash and awk")
+class BuildFromDirectoryTests(unittest.TestCase):
+    def test_reads_every_log_in_a_directory(self):
+        lines = RAW_LOG.splitlines(keepends=True)
+        request = next(line for line in lines if "status 200" in line)
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp) / "raw"
+            raw.mkdir()
+            (raw / "a_october.csv").write_text("".join(lines[:9]))
+            (raw / "b_november.csv").write_text("".join(lines[9:]) + request)  # a collector restart repeats a request
+            (raw / "notes.txt").write_text("not a log\n")
+            out = Path(tmp) / "snap"
+            subprocess.run(["bash", str(SCRIPTS / "build_snapshot.sh"), str(raw), str(out)], check=True,
+                           capture_output=True, env={**os.environ, "PYTHON": sys.executable})
+            q = pd.read_csv(out / "requests.csv.gz")
+            w = pd.read_csv(out / "watches.csv.gz")
+            readme = (out / "README.txt").read_text()
+            self.assertEqual(len(q), 3)
+            self.assertIn((2, "c+2002"), set(zip(w.user_id, w.movie_id)))  # from the second file
+            self.assertIn(f"({len(lines) + 1} lines, 2 file(s))", readme)
+            self.assertIn("2 duplicate events dropped", readme)  # the repeated rating and the repeated request
+
+    def test_empty_directory_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(["bash", str(SCRIPTS / "build_snapshot.sh"), tmp, str(Path(tmp) / "out")],
+                                    capture_output=True, text=True, env={**os.environ, "PYTHON": sys.executable})
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("no *.csv files", result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

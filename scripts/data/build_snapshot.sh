@@ -1,7 +1,8 @@
 #!/bin/bash
 # Build the shared data snapshot (watches, ratings, requests, train/test split) from the raw movielog4 log.
 # Usage: scripts/data/build_snapshot.sh <raw_log> [out_dir]
-#   raw_log  the file written by scripts/data/run_collector.sh
+#   raw_log  the file written by scripts/data/run_collector.sh, or a directory of such files
+#            (every *.csv in it, read in name order), e.g. symlinks to the October and November logs
 #   out_dir  defaults to data/snapshot_YYYYMMDD
 # Needs Python with pandas (set PYTHON to choose the interpreter).
 # Each run rebuilds from the full raw log, so the newest snapshot always has all data.
@@ -11,6 +12,12 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PYTHON="${PYTHON:-python3}"
 RAW="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+if [ -d "$RAW" ]; then
+  RAW_FILES=("$RAW"/*.csv)
+  [ -e "${RAW_FILES[0]}" ] || { echo "no *.csv files in $RAW" >&2; exit 1; }
+else
+  RAW_FILES=("$RAW")
+fi
 OUT="${2:-data/snapshot_$(date +%Y%m%d)}"
 mkdir -p "$OUT"
 OUT="$(cd "$OUT" && pwd)"
@@ -26,7 +33,9 @@ function normts(s) { return (length(s)==16) ? s ":00" : substr(s,1,19) }
 function req(line,   F, n, i, server, status, res, rt) {
   n=split(line, F, ",")
   if (n<5 || F[4] !~ /^ status [0-9]+$/ || index(F[5]," result: ")!=1) { bad++; return }
-  if (line in seen) { dup++; return }; seen[line]=1
+  # the nanosecond timestamp and user identify a request; keying on them instead of the
+  # ~1 KB line keeps memory small on multi-GB logs
+  k=F[1] SUBSEP F[2]; if (k in seenq) { dup++; return }; seenq[k]=1
   server=substr(F[3],24); status=substr(F[4],9)
   res=substr(F[5],10); for (i=6; i<n; i++) res=res "," F[i]
   if (status=="200") gsub(/ /,"",res); else sub(/^ +/,"",res)
@@ -62,8 +71,10 @@ END {
   if (pend!="") bad++
   for (k in mx) { split(k,a,SUBSEP); print a[1] "," a[2] "," mx[k] "," f[k] "," l[k] > "watches_body.csv"; nw++ }
   printf "  raw log stats: %d watch pairs, %d rating events, %d requests (%d split over 2 lines, rejoined), %d duplicate events dropped, %d unparseable lines dropped, %d other lines\n", nw, nr, nq, joined, dup, bad, other
-}' "$RAW" > stats.txt
-echo "  raw log size: $(du -h "$RAW" | cut -f1 | tr -d ' ')B ($(wc -l < "$RAW" | tr -d ' ') lines)" >> stats.txt
+  print NR > "nlines.txt"
+}' "${RAW_FILES[@]}" > stats.txt
+echo "  raw log size: $(du -chL "${RAW_FILES[@]}" | tail -1 | cut -f1 | tr -d ' ')B ($(cat nlines.txt) lines, ${#RAW_FILES[@]} file(s))" >> stats.txt
+rm -f nlines.txt
 
 touch watches_body.csv ratings_body.csv requests_body.csv
 { echo "user_id,movie_id,max_minute,first_ts,last_ts"; LC_ALL=C sort -t, -k4,4 watches_body.csv; } | gzip > watches.csv.gz
