@@ -6,8 +6,10 @@ quirky input.
 """
 
 from collections import Counter
+import contextlib
 import gzip
 import importlib.util
+import io
 import os
 from pathlib import Path
 import shutil
@@ -77,6 +79,28 @@ class SplitTests(unittest.TestCase):
             self.assertTrue((train_r[train_r.user_id == user].ts < cutoff).all())
         self.assertEqual(sorted(test_r.movie_id), ["m10", "m9"])
         self.assertEqual(sorted(train_r.movie_id), ["m1", "solo"])
+
+    def test_main_writes_split_and_readme(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            with gzip.open(out / "watches.csv.gz", "wt") as h:
+                h.write("user_id,movie_id,max_minute,first_ts,last_ts\n"
+                        "1,a,5,2026-10-01T00:00:00,2026-10-01T01:00:00\n1,b,9,2026-10-02T00:00:00,2026-10-02T01:00:00\n")
+            with gzip.open(out / "ratings_events.csv.gz", "wt") as h:
+                h.write("user_id,movie_id,rating,ts\n1,a,3,2026-10-01T02:00:00\n1,a,4,2026-10-01T03:00:00\n")
+            with gzip.open(out / "requests.csv.gz", "wt") as h:
+                h.write('ts,user_id,server,status,results,response_time\n2026-10-03T00:00:00,1,h,200,"a,b",12\n')
+            (out / "stats.txt").write_text("  raw log stats: test\n")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.f.main(out)
+            readme = (out / "README.txt").read_text()
+            self.assertIn("by status: 200: 1", readme)
+            self.assertIn("(1 older ones dropped)", readme)
+            self.assertIn("raw log stats: test", readme)
+            self.assertTrue(readme.endswith('parse_dates=["ts"])\n'))
+            self.assertEqual(pd.read_csv(out / "ratings.csv.gz").rating.tolist(), [4])
+            self.assertEqual(pd.read_csv(out / "split" / "test_watches.csv.gz").movie_id.tolist(), ["b"])
+            self.assertFalse((out / "ratings_events.csv.gz").exists())
 
 
 RAW_LOG = """\
