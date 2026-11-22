@@ -10,7 +10,8 @@ compared with later windows.
   schema   absolute limits on the current window alone: share of unparseable
            lines, share of each event kind with out-of-range values, API answers that
            break the schema, /recommend failures, latency, personalization.
-  drift    Population Stability Index (PSI) per distribution. PSI < 0.1 is
+  drift    Population Stability Index (PSI) per distribution, minus the PSI that
+           sampling noise alone would give (see psi_noise_floor). Excess < 0.1 is
            stable, 0.1-0.25 a moderate shift (warn), > 0.25 a strong one (alert).
   shift    rare categories PSI hides: a category whose share changed by 3x or
            more (warn; 10x alert), or one absent from the reference that now
@@ -201,6 +202,17 @@ def psi(reference: dict[str, int], current: dict[str, int], smoothing: float = 0
     return total
 
 
+def psi_noise_floor(categories: int, n_ref: int, n_cur: int) -> float:
+    """PSI expected from sampling alone when nothing has changed.
+
+    PSI ~ sum (q - p)^2 / p, and with no drift each (q - p) has variance
+    p(1 - p)(1/n_ref + 1/n_cur), so E[PSI] ~ (K - 1)(1/n_ref + 1/n_cur).
+    With 16 occupations and 100 vs 200 sampled users that is 0.23, almost the
+    alert threshold, so thresholds apply to PSI minus this floor.
+    """
+    return max(categories - 1, 0) * (1 / n_ref + 1 / n_cur)
+
+
 def _rate(numerator: float, denominator: float) -> float | None:
     return numerator / denominator if denominator else None
 
@@ -273,9 +285,12 @@ def drift_findings(reference: dict[str, Any], current: dict[str, Any], t: dict[s
                                    f"too few observations (reference {n_ref:,}, current {n_cur:,})"))
             continue
         value = psi(ref, cur)
-        severity = "alert" if value > t["psi.alert"] else "warn" if value > t["psi.warn"] else "ok"
-        out.append(Finding("drift", name, severity, round(value, 4), f"PSI warn > {t['psi.warn']}, alert > {t['psi.alert']}",
-                           f"reference {n_ref:,} vs current {n_cur:,} observations"))
+        floor = psi_noise_floor(len(set(ref) | set(cur)), n_ref, n_cur)
+        excess = value - floor
+        severity = "alert" if excess > t["psi.alert"] else "warn" if excess > t["psi.warn"] else "ok"
+        out.append(Finding("drift", name, severity, round(value, 4),
+                           f"PSI - noise floor: warn > {t['psi.warn']}, alert > {t['psi.alert']}",
+                           f"reference {n_ref:,} vs current {n_cur:,} observations; noise floor {floor:.3f}"))
         for key in sorted(set(ref) | set(cur)):
             p, q = ref.get(key, 0) / n_ref, cur.get(key, 0) / n_cur
             if key not in ref:

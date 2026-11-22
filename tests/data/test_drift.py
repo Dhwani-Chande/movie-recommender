@@ -4,7 +4,8 @@ from datetime import date, datetime, timezone
 import unittest
 
 from scripts.data.drift import (
-    DEFAULT_THRESHOLDS, Finding, ProfileBuilder, compare, psi, render_report, render_summary, summary_row, worst,
+    DEFAULT_THRESHOLDS, Finding, ProfileBuilder, compare, psi, psi_noise_floor, render_report, render_summary,
+    summary_row, worst,
 )
 from scripts.data.kafka_parser import iter_events
 from scripts.data.schema import MovieInfo, UserProfile
@@ -52,6 +53,22 @@ class PsiTests(unittest.TestCase):
         large = psi({"a": 50, "b": 50}, {"a": 90, "b": 10})
         self.assertLess(small, DEFAULT_THRESHOLDS["psi.warn"])
         self.assertGreater(large, DEFAULT_THRESHOLDS["psi.alert"])
+
+    def test_noise_floor(self):
+        self.assertAlmostEqual(psi_noise_floor(16, 200, 100), 15 * 0.015)
+        self.assertEqual(psi_noise_floor(1, 10, 10), 0)
+
+    def test_noise_floor_matches_simulation(self):
+        import random
+        rng = random.Random(0)
+        cats = [str(i) for i in range(16)]
+        def draw(n):
+            out = {}
+            for c in rng.choices(cats, k=n):
+                out[c] = out.get(c, 0) + 1
+            return out
+        mean = sum(psi(draw(200), draw(100)) for _ in range(300)) / 300
+        self.assertLess(abs(mean - psi_noise_floor(16, 200, 100)), 0.05)
 
     def test_disjoint_categories_are_finite(self):
         self.assertGreater(psi({"a": 100}, {"b": 100}), 1)
@@ -152,6 +169,15 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(severities[("api_schema_error_rate", "/user")], "alert")
         self.assertEqual(severities[("api_unavailable_rate", "/movie")], "alert")
         self.assertEqual(severities[("api_schema_error_rate", "/movie")], "ok")
+
+    def test_small_samples_of_many_categories_do_not_alert(self):
+        jobs = [f"job{i}" for i in range(16)]
+        reference = profile([], users=[UserProfile(str(i), 30, jobs[i % 16], "M") for i in range(200)])
+        current = profile([], users=[UserProfile(str(i), 30, jobs[(i * 7) % 16], "M") for i in range(100)])
+        # same distribution, different draw: raw PSI is noisy, the floor absorbs it
+        finding = by_metric(compare(reference, current), "drift")["user_occupation"]
+        self.assertEqual(finding.severity, "ok")
+        self.assertIn("noise floor 0.225", finding.message)
 
     def test_small_windows_are_skipped_not_judged(self):
         tiny = profile(stream(watches=10, rating_count=3, requests=0))
