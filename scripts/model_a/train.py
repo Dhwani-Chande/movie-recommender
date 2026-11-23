@@ -1,34 +1,20 @@
-
 #!/usr/bin/env python3
 """Train Model A hybrid and export recommendations for serving."""
 
 import argparse
-import gzip
-import json
-import re
 import time
 
 from pathlib import Path
 
 import numpy as np
 
-from scripts.model_a.experiment import (
-    load_history,
-    build_matrix,
-    train_bm25,
-)
+from scripts.model_a.data import load_watch_history, valid_movie_id
+from scripts.model_a.experiment import build_matrix, train_bm25
+from scripts.model_a.save import LIMIT, save_model
 
 
 POPULARITY_WEIGHT = 0.75
 BM25_WEIGHT = 0.25
-LIMIT = 20
-
-
-def valid_movie_id(movie):
-    """Check that a movie ID is accepted by the serving API."""
-    return bool(movie) and not bool(
-        re.search(r'[\s,/\\\x00-\x1f\x7f]', movie)
-    )
 
 
 def generate_recommendations(
@@ -133,38 +119,13 @@ def generate_recommendations(
     return recommendations
 
 
-def main():
-    parser = argparse.ArgumentParser()
-
-    parser.add_argument(
-        "--train",
-        type=Path,
-        default=Path(
-            "data/movielog4_data_20261021/split/"
-            "train_watches.csv.gz"
-        ),
-    )
-
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=Path(
-            "models/model_a/model_a.json.gz"
-        ),
-    )
-
-    args = parser.parse_args()
-
-    start_time = time.perf_counter()
-
-    print("Loading Model A training data...")
-
-    train_history = load_history(args.train)
-
-    matrix, users, movies, user_to_idx = build_matrix(
-        train_history
-    )
-
+def train_model(history):
+    """Fit on deduplicated watch history and produce rankings one user at a time."""
+    if not history:
+        raise ValueError("training split contains no watch events")
+    matrix, users, movies, _ = build_matrix(history)
+    if not movies:
+        raise ValueError("training split contains no movies")
     print("Users:", len(users))
     print("Movies:", len(movies))
     print("Training interactions:", matrix.nnz)
@@ -205,75 +166,36 @@ def main():
         for idx in popular_indices[:LIMIT]
     ]
 
-    args.output.parent.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    print("\nGenerating and saving recommendations...")
-
-    # Stream JSON to disk to avoid storing all recommendations
-    # in a large Python dictionary
-    with gzip.open(
-        args.output,
-        "wt",
-        encoding="utf-8",
-    ) as file:
-        file.write("{")
-
-        file.write(
-            '"model":"popularity-bm25-hybrid",'
-        )
-
-        file.write('"limit":20,')
-
-        file.write(
-            '"popular_movies":'
-            + json.dumps(fallback)
-            + ","
-        )
-
-        file.write('"recommendations":{')
-
+    def ranked_users():
         for index, user_id in enumerate(users):
-            recommendations = generate_recommendations(
-                model,
-                matrix,
-                movies,
-                popularity_scores,
-                popular_indices,
-                index,
+            ranked = generate_recommendations(
+                model, matrix, movies, popularity_scores, popular_indices, index
             )
+            yield user_id, ranked or fallback
 
-            # Ensure service receives a nonempty list
-            if not recommendations:
-                recommendations = fallback
+    return fallback, ranked_users()
 
-            if index > 0:
-                file.write(",")
 
-            file.write(json.dumps(user_id))
-            file.write(":")
-            file.write(json.dumps(recommendations))
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--train", type=Path,
+                        default=Path("data/movielog4_data_20261021/split/train_watches.csv.gz"))
+    parser.add_argument("--output", type=Path, default=Path("models/model_a/model_a.json.gz"))
+    args = parser.parse_args()
 
-            if (index + 1) % 50000 == 0:
-                print(
-                    f"Processed {index + 1:,} users..."
-                )
-
-        file.write("}}")
+    start_time = time.perf_counter()
+    print("Loading Model A training data...")
+    history = load_watch_history(args.train)
+    fallback, ranked_users = train_model(history)
+    print("\nGenerating and saving recommendations...")
+    save_model(args.output, fallback, ranked_users)
 
     elapsed = time.perf_counter() - start_time
-
     print("\nModel A training completed!")
     print("Model saved to:", args.output)
-    print("Users processed:", len(users))
+    print("Users processed:", len(history))
     print("Training + export time:", round(elapsed, 2), "seconds")
-    print(
-        "Model size:",
-        round(args.output.stat().st_size / 1024**2, 2),
-        "MiB",
-    )
+    print("Model size:", round(args.output.stat().st_size / 1024**2, 2), "MiB")
 
 
 if __name__ == "__main__":
