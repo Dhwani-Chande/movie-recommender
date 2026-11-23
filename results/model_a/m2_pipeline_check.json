@@ -1,0 +1,63 @@
+{
+  "check": "Local Model A regression against the October 24 Milestone 1 snapshot",
+  "snapshot": "data-20261024",
+  "completed_at_utc": "2026-11-20T06:05:34.048161+00:00",
+  "inputs": {
+    "train": {
+      "file": "train_watches.csv.gz",
+      "sha256": "13e31b072a303cce60936d33d7b05f742a82ab6587d70bbcd4344f78ab7fff53",
+      "latest_first_watch_utc": "2026-10-24T21:38:51+00:00"
+    },
+    "test": {
+      "file": "test_watches.csv.gz",
+      "sha256": "d28c42e1620ebaa65a14161def5851a6518e67ce36136bc33f6e5d3e648bb708",
+      "latest_first_watch_utc": "2026-10-24T21:38:58+00:00"
+    }
+  },
+  "reference": "models/model_a/model_a_20261024.json.gz",
+  "reference_sha256": "d43c384c150d5c98271c77169b9f1e156b591e0d4839cb8a954c8df2f12a5a62",
+  "candidate_sha256": "579c5834d4588819a337f7d6eee606f01915de671d8e7679d91d84f60f73a623",
+  "known_user_lists_compared": 242053,
+  "different_ordered_lists": 0,
+  "same_global_fallback": true,
+  "evaluation": {
+    "users_evaluated": 213292,
+    "relevant_user_movies": 345253,
+    "hits": 23956,
+    "macro_recall_at_20": 0.07012889997437101,
+    "micro_recall_at_20": 0.06938679750791449
+  },
+  "local_tests": {
+    "command": "python -m pytest -q tests",
+    "tests_passed": 50,
+    "subtests_passed": 49,
+    "pipeline_tests": 6
+  },
+  "focused_line_coverage": {
+    "suite": "tests/test_model_a_pipeline.py with subprocess coverage",
+    "covered_statements": 202,
+    "total_statements": 255,
+    "by_file": {
+      "scripts/model_a/data.py": {
+        "covered": 22,
+        "statements": 23
+      },
+      "scripts/model_a/evaluate.py": {
+        "covered": 29,
+        "statements": 52
+      },
+      "scripts/model_a/retrain.py": {
+        "covered": 65,
+        "statements": 69
+      },
+      "scripts/model_a/save.py": {
+        "covered": 24,
+        "statements": 26
+      },
+      "scripts/model_a/train.py": {
+        "covered": 62,
+        "statements": 85
+      }
+    }
+  }
+}

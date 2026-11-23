@@ -1,0 +1,43 @@
+{
+  "model": "popularity-bm25-hybrid",
+  "dataset": "data-20261123",
+  "release": "https://github.com/uic-cs544-f2026/project-team04/releases/tag/data-20261123",
+  "archive_sha256": "ee788e0ccd2404789b3726c2a807b3d8b54b3b65324565c585e72bc2b153ace5",
+  "collection_gap_utc": "2026-11-01 through 2026-11-14 inclusive",
+  "completed_at_utc": "2026-11-23T20:50:26.519114+00:00",
+  "environment": "Local, offline retraining and evaluation",
+  "inputs": {
+    "train": {
+      "file": "train_watches.csv.gz",
+      "sha256": "ad8ef532dd034adc9cfc27c009f4e07a5bbc25422627a6854277f068c7c82347",
+      "latest_first_watch_utc": "2026-11-23T19:36:57+00:00"
+    },
+    "test": {
+      "file": "test_watches.csv.gz",
+      "sha256": "090da97c4cc4fd2813d0d071ffe733842fd115bad0f2bc3d20e0bb6312b0f995",
+      "latest_first_watch_utc": "2026-11-23T19:36:58+00:00"
+    }
+  },
+  "training": {
+    "users": 604306,
+    "movies": 26848,
+    "watch_pairs": 4376943
+  },
+  "evaluation": {
+    "users_evaluated": 555599,
+    "relevant_user_movies": 1141109,
+    "hits": 508141,
+    "macro_recall_at_20": 0.4899235672626994,
+    "micro_recall_at_20": 0.44530452393242015
+  },
+  "artifact": {
+    "file": "model_a.json.gz",
+    "bytes": 16299025,
+    "sha256": "78736303ff51ed7a1e87952e939282539f479a64d85d8236207d983bb65a9f85"
+  },
+  "end_to_end_seconds": 154.24,
+  "verification": {
+    "offline": "Independently recounted hits and both recall metrics from saved top-20 lists and all held-out watch rows.",
+    "local_service": "Known-user and fallback requests each returned HTTP 200, 20 distinct movie IDs in artifact order, and the expected X-Model-SHA256."
+  }
+}
