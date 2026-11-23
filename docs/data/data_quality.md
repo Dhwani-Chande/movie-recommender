@@ -24,7 +24,7 @@ parser for speed on the 30 GB raw log, and a test checks that it agrees with `ka
 | Kafka stream | Unparseable lines by reason (`bad_timestamp`, `bad_user_id`, `bad_watch_path`, `bad_rating`, `unknown_action`, `truncated_request`, ...), per kind; out-of-range values per event kind (rating 1-5, minute 0-1440, timestamp 2026-01-01 to now + 1 day) | PSI on event mix, rating histogram, watch-minute bins, share of watches on movies missing from the training catalog |
 | `/user/<id>` | Required `user_id, age, occupation, gender`; integer types (numeric strings accepted); age 1-120; gender M/F; id matches the request. Unknown extra fields are kept and counted, not rejected. | PSI on age bins, gender, occupation |
 | `/movie/<id>` | Required `id, title, genres[]`; numeric and date fields coerced and range-checked (vote_average 0-10, runtime 0-1440, non-negative budget/revenue/counts); id matches | PSI on genre and release decade |
-| `/recommend` (ours) | `check_recommendation_body`: one line, 1-20 unique valid IDs, no spaces. `check_recommend_user_id` for the path. The same list check runs on every result the simulator echoes into Kafka. | Success rate (status 200), share over the 800 ms budget, PSI on status and latency, personalization (distinct lists per success) |
+| `/recommend` (ours) | `check_recommendation_body`: one line, 1-20 unique valid IDs, no spaces. `check_recommend_user_id` for the path. The same list check runs on every result the simulator echoes into Kafka. | Success rate (status 200), share over the 800 ms budget, PSI on status and latency, personalization (share of answers that differ from the most common list, as M1 defines it) |
 
 Thresholds are in `DEFAULT_THRESHOLDS` and can be overridden with `--thresholds file.json`:
 PSI warn > 0.1, alert > 0.25; category share x3 warn, x10 alert (this catches rare categories such as
@@ -62,32 +62,35 @@ The reference profile ([`reference_profile.json`](../../results/data_quality/ref
 12 x 25k lines spread across the M1 raw log (Oct 14-30) plus 200 users and 200 movies from the API.
 
 - [Live window](../../results/data_quality/report_20261122.md), last 100k messages: **no schema
-  violations, no drift** in Kafka, `/user` or `/movie`. Two warnings about our service: 4.3% of
-  `/recommend` calls fail with status 0 (connection reset), and only 8.6% of answers are distinct
-  lists, below the 10% personalization bar.
+  violations, no drift** in Kafka, `/user` or `/movie`. One warning about our service: 4.3% of
+  `/recommend` calls fail with status 0 (connection reset).
 - [Fault injection](../../results/data_quality/report_injected_example.md), the same window with truncated
   lines, a new action type, broken watch paths, out-of-range ratings and ratings shifted to 1: every fault
   raises an alert, and the report lists example lines for each.
 
-### Across the full Kafka retention, Nov 15-22
+### Across the full Kafka retention, Nov 15-23
 
 [`quality_history.sh`](../../scripts/data/quality_history.sh) samples 100k messages every 6 hours across the
-7 days Kafka keeps (29 windows, 2.9M messages, plus 100 users and 100 movies from the API per window), and
+7 days Kafka keeps (33 windows from Nov 15 06:00 to Nov 23 06:00 UTC, 3.3M messages, plus 100 users and
+100 movies from the API per window), and
 [`summary.md`](../../results/data_quality/history/summary.md) tabulates them. Rerunning it adds only new windows.
 
 - **Inputs are clean.** No unparseable lines and no out-of-range values in any window, and no API
   schema errors. User and movie metadata show no drift.
-- **Ratings drifted moderately** (warn in 4 of 29 windows). 5-star ratings rose from 20% of ratings in
+- **Ratings drifted moderately** (warn in 5 of 33 windows). 5-star ratings rose from 20% of ratings in
   October to about 30-34%, and 3-star ratings fell from 25% to about 16%. One plausible cause is that we
   recommend popular, highly rated films, so users rate what they were shown. Worth discussing with the
   online evaluation.
-- **Our latency follows the time of day** (alert in 14 windows). The share of answers taking 50-199 ms
-  (instead of under 50 ms) averages 24% in the 00:00 UTC windows and 18% at 18:00 UTC, against 1-4% at
-  06:00 and 12:00 UTC and 1.6% in October, and it is rising (14.5% on Nov 16 to 35.8% on Nov 22 at 00:00).
+- **Our latency follows the time of day** (alert in 16 windows). The share of answers taking 50-199 ms
+  (instead of under 50 ms) averages 25% in the 00:00 UTC windows and 19% at 18:00 UTC, against 1-4% at
+  06:00 and 12:00 UTC and 1.6% in October. At 00:00 it rose from 14.5% on Nov 16 to 31-36% on Nov 22-23.
   Nothing comes near the 800 ms budget, so this is load, not failure.
-- **Two persistent service problems.** Status-200 answers range from 94.8% to 98.8% (below 98% in 26 of
-  29 windows; the rest are connection resets), and only 5.6-9.1% of answers are distinct lists, below the
-  10% personalization bar in every window.
+- **Connection resets.** Status-200 answers range from 94.8% to 98.8%, below 98% in 29 of 33 windows; every
+  failure is `java.net.SocketException: Connection reset`, returned in 0-2 ms. The cause is not yet known
+  (see the PR notes for the service owner).
+- **Personalization is fine:** 12.7-17.8% of answers differ from the most common list in every window
+  (M1 requires 10%). Only 6-9% are *distinct* lists, because Model A gives many users the same
+  non-fallback list; an earlier version of this check measured that instead and wrongly reported a problem.
 
 The README's "roughly one rating in 3,000 messages" does not match the data. Ratings were about 0.5% of
 messages in October and still are, so rating volume has not drifted.

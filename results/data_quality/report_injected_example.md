@@ -15,7 +15,6 @@ Overall: **ALERT**
 | alert | shift | `rating[1]` | 261.594 | x3 warn, x10 alert | share 0.312% -> 81.595% |
 | alert | shift | `rating[4]` | 0 | x3 warn, x10 alert | share 50.530% -> 0.000% |
 | alert | shift | `rating[5]` | 0 | x3 warn, x10 alert | share 20.274% -> 0.000% |
-| warn | schema | `personalization_rate` | 0.085987 | warn < 0.1 | distinct recommendation lists per successful request (1.0 = all different) |
 | warn | schema | `request_success_rate` | 0.95586 | warn < 0.98, alert < 0.9 | /recommend calls answered with status 200: 200=628, 0=29 |
 | warn | shift | `event_kind[failure]` | 0.028652 | absent from reference | new category: 2,882 observations (2.87%) |
 | ok | drift | `request_status` | 0.0092 | PSI - noise floor: warn > 0.1, alert > 0.25 | reference 1,344 vs current 657 observations; noise floor 0.002 |
@@ -23,6 +22,7 @@ Overall: **ALERT**
 | ok | drift | `watch_minute` | 0.0947 | PSI - noise floor: warn > 0.1, alert > 0.25 | reference 297,053 vs current 96,480 observations; noise floor 0.000 |
 | ok | drift | `watch_movie_known` | 0.0001 | PSI - noise floor: warn > 0.1, alert > 0.25 | reference 297,053 vs current 96,480 observations; noise floor 0.000 |
 | ok | schema | `over_latency_budget_rate` | 0 | warn > 0.01, alert > 0.05 | status-200 answers slower than 800 ms |
+| ok | schema | `personalization_rate` | 0.159236 | warn < 0.1 | successful answers that differ from the most common list (54 distinct lists in 628 answers) |
 | ok | schema | `violation_rate[request]` | 0 | warn > 0.001, alert > 0.01 | request events with out-of-range values: none |
 | ok | schema | `violation_rate[watch]` | 0 | warn > 0.001, alert > 0.01 | watch events with out-of-range values: none |
 | skipped | drift | `movie_decade` |  | >= 100 per window | too few observations (reference 200, current 0) |

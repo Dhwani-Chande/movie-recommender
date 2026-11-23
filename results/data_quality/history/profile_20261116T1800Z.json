@@ -4,6 +4,7 @@
     "distinct_users": 43951,
     "events": 100000,
     "lines": 100000,
+    "most_common_list_count": 750,
     "requests": 900,
     "requests_ok": 878
   },
@@ -106,7 +107,7 @@
   },
   "examples": {},
   "meta": {
-    "built": "2026-11-22T08:08:59Z",
+    "built": "2026-11-22T23:16:17Z",
     "first_event": "2026-11-16T18:00:00+00:00",
     "last_event": "2026-11-16T18:02:20+00:00",
     "source": "movielog4, 100000 messages from 2026-11-16T18:00Z"
