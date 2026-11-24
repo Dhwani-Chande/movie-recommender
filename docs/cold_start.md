@@ -45,23 +45,29 @@ prompt tells the model not to follow instructions in them, and the reply is
 filtered against a fixed genre list, so an injected answer can at most select
 real genres.
 
-## Service integration (for `service.py`)
+## Service integration
+
+`service.py` loads the catalog at startup (`COLD_START_CATALOG`, default
+`models/cold_start/genre_catalog.json`) and keeps the store in
+`app.config["COLD_START"]`. For users without a Model A list, `/recommend`
+returns `cold_start.rank(user_id)` if it has one and the popularity fallback
+otherwise. The request log records `fallback=cold_start` for these answers. If
+the catalog file is missing, the service starts without cold start.
+
+When a new user's self-description arrives, the component that receives it
+calls:
 
 ```python
-from scripts.cold_start.store import ColdStartStore
-
-cold_start = ColdStartStore.from_file("models/cold_start/genre_catalog.json", popular=fallback)
-
-# When a new user's self-description arrives:
-cold_start.add_description(user_id, description)
-
-# In the unknown-user branch of recommend():
-result = (cold_start.rank(user_id) or fallback)[:limit]
+app.config["COLD_START"].add_description(user_id, description)
 ```
 
+Where descriptions arrive in production is still being confirmed with the TA;
+only this call depends on it. There is deliberately no public endpoint for
+submitting descriptions, since anyone could use it to run up LLM cost.
+
 The cache lives in each Gunicorn worker's memory, so each worker analyzes a
-description it receives. Where descriptions arrive in production is still
-being confirmed with the TA; only the `add_description` call depends on it.
+description it receives. The container needs `scripts/cold_start/`,
+`models/cold_start/genre_catalog.json`, and `GROQ_API_KEY` in its environment.
 
 ## Building the catalog
 

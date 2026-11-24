@@ -15,9 +15,12 @@ from pathlib import Path
 
 from flask import Flask, Response, g, request
 
+from scripts.cold_start.store import ColdStartStore
+
 LOGGER = logging.getLogger(__name__)
 MAX_RECOMMENDATIONS = 20
 DEFAULT_MODEL_PATH = Path(__file__).resolve().parent / "models/model_a/model_a_20261024.json.gz"
+DEFAULT_COLD_START_CATALOG = Path(__file__).resolve().parent / "models/cold_start/genre_catalog.json"
 
 
 def load_model(model_path: Path) -> tuple[dict, str]:
@@ -58,15 +61,22 @@ def load_model(model_path: Path) -> tuple[dict, str]:
     return model, digest
 
 
-def create_app(model_path: Path | str | None = None) -> Flask:
+def create_app(model_path: Path | str | None = None, cold_start: ColdStartStore | None = None) -> Flask:
     started = time.perf_counter()
     path = Path(model_path) if model_path is not None else Path(os.environ.get("MODEL_PATH", DEFAULT_MODEL_PATH))
     model, digest = load_model(path)
     recommendations = model["recommendations"]
     fallback = model["popular_movies"]
     limit = min(model.get("limit", MAX_RECOMMENDATIONS), MAX_RECOMMENDATIONS)
+    if cold_start is None:
+        catalog = Path(os.environ.get("COLD_START_CATALOG", DEFAULT_COLD_START_CATALOG))
+        if catalog.is_file():
+            cold_start = ColdStartStore.from_file(catalog, popular=fallback)
+        else:
+            LOGGER.warning("cold_start_disabled catalog_missing=%s", catalog)
     app = Flask(__name__)
     app.config["MODEL_SHA256"] = digest
+    app.config["COLD_START"] = cold_start
     LOGGER.info("model_loaded sha256=%s users=%d load_ms=%.3f", digest, len(recommendations), (time.perf_counter() - started) * 1000)
 
     @app.before_request
@@ -88,9 +98,14 @@ def create_app(model_path: Path | str | None = None) -> Flask:
     def recommend(user_id: str) -> Response:
         if len(user_id) > 64 or re.fullmatch(r"[0-9]+", user_id) is None:
             return Response("invalid user ID\n", status=400, mimetype="text/plain")
-        g.fallback = user_id not in recommendations
-        result = recommendations.get(user_id, fallback)[:limit]
-        return Response(",".join(result), mimetype="text/plain")
+        if user_id in recommendations:
+            g.fallback = False
+            result = recommendations[user_id]
+        else:
+            personalized = cold_start.rank(user_id) if cold_start else None
+            g.fallback = "cold_start" if personalized else True
+            result = personalized or fallback
+        return Response(",".join(result[:limit]), mimetype="text/plain")
 
     @app.get("/health")
     def health() -> Response:
