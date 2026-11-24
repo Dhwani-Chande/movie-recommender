@@ -1,0 +1,3921 @@
+{
+ "genres": [
+  "Action",
+  "Adventure",
+  "Animation",
+  "Comedy",
+  "Crime",
+  "Documentary",
+  "Drama",
+  "Family",
+  "Fantasy",
+  "Foreign",
+  "History",
+  "Horror",
+  "Music",
+  "Mystery",
+  "Romance",
+  "Science Fiction",
+  "TV Movie",
+  "Thriller",
+  "War",
+  "Western"
+ ],
+ "movies": [
+  {
+   "movie_id": "the+shawshank+redemption+1994",
+   "genres": [
+    "Drama",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "inception+2010",
+   "genres": [
+    "Action",
+    "Thriller",
+    "Science Fiction",
+    "Mystery",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "interstellar+2014",
+   "genres": [
+    "Adventure",
+    "Drama",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "the+lord+of+the+rings+the+fellowship+of+the+ring+2001",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "star+wars+1977",
+   "genres": [
+    "Adventure",
+    "Action",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "my+neighbor+totoro+1988",
+   "genres": [
+    "Fantasy",
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "spirited+away+2001",
+   "genres": [
+    "Fantasy",
+    "Adventure",
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "the+dark+knight+2008",
+   "genres": [
+    "Drama",
+    "Action",
+    "Crime",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "fight+club+1999",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "raiders+of+the+lost+ark+1981",
+   "genres": [
+    "Adventure",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "the+matrix+1999",
+   "genres": [
+    "Action",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "the+lord+of+the+rings+the+two+towers+2002",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "harry+potter+and+the+deathly+hallows+part+2+2011",
+   "genres": [
+    "Family",
+    "Fantasy",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "the+godfather+1972",
+   "genres": [
+    "Drama",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "pulp+fiction+1994",
+   "genres": [
+    "Thriller",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "forrest+gump+1994",
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "the+lord+of+the+rings+the+return+of+the+king+2003",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "howls+moving+castle+2004",
+   "genres": [
+    "Fantasy",
+    "Animation",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "big+hero+6+2014",
+   "genres": [
+    "Adventure",
+    "Family",
+    "Animation",
+    "Action",
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "princess+mononoke+1997",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Animation"
+   ]
+  },
+  {
+   "movie_id": "monsters_+inc.+2001",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "whiplash+2014",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "leon+the+professional+1994",
+   "genres": [
+    "Thriller",
+    "Crime",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "monty+python+and+the+holy+grail+1975",
+   "genres": [
+    "Adventure",
+    "Comedy",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "one+flew+over+the+cuckoos+nest+1975",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "se7en+1995",
+   "genres": [
+    "Crime",
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "pirates+of+the+caribbean+the+curse+of+the+black+pearl+2003",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "the+dark+knight+rises+2012",
+   "genres": [
+    "Action",
+    "Crime",
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "constantine+2005",
+   "genres": [
+    "Drama",
+    "Fantasy",
+    "Horror"
+   ]
+  },
+  {
+   "movie_id": "iron+man+2008",
+   "genres": [
+    "Action",
+    "Science Fiction",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "harry+potter+and+the+chamber+of+secrets+2002",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "harry+potter+and+the+deathly+hallows+part+1+2010",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "the+avengers+2012",
+   "genres": [
+    "Science Fiction",
+    "Action",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "the+good_+the+bad+and+the+ugly+1966",
+   "genres": [
+    "Western"
+   ]
+  },
+  {
+   "movie_id": "up+2009",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "blade+runner+1982",
+   "genres": [
+    "Science Fiction",
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "ratatouille+2007",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "saving+private+ryan+1998",
+   "genres": [
+    "Drama",
+    "History",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "harry+potter+and+the+philosophers+stone+2001",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "seven+samurai+1954",
+   "genres": [
+    "Action",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "terminator+2+judgment+day+1991",
+   "genres": [
+    "Action",
+    "Thriller",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "frozen+2013",
+   "genres": [
+    "Animation",
+    "Adventure",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "ponyo+2008",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "nausica+of+the+valley+of+the+wind+1984",
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "how+to+train+your+dragon+2010",
+   "genres": [
+    "Fantasy",
+    "Adventure",
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "the+terminator+1984",
+   "genres": [
+    "Action",
+    "Thriller",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "the+imitation+game+2014",
+   "genres": [
+    "History",
+    "Drama",
+    "Thriller",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "harry+potter+and+the+half-blood+prince+2009",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "gone+girl+2014",
+   "genres": [
+    "Mystery",
+    "Thriller",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "harry+potter+and+the+order+of+the+phoenix+2007",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Family",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "alien+1979",
+   "genres": [
+    "Horror",
+    "Action",
+    "Thriller",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "toy+story+1995",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "2001+a+space+odyssey+1968",
+   "genres": [
+    "Science Fiction",
+    "Mystery",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "whisper+of+the+heart+1995",
+   "genres": [
+    "Animation",
+    "Drama",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "shutter+island+2010",
+   "genres": [
+    "Drama",
+    "Thriller",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "batman+begins+2005",
+   "genres": [
+    "Action",
+    "Crime",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "dial+m+for+murder+1954",
+   "genres": [
+    "Crime",
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "indiana+jones+and+the+last+crusade+1989",
+   "genres": [
+    "Adventure",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "gladiator+2000",
+   "genres": [
+    "Action",
+    "Drama",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "walle+2008",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "castle+in+the+sky+1986",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Animation",
+    "Action",
+    "Family",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "how+to+train+your+dragon+2+2014",
+   "genres": [
+    "Fantasy",
+    "Action",
+    "Adventure",
+    "Animation",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "goodfellas+1990",
+   "genres": [
+    "Drama",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "toy+story+3+2010",
+   "genres": [
+    "Animation",
+    "Family",
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "i_+robot+2004",
+   "genres": [
+    "Action",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "all+the+presidents+men+1976",
+   "genres": [
+    "Drama",
+    "History",
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "the+incredibles+2004",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "the+lion+king+1994",
+   "genres": [
+    "Family",
+    "Animation",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "harry+potter+and+the+goblet+of+fire+2005",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "the+fifth+element+1997",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action",
+    "Thriller",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "coraline+2009",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "the+shining+1980",
+   "genres": [
+    "Horror",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "harry+potter+and+the+prisoner+of+azkaban+2004",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "finding+nemo+2003",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "back+to+the+future+1985",
+   "genres": [
+    "Adventure",
+    "Comedy",
+    "Science Fiction",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "despicable+me+2+2013",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "avatar+2009",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "the+man+who+knew+too+much+1956",
+   "genres": [
+    "Adventure",
+    "Crime",
+    "Drama",
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "inglourious+basterds+2009",
+   "genres": [
+    "Drama",
+    "Action",
+    "Thriller",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "the+secret+world+of+arrietty+2010",
+   "genres": [
+    "Fantasy",
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "the+green+mile+1999",
+   "genres": [
+    "Fantasy",
+    "Drama",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "shrek+2001",
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Comedy",
+    "Family",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "snow+white+and+the+seven+dwarfs+1937",
+   "genres": [
+    "Fantasy",
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "kikis+delivery+service+1989",
+   "genres": [
+    "Animation",
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "reservoir+dogs+1992",
+   "genres": [
+    "Crime",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "apollo+13+1995",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+hobbit+an+unexpected+journey+2012",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "gattaca+1997",
+   "genres": [
+    "Thriller",
+    "Science Fiction",
+    "Mystery",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "airplane+1980",
+   "genres": [
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "aladdin+1992",
+   "genres": [
+    "Animation",
+    "Family",
+    "Comedy",
+    "Adventure",
+    "Fantasy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "aliens+1986",
+   "genres": [
+    "Horror",
+    "Action",
+    "Thriller",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "casino+royale+2006",
+   "genres": [
+    "Adventure",
+    "Action",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "x-men+days+of+future+past+2014",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "the+day+the+earth+stood+still+1951",
+   "genres": [
+    "Drama",
+    "Science Fiction",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "die+hard+1988",
+   "genres": [
+    "Action",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "close+encounters+of+the+third+kind+1977",
+   "genres": [
+    "Science Fiction",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "nightcrawler+2014",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "the+boy+in+the+striped+pyjamas+2008",
+   "genres": [
+    "War",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "wreck-it+ralph+2012",
+   "genres": [
+    "Family",
+    "Animation",
+    "Comedy",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "the+gods+must+be+crazy+1980",
+   "genres": [
+    "Action",
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "maleficent+2014",
+   "genres": [
+    "Fantasy",
+    "Adventure",
+    "Action",
+    "Family",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "men+in+black+1997",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "tangled+2010",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "beauty+and+the+beast+1991",
+   "genres": [
+    "Romance",
+    "Family",
+    "Animation",
+    "Fantasy",
+    "Music"
+   ]
+  },
+  {
+   "movie_id": "brave+2012",
+   "genres": [
+    "Animation",
+    "Adventure",
+    "Comedy",
+    "Family",
+    "Action",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "toy+story+2+1999",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "forbidden+planet+1956",
+   "genres": [
+    "Adventure",
+    "Science Fiction",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "kill+bill+vol.+1+2003",
+   "genres": [
+    "Action",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "alice+in+wonderland+1951",
+   "genres": [
+    "Animation",
+    "Adventure",
+    "Family",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "guardians+of+the+galaxy+2014",
+   "genres": [
+    "Action",
+    "Science Fiction",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "despicable+me+2010",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "scarface+1983",
+   "genres": [
+    "Action",
+    "Crime",
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "the+wolf+of+wall+street+2013",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "oceans+eleven+2001",
+   "genres": [
+    "Thriller",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "master+and+commander+the+far+side+of+the+world+2003",
+   "genres": [
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "mulan+1998",
+   "genres": [
+    "Animation",
+    "Family",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "frankenstein+1931",
+   "genres": [
+    "Drama",
+    "Horror",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "the+cat+returns+2002",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Animation",
+    "Drama",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "sixteen+candles+1984",
+   "genres": [
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "the+great+debaters+2007",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "cinderella+1950",
+   "genres": [
+    "Family",
+    "Fantasy",
+    "Animation",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "e.t.+the+extra-terrestrial+1982",
+   "genres": [
+    "Science Fiction",
+    "Adventure",
+    "Family",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "from+russia+with+love+1963",
+   "genres": [
+    "Action",
+    "Thriller",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "the+hunger+games+mockingjay+-+part+1+2014",
+   "genres": [
+    "Science Fiction",
+    "Adventure",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "the+chronicles+of+narnia+the+lion_+the+witch+and+the+wardrobe+2005",
+   "genres": [
+    "Adventure",
+    "Family",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "fury+2014",
+   "genres": [
+    "War",
+    "Drama",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "sleeping+beauty+1959",
+   "genres": [
+    "Fantasy",
+    "Animation",
+    "Romance",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "akira+1988",
+   "genres": [
+    "Science Fiction",
+    "Animation"
+   ]
+  },
+  {
+   "movie_id": "ghostbusters+1984",
+   "genres": [
+    "Comedy",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "spider-man+2002",
+   "genres": [
+    "Fantasy",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "the+amazing+spider-man+2012",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "dr.+no+1962",
+   "genres": [
+    "Adventure",
+    "Action",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "iron+man+3+2013",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "geronimo+an+american+legend+1993",
+   "genres": [
+    "History",
+    "Action",
+    "Drama",
+    "Western"
+   ]
+  },
+  {
+   "movie_id": "it+follows+2015",
+   "genres": [
+    "Horror",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "kingsman+the+secret+service+2015",
+   "genres": [
+    "Crime",
+    "Comedy",
+    "Action",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "shrek+2+2004",
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Comedy",
+    "Family",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "willy+wonka++the+chocolate+factory+1971",
+   "genres": [
+    "Family",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "beetlejuice+1988",
+   "genres": [
+    "Fantasy",
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "the+hobbit+the+desolation+of+smaug+2013",
+   "genres": [
+    "Adventure",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "the+hobbit+the+battle+of+the+five+armies+2014",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "the+little+mermaid+1989",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "anchors+aweigh+1945",
+   "genres": [
+    "Comedy",
+    "Fantasy",
+    "Music",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "a+bugs+life+1998",
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "titanic+1997",
+   "genres": [
+    "Drama",
+    "Romance",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "megamind+2010",
+   "genres": [
+    "Animation",
+    "Action",
+    "Comedy",
+    "Family",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "dances+with+wolves+1990",
+   "genres": [
+    "Adventure",
+    "Drama",
+    "Western"
+   ]
+  },
+  {
+   "movie_id": "a+tale+of+two+sisters+2003",
+   "genres": [
+    "Drama",
+    "Horror",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "indiana+jones+and+the+temple+of+doom+1984",
+   "genres": [
+    "Adventure",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "watchmen+2009",
+   "genres": [
+    "Action",
+    "Mystery",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "10+things+i+hate+about+you+1999",
+   "genres": [
+    "Comedy",
+    "Romance",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "dawn+of+the+planet+of+the+apes+2014",
+   "genres": [
+    "Science Fiction",
+    "Action",
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "dumbo+1941",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "lady+and+the+tramp+1955",
+   "genres": [
+    "Family",
+    "Animation"
+   ]
+  },
+  {
+   "movie_id": "pinocchio+1940",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "ice+age+2002",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "cinderella+2015",
+   "genres": [
+    "Romance",
+    "Fantasy",
+    "Family",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "predator+1987",
+   "genres": [
+    "Science Fiction",
+    "Action",
+    "Adventure",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "the+jungle+book+1967",
+   "genres": [
+    "Family",
+    "Animation",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "iron+man+2+2010",
+   "genres": [
+    "Adventure",
+    "Action",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "pirates+of+the+caribbean+dead+mans+chest+2006",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "the+devil+wears+prada+2006",
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "the+maze+runner+2014",
+   "genres": [
+    "Action",
+    "Mystery",
+    "Science Fiction",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "bambi+1942",
+   "genres": [
+    "Animation",
+    "Drama",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "ong-bak+the+thai+warrior+2003",
+   "genres": [
+    "Action",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "the+princess+and+the+frog+2009",
+   "genres": [
+    "Romance",
+    "Family",
+    "Animation",
+    "Music"
+   ]
+  },
+  {
+   "movie_id": "peter+pan+1953",
+   "genres": [
+    "Animation",
+    "Music",
+    "Family",
+    "Adventure",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "chicken+run+2000",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "thor+2011",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "the+goonies+1985",
+   "genres": [
+    "Adventure",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "snowpiercer+2013",
+   "genres": [
+    "Action",
+    "Science Fiction",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "star+wars+episode+iii+-+revenge+of+the+sith+2005",
+   "genres": [
+    "Science Fiction",
+    "Adventure",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "the+equalizer+2014",
+   "genres": [
+    "Thriller",
+    "Action",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "one+hundred+and+one+dalmatians+1961",
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "grease+1978",
+   "genres": [
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "thor+the+dark+world+2013",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "ballet+shoes+2008",
+   "genres": [
+    "TV Movie",
+    "Drama",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "total+recall+1990",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "hairspray+2007",
+   "genres": [
+    "Family",
+    "Comedy",
+    "Music",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "payback+1999",
+   "genres": [
+    "Drama",
+    "Action",
+    "Thriller",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "the+incredible+hulk+2008",
+   "genres": [
+    "Science Fiction",
+    "Action",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "bolt+2008",
+   "genres": [
+    "Animation",
+    "Family",
+    "Adventure",
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "charlie+and+the+chocolate+factory+2005",
+   "genres": [
+    "Adventure",
+    "Comedy",
+    "Family",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "the+sword+in+the+stone+1963",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "galaxy+quest+1999",
+   "genres": [
+    "Comedy",
+    "Family",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "first+blood+1982",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Thriller",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "penguins+of+madagascar+2014",
+   "genres": [
+    "Family",
+    "Animation",
+    "Adventure",
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "stonehearst+asylum+2014",
+   "genres": [
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "mickey_+donald_+goofy+the+three+musketeers+2004",
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "quantum+of+solace+2008",
+   "genres": [
+    "Adventure",
+    "Action",
+    "Thriller",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "troy+2004",
+   "genres": [
+    "Adventure",
+    "Drama",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "independence+day+1996",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "chappie+2015",
+   "genres": [
+    "Crime",
+    "Action",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "dragon+ball+z+broly+-+the+legendary+super+saiyan+1993",
+   "genres": [
+    "Animation",
+    "Adventure",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "true+lies+1994",
+   "genres": [
+    "Action",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "bruce+almighty+2003",
+   "genres": [
+    "Fantasy",
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "shrek+forever+after+2010",
+   "genres": [
+    "Comedy",
+    "Adventure",
+    "Fantasy",
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "star+wars+episode+i+-+the+phantom+menace+1999",
+   "genres": [
+    "Adventure",
+    "Action",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "treasure+planet+2002",
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Family",
+    "Fantasy",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "ice+age+dawn+of+the+dinosaurs+2009",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "the+mask+1994",
+   "genres": [
+    "Romance",
+    "Comedy",
+    "Crime",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "pirates+of+the+caribbean+at+worlds+end+2007",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "ice+age+the+meltdown+2006",
+   "genres": [
+    "Animation",
+    "Family",
+    "Comedy",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "tracers+2015",
+   "genres": [
+    "Action",
+    "Crime",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "insurgent+2015",
+   "genres": [
+    "Adventure",
+    "Science Fiction",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "star+wars+episode+ii+-+attack+of+the+clones+2002",
+   "genres": [
+    "Adventure",
+    "Action",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "never+say+never+again+1983",
+   "genres": [
+    "Adventure",
+    "Action",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "pirates+of+the+caribbean+on+stranger+tides+2011",
+   "genres": [
+    "Adventure",
+    "Action",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "alice+in+wonderland+2010",
+   "genres": [
+    "Family",
+    "Fantasy",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "ice+age+continental+drift+2012",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Adventure",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "tarzan+1999",
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Drama",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "the+aristocats+1970",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "the+lorax+2012",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "the+amazing+spider-man+2+2014",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "sal_+or+the+120+days+of+sodom+1975",
+   "genres": [
+    "History",
+    "War",
+    "Drama",
+    "Horror"
+   ]
+  },
+  {
+   "movie_id": "vice+2015",
+   "genres": [
+    "Thriller",
+    "Science Fiction",
+    "Action",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "anastasia+1997",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "the+lion+king+2+simbas+pride+1998",
+   "genres": [
+    "Animation",
+    "Family",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "hellboy+ii+the+golden+army+2008",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "terminator+salvation+2009",
+   "genres": [
+    "Action",
+    "Science Fiction",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "mr.++mrs.+smith+2005",
+   "genres": [
+    "Action",
+    "Comedy",
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "cloudy+with+a+chance+of+meatballs+2+2013",
+   "genres": [
+    "Animation",
+    "Family",
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "the+spongebob+movie+sponge+out+of+water+2015",
+   "genres": [
+    "Animation",
+    "Adventure",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "dirty+dancing+1987",
+   "genres": [
+    "Drama",
+    "Music",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "spider-man+3+2007",
+   "genres": [
+    "Fantasy",
+    "Action",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "starship+troopers+1997",
+   "genres": [
+    "Adventure",
+    "Action",
+    "Thriller",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "the+purge+anarchy+2014",
+   "genres": [
+    "Horror",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "the+mummy+1999",
+   "genres": [
+    "Adventure",
+    "Action",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "hercules+1997",
+   "genres": [
+    "Animation",
+    "Family",
+    "Fantasy",
+    "Adventure",
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "robots+2005",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "the+matrix+revolutions+2003",
+   "genres": [
+    "Adventure",
+    "Action",
+    "Thriller",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "the+hunchback+of+notre+dame+1996",
+   "genres": [
+    "Drama",
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "seventh+son+2014",
+   "genres": [
+    "Adventure",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "from+dusk+till+dawn+1996",
+   "genres": [
+    "Horror",
+    "Action",
+    "Thriller",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "the+black+cauldron+1985",
+   "genres": [
+    "Animation"
+   ]
+  },
+  {
+   "movie_id": "beauty+and+the+beast+the+enchanted+christmas+1997",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "the+lion+king+1+2004",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "terminator+3+rise+of+the+machines+2003",
+   "genres": [
+    "Action",
+    "Thriller",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "into+the+woods+2014",
+   "genres": [
+    "Fantasy",
+    "Comedy",
+    "Music"
+   ]
+  },
+  {
+   "movie_id": "dumb+and+dumber+1994",
+   "genres": [
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "spirit+stallion+of+the+cimarron+2002",
+   "genres": [
+    "Western",
+    "Animation",
+    "Adventure",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "percy+jackson++the+olympians+the+lightning+thief+2010",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "the+princess+diaries+2001",
+   "genres": [
+    "Comedy",
+    "Family",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "girls+just+want+to+have+fun+1985",
+   "genres": [
+    "Comedy",
+    "Family",
+    "Music",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "men+in+black+ii+2002",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "brother+bear+2003",
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "dragon+ball+z+broly+-+second+coming+1994",
+   "genres": [
+    "Action",
+    "Animation"
+   ]
+  },
+  {
+   "movie_id": "kronks+new+groove+2005",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "cheeky+2000",
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "lady+and+the+tramp+ii+scamps+adventure+2001",
+   "genres": [
+    "Romance",
+    "Animation",
+    "Family",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "conan+the+barbarian+1982",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "shark+tale+2004",
+   "genres": [
+    "Animation",
+    "Action",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "american+pie+2+2001",
+   "genres": [
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "chicken+little+2005",
+   "genres": [
+    "Animation",
+    "Family",
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "addams+family+values+1993",
+   "genres": [
+    "Comedy",
+    "Family",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "shaft+2000",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Crime",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "ice+princess+2005",
+   "genres": [
+    "Drama",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "gnomeo++juliet+2011",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "mirror+mirror+2012",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Drama",
+    "Comedy",
+    "Science Fiction",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "jupiter+ascending+2015",
+   "genres": [
+    "Science Fiction",
+    "Fantasy",
+    "Action",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "cinderella+ii+dreams+come+true+2002",
+   "genres": [
+    "Family",
+    "Animation",
+    "Romance",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "fantastic+4+rise+of+the+silver+surfer+2007",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "the+princess+diaries+2+royal+engagement+2004",
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Family",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "twilight+2008",
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "friday+the+13th+1980",
+   "genres": [
+    "Horror"
+   ]
+  },
+  {
+   "movie_id": "priest+2011",
+   "genres": [
+    "Action",
+    "Science Fiction",
+    "Fantasy",
+    "Thriller",
+    "Horror"
+   ]
+  },
+  {
+   "movie_id": "deep+blue+sea+1999",
+   "genres": [
+    "Action",
+    "Science Fiction",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "teenage+mutant+ninja+turtles+2014",
+   "genres": [
+    "Science Fiction",
+    "Action",
+    "Adventure",
+    "Fantasy",
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "transformers+age+of+extinction+2014",
+   "genres": [
+    "Science Fiction",
+    "Action",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "you+dont+mess+with+the+zohan+2008",
+   "genres": [
+    "Comedy",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "schindlers+list+1993",
+   "genres": [
+    "Drama",
+    "History",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "home+alone+2+lost+in+new+york+1992",
+   "genres": [
+    "Comedy",
+    "Family",
+    "Adventure",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "the+usual+suspects+1995",
+   "genres": [
+    "Drama",
+    "Crime",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "emma+1996",
+   "genres": [
+    "Drama",
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "rear+window+1954",
+   "genres": [
+    "Drama",
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "the+empire+strikes+back+1980",
+   "genres": [
+    "Adventure",
+    "Action",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "memento+2000",
+   "genres": [
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "elevator+to+the+gallows+1958",
+   "genres": [
+    "Drama",
+    "Thriller",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "the+best+of+youth+2003",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "12+angry+men+1957",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "le+trou+1960",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "incendies+2010",
+   "genres": [
+    "Drama",
+    "War",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "to+kill+a+mockingbird+1962",
+   "genres": [
+    "Crime",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "amlie+2001",
+   "genres": [
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "samurai+rebellion+1967",
+   "genres": [
+    "Romance",
+    "History",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "short+term+12+2013",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "ordet+1955",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "witness+for+the+prosecution+1957",
+   "genres": [
+    "Drama",
+    "Mystery",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "los+olvidados+1950",
+   "genres": [
+    "Crime",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "presto+2008",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "the+lives+of+others+2006",
+   "genres": [
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "the+sixth+sense+1999",
+   "genres": [
+    "Mystery",
+    "Thriller",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+secret+in+their+eyes+2009",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Mystery",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "harakiri+1962",
+   "genres": [
+    "Action",
+    "Drama",
+    "History"
+   ]
+  },
+  {
+   "movie_id": "louis+c.k.+hilarious+2010",
+   "genres": [
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "winter+light+1963",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "inherit+the+wind+1960",
+   "genres": [
+    "Drama",
+    "History"
+   ]
+  },
+  {
+   "movie_id": "late+spring+1949",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "a+man+for+all+seasons+1966",
+   "genres": [
+    "Drama",
+    "History"
+   ]
+  },
+  {
+   "movie_id": "now_+voyager+1942",
+   "genres": [
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "the+wrong+trousers+1993",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "city+of+god+2002",
+   "genres": [
+    "Drama",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "rome_+open+city+1945",
+   "genres": [
+    "Drama",
+    "History"
+   ]
+  },
+  {
+   "movie_id": "ouija+2014",
+   "genres": [
+    "Horror"
+   ]
+  },
+  {
+   "movie_id": "pather+panchali+1955",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+departed+2006",
+   "genres": [
+    "Drama",
+    "Thriller",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "life+is+beautiful+1997",
+   "genres": [
+    "Comedy",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "samsara+2011",
+   "genres": [
+    "Drama",
+    "Documentary"
+   ]
+  },
+  {
+   "movie_id": "shadow+of+a+doubt+1943",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "close-up+1990",
+   "genres": [
+    "Crime",
+    "Documentary",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+third+man+1949",
+   "genres": [
+    "Thriller",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "a+matter+of+life+and+death+1946",
+   "genres": [
+    "Fantasy",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "milk+2008",
+   "genres": [
+    "History",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+world+of+apu+1959",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "wait+until+dark+1967",
+   "genres": [
+    "Horror",
+    "Crime",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "come+and+see+1985",
+   "genres": [
+    "Drama",
+    "History",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "the+palm+beach+story+1942",
+   "genres": [
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "amadeus+1984",
+   "genres": [
+    "Drama",
+    "History",
+    "Music"
+   ]
+  },
+  {
+   "movie_id": "dr.+strangelove+or+how+i+learned+to+stop+worrying+and+love+the+bomb+1964",
+   "genres": [
+    "Drama",
+    "Comedy",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "for+the+birds+2000",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "notorious+1946",
+   "genres": [
+    "Thriller",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "the+great+escape+1963",
+   "genres": [
+    "Adventure",
+    "Drama",
+    "History",
+    "Thriller",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "land+and+freedom+1995",
+   "genres": [
+    "Drama",
+    "History",
+    "War",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "northanger+abbey+2007",
+   "genres": [
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "touching+the+void+2003",
+   "genres": [
+    "Documentary",
+    "Action",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "a+close+shave+1995",
+   "genres": [
+    "Family",
+    "Animation",
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "a+short+film+about+love+1988",
+   "genres": [
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "city+lights+1931",
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "ikiru+1952",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "north+by+northwest+1959",
+   "genres": [
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "the+class+2007",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+princess+bride+1987",
+   "genres": [
+    "Adventure",
+    "Family",
+    "Fantasy",
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "the+sting+1973",
+   "genres": [
+    "Comedy",
+    "Crime",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "aparajito+1956",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "bicycle+thieves+1948",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "rififi+1955",
+   "genres": [
+    "Drama",
+    "Action",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "sergeant+york+1941",
+   "genres": [
+    "Action",
+    "Drama",
+    "History",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "sunless+1983",
+   "genres": [
+    "Documentary"
+   ]
+  },
+  {
+   "movie_id": "american+history+x+1998",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "dear+zachary+a+letter+to+a+son+about+his+father+2008",
+   "genres": [
+    "Crime",
+    "Documentary"
+   ]
+  },
+  {
+   "movie_id": "lifted+2006",
+   "genres": [
+    "Animation"
+   ]
+  },
+  {
+   "movie_id": "once+upon+a+time+in+the+west+1968",
+   "genres": [
+    "Western"
+   ]
+  },
+  {
+   "movie_id": "vivre+sa+vie+1962",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "casablanca+1942",
+   "genres": [
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "high+and+low+1963",
+   "genres": [
+    "Mystery",
+    "Drama",
+    "Thriller",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "investigation+of+a+citizen+above+suspicion+1970",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "memories+of+murder+2003",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "shame+1968",
+   "genres": [
+    "War",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "smiles+of+a+summer+night+1955",
+   "genres": [
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "the+grand+budapest+hotel+2014",
+   "genres": [
+    "Comedy",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "children+of+heaven+1997",
+   "genres": [
+    "Drama",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "eternal+sunshine+of+the+spotless+mind+2004",
+   "genres": [
+    "Science Fiction",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "in+the+heat+of+the+night+1967",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "laura+1944",
+   "genres": [
+    "Drama",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "lone+star+1996",
+   "genres": [
+    "Drama",
+    "Mystery",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "stolen+kisses+1968",
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "the+prestige+2006",
+   "genres": [
+    "Drama",
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "apocalypse+now+1979",
+   "genres": [
+    "Drama",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "kin-dza-dza+1986",
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "swing+time+1936",
+   "genres": [
+    "Comedy",
+    "Music",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "the+best+years+of+our+lives+1946",
+   "genres": [
+    "Drama",
+    "History",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "the+professional+1981",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "a+man+escaped+1956",
+   "genres": [
+    "Thriller",
+    "Drama",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "cool+hand+luke+1967",
+   "genres": [
+    "Crime",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "elite+squad+the+enemy+within+2010",
+   "genres": [
+    "Drama",
+    "Action",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "paths+of+glory+1957",
+   "genres": [
+    "Drama",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "raise+the+red+lantern+1991",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "red+beard+1965",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+bad+sleep+well+1960",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "threads+1984",
+   "genres": [
+    "Drama",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "a+special+day+1977",
+   "genres": [
+    "Drama",
+    "War",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "army+of+shadows+1969",
+   "genres": [
+    "War",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "fail-safe+1964",
+   "genres": [
+    "Drama",
+    "History",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "rush+2013",
+   "genres": [
+    "Drama",
+    "Action"
+   ]
+  },
+  {
+   "movie_id": "the+godfather+part+ii+1974",
+   "genres": [
+    "Drama",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "the+intouchables+2011",
+   "genres": [
+    "Drama",
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "confessions+2010",
+   "genres": [
+    "Drama",
+    "Thriller",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "sleuth+1972",
+   "genres": [
+    "Thriller",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "sunset+boulevard+1950",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+fog+of+war+2003",
+   "genres": [
+    "War",
+    "Documentary",
+    "History"
+   ]
+  },
+  {
+   "movie_id": "the+return+2003",
+   "genres": [
+    "Thriller",
+    "Drama",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "the+treasure+of+the+sierra+madre+1948",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Western"
+   ]
+  },
+  {
+   "movie_id": "a+day+in+the+country+1936",
+   "genres": [
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "batman+the+dark+knight+returns_+part+2+2013",
+   "genres": [
+    "Action",
+    "Animation"
+   ]
+  },
+  {
+   "movie_id": "braveheart+1995",
+   "genres": [
+    "Action",
+    "Drama",
+    "History",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "cocaine+cowboys+2006",
+   "genres": [
+    "Action",
+    "Documentary"
+   ]
+  },
+  {
+   "movie_id": "the+heiress+1949",
+   "genres": [
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "the+passenger+1975",
+   "genres": [
+    "Thriller",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "born+into+brothels+2004",
+   "genres": [
+    "Documentary"
+   ]
+  },
+  {
+   "movie_id": "citizenfour+2014",
+   "genres": [
+    "Documentary"
+   ]
+  },
+  {
+   "movie_id": "drifting+clouds+1996",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "infernal+affairs+2002",
+   "genres": [
+    "Drama",
+    "Action",
+    "Thriller",
+    "Crime",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "sling+blade+1996",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "la+notte+1961",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+pianist+2002",
+   "genres": [
+    "Drama",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "to+live+1994",
+   "genres": [
+    "Drama",
+    "Romance",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "two+women+1960",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "black+book+2006",
+   "genres": [
+    "Drama",
+    "Thriller",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "gaslight+1944",
+   "genres": [
+    "Drama",
+    "Mystery",
+    "Thriller",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "the+celebration+1998",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+life+and+death+of+colonel+blimp+1943",
+   "genres": [
+    "War",
+    "Comedy",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "to+catch+a+thief+1955",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Mystery",
+    "Romance",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "12+years+a+slave+2013",
+   "genres": [
+    "Drama",
+    "History"
+   ]
+  },
+  {
+   "movie_id": "after+life+1998",
+   "genres": [
+    "Fantasy",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "chinatown+1974",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "double+indemnity+1944",
+   "genres": [
+    "Drama",
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "his+girl+friday+1940",
+   "genres": [
+    "Comedy",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "in+a+better+world+2010",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+big+heat+1953",
+   "genres": [
+    "Crime",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+earrings+of+madame+de...+1953",
+   "genres": [
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "the+hunt+2012",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+thin+man+1934",
+   "genres": [
+    "Comedy",
+    "Crime",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "the+virgin+spring+1960",
+   "genres": [
+    "Crime",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "before+the+rain+1994",
+   "genres": [
+    "Drama",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "downfall+2004",
+   "genres": [
+    "Drama",
+    "History",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "l.a.+confidential+1997",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "lawrence+of+arabia+1962",
+   "genres": [
+    "Adventure",
+    "Drama",
+    "History",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "manon+of+the+spring+1986",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "play+it+again_+sam+1972",
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "seven+chances+1925",
+   "genres": [
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "shadows+of+forgotten+ancestors+1965",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+counterfeiters+2007",
+   "genres": [
+    "Drama",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "all+about+eve+1950",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "drunken+angel+1948",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "it+happened+one+night+1934",
+   "genres": [
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "playtime+1967",
+   "genres": [
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "shoot+the+piano+player+1960",
+   "genres": [
+    "Drama",
+    "Thriller",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "the+sacrifice+1986",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+seventh+seal+1957",
+   "genres": [
+    "Fantasy",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "z+1969",
+   "genres": [
+    "Drama",
+    "History",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "a+grand+day+out+1990",
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Comedy",
+    "Science Fiction",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "pierrot+le+fou+1965",
+   "genres": [
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "rebecca+1940",
+   "genres": [
+    "Drama",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "safety+last+1923",
+   "genres": [
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "the+general+1926",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+killers+1946",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "viridiana+1961",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "a+beautiful+mind+2001",
+   "genres": [
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "about+time+2013",
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Science Fiction"
+   ]
+  },
+  {
+   "movie_id": "american+beauty+1999",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "glory+1989",
+   "genres": [
+    "War"
+   ]
+  },
+  {
+   "movie_id": "gone+baby+gone+2007",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "good+morning+1959",
+   "genres": [
+    "Comedy",
+    "Family",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "grand+illusion+1937",
+   "genres": [
+    "Drama",
+    "History",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "joyeux+nol+2005",
+   "genres": [
+    "Romance",
+    "Drama",
+    "History",
+    "War",
+    "Music"
+   ]
+  },
+  {
+   "movie_id": "moneyball+2011",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "port+of+shadows+1938",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "the+chaser+2008",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "the+color+of+pomegranates+1969",
+   "genres": [
+    "Drama",
+    "Foreign"
+   ]
+  },
+  {
+   "movie_id": "the+road+home+1999",
+   "genres": [
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "time+of+the+gypsies+1988",
+   "genres": [
+    "Drama",
+    "Comedy",
+    "Crime",
+    "Fantasy"
+   ]
+  },
+  {
+   "movie_id": "yojimbo+1961",
+   "genres": [
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "american+pie+presents+the+naked+mile+2006",
+   "genres": [
+    "Comedy"
+   ]
+  },
+  {
+   "movie_id": "ball+of+fire+1941",
+   "genres": [
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "cinema+paradiso+1988",
+   "genres": [
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "mary+and+max+2009",
+   "genres": [
+    "Animation",
+    "Comedy",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "night+and+the+city+1950",
+   "genres": [
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "one_+two_+three+1961",
+   "genres": [
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "philomena+2013",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "senna+2010",
+   "genres": [
+    "Documentary"
+   ]
+  },
+  {
+   "movie_id": "slumdog+millionaire+2008",
+   "genres": [
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "stalag+17+1953",
+   "genres": [
+    "Comedy",
+    "Drama",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "the+lady+eve+1941",
+   "genres": [
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "wild+strawberries+1957",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "amores+perros+2000",
+   "genres": [
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "encounters+at+the+end+of+the+world+2007",
+   "genres": [
+    "Documentary"
+   ]
+  },
+  {
+   "movie_id": "garden+state+2004",
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "la+haine+1995",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "la+luna+2011",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "out+of+the+past+1947",
+   "genres": [
+    "Drama",
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "the+act+of+killing+2012",
+   "genres": [
+    "Documentary"
+   ]
+  },
+  {
+   "movie_id": "the+court+jester+1955",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "the+cove+2009",
+   "genres": [
+    "Documentary"
+   ]
+  },
+  {
+   "movie_id": "the+night+of+the+hunter+1955",
+   "genres": [
+    "Thriller",
+    "Crime"
+   ]
+  },
+  {
+   "movie_id": "the+rules+of+the+game+1939",
+   "genres": [
+    "Drama",
+    "Comedy",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "woman+in+the+dunes+1964",
+   "genres": [
+    "Drama",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "anatomy+of+a+murder+1959",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Mystery",
+    "Thriller"
+   ]
+  },
+  {
+   "movie_id": "anne+of+green+gables+1985",
+   "genres": [
+    "Drama",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "clo+from+5+to+7+1962",
+   "genres": [
+    "Comedy",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "high+noon+1952",
+   "genres": [
+    "Western"
+   ]
+  },
+  {
+   "movie_id": "hotel+rwanda+2004",
+   "genres": [
+    "Drama",
+    "History",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "jack-jack+attack+2004",
+   "genres": [
+    "Adventure",
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "johnny+got+his+gun+1971",
+   "genres": [
+    "War",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "once+2007",
+   "genres": [
+    "Drama",
+    "Music",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "once+were+warriors+1994",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "one+man+band+2005",
+   "genres": [
+    "Animation",
+    "Family"
+   ]
+  },
+  {
+   "movie_id": "pans+labyrinth+2006",
+   "genres": [
+    "Fantasy",
+    "Drama",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "ran+1985",
+   "genres": [
+    "Action",
+    "Drama",
+    "History"
+   ]
+  },
+  {
+   "movie_id": "star+trek+2009",
+   "genres": [
+    "Science Fiction",
+    "Action",
+    "Adventure"
+   ]
+  },
+  {
+   "movie_id": "tell+no+one+2006",
+   "genres": [
+    "Drama",
+    "Thriller",
+    "Crime",
+    "Mystery"
+   ]
+  },
+  {
+   "movie_id": "the+circus+1928",
+   "genres": [
+    "Comedy",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "the+phantom+carriage+1921",
+   "genres": [
+    "Drama",
+    "Fantasy",
+    "Horror"
+   ]
+  },
+  {
+   "movie_id": "three+colors+red+1994",
+   "genres": [
+    "Drama",
+    "Mystery",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "a+better+tomorrow+1986",
+   "genres": [
+    "Action",
+    "Crime",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "a+prophet+2009",
+   "genres": [
+    "Crime",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "days+of+wine+and+roses+1962",
+   "genres": [
+    "Drama",
+    "Romance"
+   ]
+  },
+  {
+   "movie_id": "dersu+uzala+1975",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "ivans+childhood+1962",
+   "genres": [
+    "Drama",
+    "War"
+   ]
+  },
+  {
+   "movie_id": "knife+in+the+water+1962",
+   "genres": [
+    "Drama"
+   ]
+  },
+  {
+   "movie_id": "nights+of+cabiria+1957",
+   "genres": [
+    "Drama"
+   ]
+  }
+ ],
+ "source": {
+  "train": "data/movielog4_data_20261024/split/train_watches.csv.gz",
+  "train_sha256": "13e31b072a303cce60936d33d7b05f742a82ab6587d70bbcd4344f78ab7fff53",
+  "top": 500,
+  "api_url": "http://localhost:8085",
+  "created_at": "2026-11-24T00:15:35+00:00"
+ }
+}
