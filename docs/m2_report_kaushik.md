@@ -6,21 +6,20 @@ Placeholders in [brackets] need filling once the branches are merged and CI has 
 
 The inference service runs in Docker on the team VM at `131.193.32.34:8082`. The
 [Dockerfile](https://github.com/uic-cs544-f2026/project-team04/blob/main/Dockerfile) builds a
-`python:3.12-slim` image with only the serving packages
-([requirements-serve.txt](https://github.com/uic-cs544-f2026/project-team04/blob/main/requirements-serve.txt)),
-the service code and the cold-start package and genre catalog. It runs gunicorn (2 workers × 2
-threads) as a non-root user with a health check. Data, tests and `.env` are excluded
-([.dockerignore](https://github.com/uic-cs544-f2026/project-team04/blob/main/.dockerignore)).
+`python:3.12-slim` image with only the serving packages, the service code, and the cold-start package
+and genre catalog. It runs gunicorn as a non-root user with a health check; data, tests and `.env`
+stay out of the image.
 [compose.yaml](https://github.com/uic-cs544-f2026/project-team04/blob/main/compose.yaml) restarts the
-container automatically, passes the Groq API key from the host's `.env`, and mounts the model
-directory read-only, so models change without rebuilding the image.
+container automatically, passes the Groq key from the host's `.env`, and mounts the models read-only,
+so a new model needs no rebuild. On 25 November we moved port 8082 from the M1 systemd service to the
+container (21 s downtime); the old unit is kept for rollback.
 
-On 25 November we moved port 8082 from the M1 systemd service to the container (21 s downtime). The
-old unit is disabled but kept for rollback. In the first minutes on the November 23 model, all 1,504
-simulator requests returned 200 with a median handling time of 0.05 ms.
-
-[Cold start: how self-descriptions reach `ColdStartStore.add_description` in production, from Dhwani's
-section, and an observed `fallback=cold_start` request from the container logs.]
+Unknown users get the cold-start ranking once their self-description has been analyzed, otherwise the
+popularity fallback. We found no source of descriptions in the course setup. `/user/<id>` for five
+new users returned only age, occupation and gender. The stream had no other event types across 3.3M
+messages (Nov 15–23). Our service received only `/recommend` and `/health` requests. We deliberately
+expose no public endpoint for descriptions, since anyone could use it to run up LLM cost. A future
+source only needs to call `ColdStartStore.add_description`.
 
 [Second machine: the VM's SSH server disables TCP forwarding (`AllowTcpForwarding no`), so a reverse
 tunnel from a laptop is refused. Evidence: see [link].]
