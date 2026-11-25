@@ -1,0 +1,49 @@
+{
+  "window_hours": 24.0,
+  "first_request": "2026-10-25T18:45:53",
+  "data_end": "2026-11-23T19:36:58",
+  "eligible_cutoff": "2026-11-22T19:36:58",
+  "excluded_requests": {
+    "window_overlaps_gap": 256183,
+    "window_past_data_end": 477938
+  },
+  "gap_hours": 360,
+  "overall": {
+    "requests": 4251755,
+    "followed_by_watch": 3571619,
+    "hits": 2327268,
+    "hit_rate": 0.5473664404463569,
+    "hit_rate_given_watch": 0.6516002966721814
+  },
+  "personalized": {
+    "requests": 812679,
+    "followed_by_watch": 652113,
+    "hits": 398423,
+    "hit_rate": 0.49025876145439956,
+    "hit_rate_given_watch": 0.6109723314824271
+  },
+  "fallback": {
+    "requests": 3439076,
+    "followed_by_watch": 2919506,
+    "hits": 1928845,
+    "hit_rate": 0.560861405796208,
+    "hit_rate_given_watch": 0.6606751279154761
+  },
+  "users": 576906,
+  "users_with_hit": 549484,
+  "user_hit_rate": 0.9524671263602736,
+  "fallback_list_size": 20,
+  "start": "2026-10-25T18:45:53",
+  "successful_requests": 4985876,
+  "request_statuses": {
+    "400": 202982,
+    "0": 169812,
+    "200": 5134194
+  },
+  "inputs": {
+    "requests": "data/movielog4_data_20261123/requests.csv.gz",
+    "requests_sha256": "082f1cf8fb01e227e3070bd93e66c8cdfbeb0ea056bc74ee9c7adc9e0d61970e",
+    "watches": "data/movielog4_data_20261123/watches.csv.gz",
+    "watches_sha256": "bbb8741f4f32ad5d7be3ce969262a727996d7b0f083815b2cfca24be563064b1"
+  }
+}
