@@ -12,3 +12,5 @@ htmlcov/
 /results/coverage/
 /results/kafka/raw/
 docs/milestone1/*
+/reports/
+/.ci-venv/

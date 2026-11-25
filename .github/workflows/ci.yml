@@ -1,0 +1,113 @@
+# Infrastructure tests on every push and pull request, on GitHub-hosted Ubuntu runners.
+# To use a self-hosted runner on the team VM instead (needs a repository admin to register it),
+# change both `runs-on` lines to `[self-hosted, linux]`.
+# Produces a JUnit test report and a coverage report (XML + HTML) as downloadable artifacts, and a
+# summary on the run page. The second job builds the inference image and smoke-tests the container.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python3 -m venv .ci-venv
+          . .ci-venv/bin/activate
+          python -m pip install --upgrade pip
+          if [ -f requirements-dev.txt ]; then
+            pip install -r requirements-dev.txt
+          else
+            pip install -r requirements.txt
+          fi
+          pip install -r requirements-serve.txt "pytest>=8" "pytest-cov>=5"
+
+      - name: Run tests with coverage
+        run: |
+          . .ci-venv/bin/activate
+          mkdir -p reports
+          python -m pytest -p no:cacheprovider \
+            --junitxml=reports/junit.xml \
+            --cov=scripts --cov=service --cov-branch \
+            --cov-report=term \
+            --cov-report=xml:reports/coverage.xml \
+            --cov-report=html:reports/htmlcov
+
+      - name: Write summary
+        if: always()
+        run: |
+          . .ci-venv/bin/activate
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import os
+          import xml.etree.ElementTree as ET
+          if os.path.exists("reports/junit.xml"):
+              suites = ET.parse("reports/junit.xml").getroot()
+              suite = suites if suites.tag == "testsuite" else suites.find("testsuite")
+              total = int(suite.get("tests")); failed = int(suite.get("failures")) + int(suite.get("errors"))
+              skipped = int(suite.get("skipped"))
+              print(f"### Tests\n\n{total - failed - skipped} passed, {failed} failed, {skipped} skipped\n")
+          if os.path.exists("reports/coverage.xml"):
+              coverage = ET.parse("reports/coverage.xml").getroot()
+              print(f"### Coverage\n\nLine {float(coverage.get('line-rate')):.1%}, "
+                    f"branch {float(coverage.get('branch-rate')):.1%}. "
+                    "Full HTML report: the `test-and-coverage-reports` artifact.\n")
+          EOF
+          coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-and-coverage-reports
+          path: reports/
+          retention-days: 30
+
+  container:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      IMAGE: team04-recommender:ci-${{ github.run_id }}
+      NAME: team04-recommender-ci-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t "$IMAGE" .
+
+      - name: Smoke-test container
+        # Port 18082, so the job never collides with the production service if run on the VM.
+        run: |
+          docker run -d --name "$NAME" -p 127.0.0.1:18082:8082 "$IMAGE"
+          for attempt in $(seq 1 90); do
+            curl -fsS http://127.0.0.1:18082/health >/dev/null 2>&1 && break
+            sleep 1
+          done
+          curl -fsS -D headers.txt http://127.0.0.1:18082/recommend/1 -o body.txt
+          grep -qi '^X-Model-SHA256: [0-9a-f]\{64\}' headers.txt
+          movies=$(tr ',' '\n' < body.txt | grep -c .)
+          echo "Container returned $movies movies for user 1"
+          test "$movies" -eq 20
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18082/recommend/not-a-user)" = 400
+
+      - name: Clean up
+        if: always()
+        run: |
+          docker logs "$NAME" 2>&1 | tail -50 || true
+          docker rm -f "$NAME" || true
+          docker image rm "$IMAGE" || true
