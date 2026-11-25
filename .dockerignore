@@ -1,0 +1,20 @@
+# Keep the build context small and secrets out of the image.
+.git
+.github
+.env
+.env.*
+.venv
+.venv-c
+**/__pycache__
+.coverage
+htmlcov
+reports
+data
+deploy
+results
+tests
+docs
+models/model_b
+models/model_c
+models/model_a/model_a.json.gz
+models/model_a/model_a_20261023.json.gz
