@@ -24,7 +24,7 @@ def percentile(values: list[float], percent: float) -> float:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://127.0.0.1:8083")
-    parser.add_argument("--model", type=Path, default=Path(__file__).resolve().parents[2] / "models/model_b/model_b.json.gz")
+    parser.add_argument("--model", type=Path, default=Path(__file__).resolve().parents[2] / "models/model_a/model_a_20261024.json.gz")
     parser.add_argument("--requests", type=int, default=200)
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--output", type=Path)

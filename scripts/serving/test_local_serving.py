@@ -18,7 +18,7 @@ from urllib.request import urlopen
 def main() -> None:
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", type=Path, default=root / "models/model_b/model_b.json.gz")
+    parser.add_argument("--model", type=Path, default=root / "models/model_a/model_a_20261024.json.gz")
     parser.add_argument("--output", type=Path, help="Optional JSON report file")
     args = parser.parse_args()
     # Release the ephemeral port before Gunicorn binds; any rare race fails safely.
