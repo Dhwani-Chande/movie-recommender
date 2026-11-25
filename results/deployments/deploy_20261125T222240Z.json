@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-25T22:22:40.969002+00:00",
+  "candidate": "/home/kprab/m2-retrain/candidates/data-20261123",
+  "sha256_before": "d43c384c150d5c98271c77169b9f1e156b591e0d4839cb8a954c8df2f12a5a62",
+  "sha256_target": "042a38ace2c225e93db0022e9218f07db6c218800a001bbce48de2392b284d78",
+  "previous_release": "20261125T221035Z-d43c384c150d",
+  "release": "20261125T222240Z-042a38ace2c2",
+  "status": "deployed",
+  "sha256_after": "042a38ace2c225e93db0022e9218f07db6c218800a001bbce48de2392b284d78",
+  "finished_utc": "2026-11-25T22:23:27.878855+00:00",
+  "probe": {
+    "user": "1",
+    "status": 200,
+    "sha256": "042a38ace2c225e93db0022e9218f07db6c218800a001bbce48de2392b284d78",
+    "movies": 20
+  }
+}
