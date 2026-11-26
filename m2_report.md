@@ -190,12 +190,3 @@ suite passed.
 ## Team contract update
 
 No update to team contract.
-
-## Use of AI tools
-
-
-Used AI to debugg the code and to design the repo structure. The AI tool was used to generate the initial boiler plate codes and templates for the project framework.
-
-
-The data parsing, schema and drift modules, their tests, the snapshot scripts and these report sections
-were developed with help from an AI coding assistant. I reviewed, tested and ran them.

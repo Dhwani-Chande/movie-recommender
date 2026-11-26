@@ -62,8 +62,3 @@ three timestamp formats, `"null"` strings, collector status lines, restart dupli
 ones. The refactored `prepare_data.py` produced byte-identical output on 120k real log lines. The checks
 caught every fault in a fault-injection run, and before publishing the 62 GB snapshot we checked it for
 duplicates, invalid IDs, out-of-range values and leakage.
-
-## Use of AI tools (data part)
-
-The data parsing, schema and drift modules, their tests, the snapshot scripts and these report sections
-were developed with help from an AI coding assistant. I reviewed, tested and ran them.
