@@ -1,6 +1,7 @@
 /data/
 /deploy/
 .DS_Store
+.env
 /models/model_b/*.json
 .venv/
 __pycache__/
