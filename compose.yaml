@@ -1,0 +1,23 @@
+# Production recommendation service on port 8082.
+#
+#   docker compose up -d --build        start or rebuild
+#   docker compose logs -f recommender  follow request logs
+#
+# Models live outside the image in ${MODEL_ROOT} (default ./deploy/models, ignored by Git).
+# scripts/serving/deploy.py installs a model there, repoints `current` and sends gunicorn HUP.
+services:
+  recommender:
+    build: .
+    image: team04-recommender:latest
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8082}:8082"
+    environment:
+      MODEL_PATH: /models/current/model_a.json.gz
+      COLD_START_MODEL: ${COLD_START_MODEL:-groq/openai/gpt-oss-20b}
+    # GROQ_API_KEY for cold start comes from .env on the host; it is never baked into the image.
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ${MODEL_ROOT:-./deploy/models}:/models:ro

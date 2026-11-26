@@ -1,0 +1,11 @@
+{
+  "started_utc": "2026-11-25T22:10:35.165798+00:00",
+  "candidate": "models/model_a/model_a_20261024.json.gz",
+  "sha256_before": "d43c384c150d5c98271c77169b9f1e156b591e0d4839cb8a954c8df2f12a5a62",
+  "sha256_target": "d43c384c150d5c98271c77169b9f1e156b591e0d4839cb8a954c8df2f12a5a62",
+  "previous_release": null,
+  "release": "20261125T221035Z-d43c384c150d",
+  "status": "installed",
+  "sha256_after": null,
+  "finished_utc": "2026-11-25T22:10:35.192459+00:00"
+}
