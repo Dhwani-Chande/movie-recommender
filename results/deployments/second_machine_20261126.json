@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-11-26T02:50:57+00:00",
+  "laptop": "http://127.0.0.1:8082",
+  "vm": "http://131.193.32.34:8082",
+  "user_ids": "200 random IDs from 1-700,000, seed 544",
+  "users_checked": 200,
+  "identical_answers": 200,
+  "statuses": [
+    200
+  ],
+  "model_sha256_seen": [
+    "042a38ace2c225e93db0022e9218f07db6c218800a001bbce48de2392b284d78"
+  ],
+  "movies_per_answer": [
+    20
+  ],
+  "laptop_latency_ms": {
+    "median": 4.3,
+    "p95": 6.0,
+    "max": 23.1
+  }
+}

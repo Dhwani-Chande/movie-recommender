@@ -21,8 +21,10 @@ messages (Nov 15–23). Our service received only `/recommend` and `/health` req
 expose no public endpoint for descriptions, since anyone could use it to run up LLM cost. A future
 source only needs to call `ColdStartStore.add_description`.
 
-[Second machine: the VM's SSH server disables TCP forwarding (`AllowTcpForwarding no`), so a reverse
-tunnel from a laptop is refused. Evidence: see [link].]
+On a second machine (an arm64 laptop running Docker through OrbStack), the same `docker compose up`
+built and started the service with the VM's model. All 200 random users we sent to both machines got
+identical answers
+([evidence](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/deployments/second_machine_20261126.md)).
 
 Details: [docs/serving/docker.md](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/serving/docker.md).
 
