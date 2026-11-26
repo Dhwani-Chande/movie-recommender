@@ -1,71 +1,80 @@
 #!/usr/bin/env python3
-"""Merge raw movielog files and create clean, time-based train/test data."""
+"""Merge raw movielog files and create clean, time-based train/test data.
+
+Parsing and validation come from ``scripts.data.kafka_parser`` and
+``scripts.data.schema``, so this script, the snapshot build and the quality
+checks agree on what a valid event is. Output columns are unchanged:
+``timestamp,user_id,movie_id,event_type,value`` with event_type ``watch``
+(value 1) or ``rating`` (value 1-5).
+"""
 
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import csv
-import re
-from datetime import datetime, timezone
 from pathlib import Path
+from typing import Iterable
 
-WATCH_RE = re.compile(r"^GET /data/m/(.+)/(\d+)\.mpg$")
-RATE_RE = re.compile(r"^GET /rate/(.+)=([0-5](?:\.[0-9]+)?)$")
+from scripts.data.kafka_parser import ParseFailure, RateEvent, RecommendationEvent, WatchEvent, iter_events
+from scripts.data.schema import check_event
 
-
-def parse_event(line: str, source: str, line_number: int) -> dict[str, object] | None:
-    parts = line.rstrip("\n\r").split(",", 2)
-    if len(parts) != 3:
-        return None
-    timestamp_text, user_id, action = (part.strip() for part in parts)
-    try:
-        timestamp = datetime.fromisoformat(timestamp_text).replace(tzinfo=timezone.utc)
-        int(user_id)
-    except ValueError:
-        return None
-
-    watch = WATCH_RE.fullmatch(action)
-    if watch:
-        return {
-            "timestamp": timestamp.isoformat(),
-            "user_id": user_id,
-            "movie_id": watch.group(1),
-            "event_type": "watch",
-            "value": "1",
-            "event_key": watch.group(2),
-            "source": source,
-            "line_number": line_number,
-        }
-
-    rating = RATE_RE.fullmatch(action)
-    if rating:
-        return {
-            "timestamp": timestamp.isoformat(),
-            "user_id": user_id,
-            "movie_id": rating.group(1),
-            "event_type": "rating",
-            "value": rating.group(2),
-            "event_key": rating.group(2),
-            "source": source,
-            "line_number": line_number,
-        }
-    return None
+FIELDS = ["timestamp", "user_id", "movie_id", "event_type", "value"]
 
 
-def write_events(path: Path, events: list[dict[str, object]]) -> None:
-    fields = ["timestamp", "user_id", "movie_id", "event_type", "value"]
+def to_record(event: WatchEvent | RateEvent) -> dict[str, str]:
+    if isinstance(event, WatchEvent):
+        event_type, value, key = "watch", "1", str(event.minute)
+    else:
+        event_type, value, key = "rating", str(event.rating), str(event.rating)
+    return {
+        "timestamp": event.timestamp.isoformat(),
+        "user_id": event.user_id,
+        "movie_id": event.movie_id,
+        "event_type": event_type,
+        "value": value,
+        "_key": key,  # minute or rating: two watches of different minutes are different events
+    }
+
+
+def clean_events(lines: Iterable[str], stats: Counter[str]) -> list[dict[str, str]]:
+    """Parse, validate and deduplicate one raw file's lines. Updates ``stats`` in place."""
+    events = []
+    seen: set[tuple[str, ...]] = set()
+    for result in iter_events(lines):
+        if isinstance(result, ParseFailure):
+            stats["malformed"] += 1
+            stats[f"malformed.{result.reason}"] += 1
+            continue
+        if isinstance(result, RecommendationEvent):
+            stats["requests_skipped"] += 1
+            continue
+        if check_event(result):
+            stats["invalid"] += 1
+            continue
+        record = to_record(result)
+        key = tuple(record[f] for f in ("timestamp", "user_id", "movie_id", "event_type", "_key"))
+        if key in seen:
+            stats["exact_duplicates_removed"] += 1
+            continue
+        seen.add(key)
+        events.append(record)
+    return events
+
+
+def write_events(path: Path, events: list[dict[str, str]]) -> None:
     with path.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=FIELDS, extrasaction="ignore")
         writer.writeheader()
-        writer.writerows({field: event[field] for field in fields} for event in events)
+        writer.writerows(events)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--raw-dir", type=Path, default=Path("data/raw"))
     parser.add_argument("--output-dir", type=Path, default=Path("data/processed"))
     parser.add_argument("--test-fraction", type=float, default=0.2)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if not 0 < args.test_fraction < 1:
         parser.error("--test-fraction must be between 0 and 1")
 
@@ -73,31 +82,20 @@ def main() -> None:
     if not raw_files:
         parser.error(f"no raw CSV files found in {args.raw_dir}")
 
-    events: list[dict[str, object]] = []
-    seen: set[tuple[str, str, str]] = set()
-    malformed = 0
-    duplicates = 0
+    stats: Counter[str] = Counter()
+    events: list[dict[str, str]] = []
+    seen: set[tuple[str, ...]] = set()
     for raw_file in raw_files:
-        with raw_file.open() as handle:
-            for line_number, line in enumerate(handle, 1):
-                event = parse_event(line, raw_file.name, line_number)
-                if event is None:
-                    malformed += 1
-                    continue
-                key = (
-                    str(event["timestamp"]),
-                    str(event["user_id"]),
-                    str(event["movie_id"]),
-                    str(event["event_type"]),
-                    str(event["event_key"]),
-                )
-                if key in seen:
-                    duplicates += 1
+        with raw_file.open(encoding="utf-8", errors="replace") as handle:
+            for record in clean_events(handle, stats):
+                key = tuple(record[f] for f in ("timestamp", "user_id", "movie_id", "event_type", "_key"))
+                if key in seen:  # the same event in two overlapping raw files
+                    stats["exact_duplicates_removed"] += 1
                     continue
                 seen.add(key)
-                events.append(event)
+                events.append(record)
 
-    events.sort(key=lambda event: str(event["timestamp"]))
+    events.sort(key=lambda event: event["timestamp"])
     split_at = max(1, int(len(events) * (1 - args.test_fraction)))
     train, test = events[:split_at], events[split_at:]
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -106,7 +104,9 @@ def main() -> None:
     write_events(args.output_dir / "test.csv", test)
     print(
         f"raw_files={len(raw_files)} events={len(events)} train={len(train)} "
-        f"test={len(test)} malformed={malformed} exact_duplicates_removed={duplicates} "
+        f"test={len(test)} malformed={stats['malformed']} invalid={stats['invalid']} "
+        f"requests_skipped={stats['requests_skipped']} "
+        f"exact_duplicates_removed={stats['exact_duplicates_removed']} "
         f"test_start={test[0]['timestamp'] if test else 'n/a'}"
     )
 
