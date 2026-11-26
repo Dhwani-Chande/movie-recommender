@@ -181,10 +181,9 @@ runs on every pull request. Dhwani reviewed and approved
 [#2](https://github.com/uic-cs544-f2026/project-team04/pull/2) (data quality),
 [#3](https://github.com/uic-cs544-f2026/project-team04/pull/3) (Model A retraining) and
 [#6](https://github.com/uic-cs544-f2026/project-team04/pull/6) (Docker, model updates, CI).
-[#4](https://github.com/uic-cs544-f2026/project-team04/pull/4) (cold start, online evaluation) and the
-docs-only follow-up [#7](https://github.com/uic-cs544-f2026/project-team04/pull/7) were merged at the
-deadline without a formal review, after we checked that all branches merged cleanly and the combined
-suite passed.
+Kaushik reviewed [#4](https://github.com/uic-cs544-f2026/project-team04/pull/4) (cold start, online
+evaluation) and Dhwani reviewed the docs follow-up [#7](https://github.com/uic-cs544-f2026/project-team04/pull/7)
+right after they were merged at the deadline, after the combined suite passed in CI.
 
 ## Team contract update
 
