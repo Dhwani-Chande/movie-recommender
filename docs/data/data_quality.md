@@ -54,7 +54,8 @@ kcat -b localhost:9092 -t movielog4 -C -o -100000 -e -q \
 python -m pytest tests/data --cov=scripts/data --cov-report=term-missing
 ```
 
-89 tests; 99% line coverage of `scripts/data` (the misses are `if __name__ == "__main__"` lines).
+93 tests; 99% line and branch coverage of `scripts/data`
+([coverage report](../../results/data_quality/coverage_20261125.md)).
 
 ## Results, 2026-11-22
 
@@ -91,6 +92,26 @@ The reference profile ([`reference_profile.json`](../../results/data_quality/ref
 - **Personalization is fine:** 12.7-17.8% of answers differ from the most common list in every window
   (M1 requires 10%). Only 6-9% are *distinct* lists, because Model A gives many users the same
   non-fallback list; an earlier version of this check measured that instead and wrongly reported a problem.
+
+### After the container deployment, 2026-11-25
+
+[Report](../../results/data_quality/report_20261125.md) on the last 100k messages (Nov 26 02:25 UTC):
+inputs are still clean and metadata shows no drift. Two changes in our own service show up as alerts, and
+both are intended. The connection resets are gone: 100% of `/recommend` calls returned 200, so the
+status-0 share fell from 2.7% to 0. Personalization rose to 90% with the Nov 23 model. The evening
+latency pattern is unchanged (26% of answers in 50-199 ms, none near 800 ms). A deliberate change to the
+service is drift by definition, so the reference profile should be rebuilt after each deploy; otherwise
+these alerts would hide a real regression.
+
+### Dataset
+
+The [`data-20261123` release](https://github.com/uic-cs544-f2026/project-team04/releases/tag/data-20261123)
+is built with `build_snapshot.sh` from all 62 GB collected (Oct 14-31 and Nov 15-23; Nov 1-14 was not
+collected and has expired from Kafka): 5.52M watch pairs, 4.00M ratings, 5.51M requests, 604K users.
+Before publishing we checked it for duplicate rows, invalid IDs, out-of-range values and train/test
+leakage, and traced the 203K dropped duplicates to collector reconnects.
+
+### Rating volume
 
 The README's "roughly one rating in 3,000 messages" does not match the data. Ratings were about 0.5% of
 messages in October and still are, so rating volume has not drifted.
