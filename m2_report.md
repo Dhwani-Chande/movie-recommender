@@ -10,7 +10,8 @@ stay out of the image.
 [compose.yaml](https://github.com/uic-cs544-f2026/project-team04/blob/main/compose.yaml) restarts the
 container automatically, passes the Groq key from the host's `.env`, and mounts the models read-only,
 so a new model needs no rebuild. On 25 November we moved port 8082 from the M1 systemd service to the
-container (21 s downtime); the old unit is kept for rollback.
+container (21 s downtime); the old unit is kept for rollback. On 26 November a rebuild from the merged
+`main` added cold start (49 s downtime).
 
 Unknown users get the cold-start ranking once their self-description has been analyzed, otherwise the
 popularity fallback. We found no source of descriptions in the course setup. `/user/<id>` for five
@@ -89,7 +90,6 @@ Groq `gpt-oss-20b` averaged 178 input and 40 output tokens; at $0.075 / $0.30 pe
 is $0.0000254 per new user. With one call per user the model has no list for (an upper bound: 22,594 per
 day on average), that is about $0.57 per day.
 
-
 ## Data quality
 
 All code is in [scripts/data/](https://github.com/uic-cs544-f2026/project-team04/tree/main/scripts/data);
@@ -160,7 +160,6 @@ algorithms themselves are not retested, as the assignment allows.
 
 ## Continuous integration
 
-
 [GitHub Actions](https://github.com/uic-cs544-f2026/project-team04/actions) runs
 [ci.yml](https://github.com/uic-cs544-f2026/project-team04/blob/main/.github/workflows/ci.yml) on every
 push and pull request. The `test` job installs the dependencies in a fresh Python 3.12 environment
@@ -190,3 +189,10 @@ suite passed.
 ## Team contract update
 
 No update to team contract.
+
+## Use of AI tools
+
+We used AI coding assistants throughout the milestone: to debug code, design the repository
+structure, generate initial boilerplate, and help write code, tests, documentation and report
+sections. Every member reviewed, tested and ran the work they submitted, and the numbers in this
+report come from our own runs, linked above.
