@@ -104,16 +104,22 @@ confirmed live by its hash.
 
 ## Serving from a second machine
 
-To show that requests can be routed to the container on another machine:
+The same setup runs unchanged on any machine with Docker. On 26 November we ran it on a team
+member's laptop (arm64, Docker through OrbStack):
 
-1. On machine B, build and start the container as above (any port, e.g. 8082).
-2. From machine B, open a reverse tunnel to the VM:
-   `ssh -N -R 18082:localhost:8082 <NetID>@131.193.32.34`
-3. On the VM, stop the local container and forward port 8082 to the tunnel:
-   `docker compose stop && socat TCP-LISTEN:8082,fork,reuseaddr TCP:127.0.0.1:18082`
-4. Requests to `131.193.32.34:8082` are now answered by machine B. Save `curl -i` output from the VM
-   and `docker compose logs` from machine B (same timestamps) as evidence, then stop `socat` and run
-   `docker compose start` on the VM.
+1. Copy the model the VM serves into the laptop's `deploy/models/` (`scp` the files in
+   `deploy/models/current/` into `deploy/models/releases/<name>/`, then
+   `ln -sfn releases/<name> deploy/models/current`).
+2. `docker compose build && docker compose up -d`. Docker needs about 2.5 GiB of memory, because
+   both workers load the model at the same time.
+3. Send the same requests to `localhost:8082` and to `131.193.32.34:8082` and compare the answers
+   and `X-Model-SHA256` headers.
+
+All 200 random users got identical answers from both machines
+([evidence and screenshot](../../results/deployments/second_machine_20261126.md)).
+
+We could not route the VM's own port 8082 to the laptop: the VM's SSH server disables port
+forwarding (`AllowTcpForwarding no`), and the laptop sits behind a home router the VM cannot reach.
 
 ## Continuous integration
 
