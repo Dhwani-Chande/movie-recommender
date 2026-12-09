@@ -1,0 +1,58 @@
+# The proxy owns the public port. Each origin also has a loopback probe port.
+x-origin: &origin
+  build: .
+  image: ${M3_IMAGE:-team04-recommender:m3}
+  restart: unless-stopped
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - type: bind
+      source: ${M3_ROOT:?Set M3_ROOT or use scripts.serving.m3_switch}/models
+      target: /m3-models
+      read_only: true
+
+services:
+  blue:
+    <<: *origin
+    environment:
+      M3_PROVENANCE_KEY: ${M3_PROVENANCE_KEY:-}
+      M3_EXPERIMENT_FILE: ${M3_EXPERIMENT_FILE:-}
+      M3_SLOT: blue
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        MODEL_PATH="$$(readlink -e /m3-models/slots/blue/model_a.json.gz)"
+        export MODEL_PATH
+        exec gunicorn --preload --config gunicorn.conf.py wsgi:app
+    ports:
+      - "127.0.0.1:${M3_BLUE_PORT:-18083}:8082"
+
+  green:
+    <<: *origin
+    environment:
+      M3_PROVENANCE_KEY: ${M3_PROVENANCE_KEY:-}
+      M3_EXPERIMENT_FILE: ${M3_EXPERIMENT_FILE:-}
+      M3_SLOT: green
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        MODEL_PATH="$$(readlink -e /m3-models/slots/green/model_a.json.gz)"
+        export MODEL_PATH
+        exec gunicorn --preload --config gunicorn.conf.py wsgi:app
+    ports:
+      - "127.0.0.1:${M3_GREEN_PORT:-18084}:8082"
+
+  proxy:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    command: ["nginx", "-c", "/m3-proxy/active.conf", "-g", "daemon off;"]
+    ports:
+      - "${M3_BIND_HOST:-127.0.0.1}:${M3_PROXY_PORT:-18082}:8082"
+    volumes:
+      - type: bind
+        source: ${M3_ROOT:?Set M3_ROOT or use scripts.serving.m3_switch}/proxy
+        target: /m3-proxy
+        read_only: true
