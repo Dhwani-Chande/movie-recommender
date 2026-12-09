@@ -1,0 +1,47 @@
+{
+  "scope": "Isolated local discovery deployment of November 23 archive variant",
+  "rollout": {
+    "action": "deploy",
+    "started_at_utc": "2026-12-09T07:15:47.555862+00:00",
+    "status": "deployed",
+    "slot_before": "blue",
+    "sha256_before": "87e1452966327642d5383729dec3b2e6dfaea47f9e6d6e459e5d578e720d09f9",
+    "slot_target": "green",
+    "before_probe": {
+      "observed_at_utc": "2026-12-09T07:15:47.565787+00:00",
+      "ok": true,
+      "status": 200,
+      "sha256": "87e1452966327642d5383729dec3b2e6dfaea47f9e6d6e459e5d578e720d09f9",
+      "slot": "blue",
+      "movies": 20,
+      "latency_ms": 2.507,
+      "consecutive": 1
+    },
+    "release": "76cc4ef2c0f13695-b3c3383346224e94",
+    "sha256_target": "76cc4ef2c0f13695396df9abdde2fc0b64220acb7d78237211bf15ad932472d2",
+    "standby_probe": {
+      "observed_at_utc": "2026-12-09T07:16:11.784831+00:00",
+      "ok": true,
+      "status": 200,
+      "sha256": "76cc4ef2c0f13695396df9abdde2fc0b64220acb7d78237211bf15ad932472d2",
+      "slot": null,
+      "movies": 20,
+      "latency_ms": 5.817,
+      "consecutive": 5
+    },
+    "switch_started_at_utc": "2026-12-09T07:16:11.790774+00:00",
+    "after_probe": {
+      "observed_at_utc": "2026-12-09T07:16:12.948147+00:00",
+      "ok": true,
+      "status": 200,
+      "sha256": "76cc4ef2c0f13695396df9abdde2fc0b64220acb7d78237211bf15ad932472d2",
+      "slot": "green",
+      "movies": 20,
+      "latency_ms": 5.164,
+      "consecutive": 5
+    },
+    "slot_after": "green",
+    "sha256_after": "76cc4ef2c0f13695396df9abdde2fc0b64220acb7d78237211bf15ad932472d2",
+    "finished_at_utc": "2026-12-09T07:16:12.953439+00:00"
+  }
+}

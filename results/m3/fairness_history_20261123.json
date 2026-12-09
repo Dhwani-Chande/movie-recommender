@@ -1,0 +1,61 @@
+{
+  "start_utc": "2026-11-19T00:00:00Z",
+  "end_utc_exclusive": "2026-11-22T00:00:00Z",
+  "follow_up_hours": 24,
+  "sample_percent": 2.0,
+  "minimum_group_users": 50,
+  "sampled_users": 9606,
+  "requests_sha256": "082f1cf8fb01e227e3070bd93e66c8cdfbeb0ea056bc74ee9c7adc9e0d61970e",
+  "watches_sha256": "bbb8741f4f32ad5d7be3ce969262a727996d7b0f083815b2cfca24be563064b1",
+  "scope": "History-depth rehearsal without protected attributes",
+  "history_depth_hit_rate": {
+    "groups": {
+      "0–1 earlier watch pairs": {
+        "users": 2006,
+        "successes": 1542,
+        "rate": 0.7686939182452642,
+        "wilson_95": [
+          0.749738089679873,
+          0.7866225867037783
+        ]
+      },
+      "2+ earlier watch pairs": {
+        "users": 7504,
+        "successes": 3703,
+        "rate": 0.49347014925373134,
+        "wilson_95": [
+          0.4821643003169709,
+          0.5047826805569996
+        ]
+      }
+    },
+    "missing_attribute_users": 0,
+    "suppressed_groups": 0,
+    "observed_rate_gap": 0.2752237689915329
+  },
+  "history_depth_timeliness": {
+    "groups": {
+      "0–1 earlier watch pairs": {
+        "users": 2045,
+        "successes": 1980,
+        "rate": 0.9682151589242054,
+        "wilson_95": [
+          0.9596904627175948,
+          0.9749840382296722
+        ]
+      },
+      "2+ earlier watch pairs": {
+        "users": 7561,
+        "successes": 7336,
+        "rate": 0.9702420314773178,
+        "wilson_95": [
+          0.9661666828072122,
+          0.9738397807782249
+        ]
+      }
+    },
+    "missing_attribute_users": 0,
+    "suppressed_groups": 0,
+    "observed_rate_gap": 0.002026872553112402
+  }
+}

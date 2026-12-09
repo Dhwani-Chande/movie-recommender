@@ -1,0 +1,32 @@
+{
+  "scope": "Isolated local standby stop and recovery; webhook recipient was a local test sink",
+  "standby_stop_started_utc": "2026-12-09T07:14:17.476151+00:00",
+  "alert_received": {
+    "received_at_utc": "2026-12-09T07:14:18.375044+00:00",
+    "text": "Team 4 M3 firing: standby_unhealthy at 2026-12-09T07:14:18.373630+00:00"
+  },
+  "recovery_received": {
+    "received_at_utc": "2026-12-09T07:14:41.394381+00:00",
+    "text": "Team 4 M3 recovered: standby_unhealthy at 2026-12-09T07:14:41.390164+00:00"
+  },
+  "active_during_standby_failure": {
+    "observed_at_utc": "2026-12-09T07:14:19.841446+00:00",
+    "status": 200,
+    "slot": "blue",
+    "sha256": "87e1452966327642d5383729dec3b2e6dfaea47f9e6d6e459e5d578e720d09f9",
+    "request_id": "8b7d8403936e49ec820788ed28935be0",
+    "latency_ms": 3.710818011313677,
+    "valid": true,
+    "response_sha256": "1ae000209a37acdf6b1a57814586e7443fc1828e819bf622a43f20572b2460b1"
+  },
+  "recovered_standby": {
+    "observed_at_utc": "2026-12-09T07:14:40.811652+00:00",
+    "status": 200,
+    "slot": null,
+    "sha256": "18526d003bdaf585160fa7ef5ba9cbff16638741abda5a7c6d17899d0da4351a",
+    "request_id": "1a5854b1c95842a6ae967529450c13cd",
+    "latency_ms": 27.56455901544541,
+    "valid": true,
+    "response_sha256": "1ae000209a37acdf6b1a57814586e7443fc1828e819bf622a43f20572b2460b1"
+  }
+}

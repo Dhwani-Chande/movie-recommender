@@ -1,0 +1,12 @@
+{
+  "observed_at_utc": "2026-12-09T07:10:24.001959+00:00",
+  "source": "Single external VM recommendation probe",
+  "status": 200,
+  "latency_ms": 16.79,
+  "valid_movie_list": true,
+  "movies": 20,
+  "model_sha256": "042a38ace2c225e93db0022e9218f07db6c218800a001bbce48de2392b284d78",
+  "slot": null,
+  "has_provenance_id": false,
+  "response_sha256": "1ae000209a37acdf6b1a57814586e7443fc1828e819bf622a43f20572b2460b1"
+}

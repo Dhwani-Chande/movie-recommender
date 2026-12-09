@@ -1,0 +1,27 @@
+{
+  "input": {
+    "name": "watches.csv.gz",
+    "sha256": "bbb8741f4f32ad5d7be3ce969262a727996d7b0f083815b2cfca24be563064b1"
+  },
+  "reference_start_utc": "2026-11-16T00:00:00Z",
+  "observed_start_utc": "2026-11-19T00:00:00Z",
+  "observed_end_utc_exclusive": "2026-11-22T00:00:00Z",
+  "reference_hours": 72,
+  "observed_hours": 72,
+  "reference_watch_pairs": 967682,
+  "observed_watch_pairs": 927880,
+  "decision_rule": {
+    "min_title_starts_per_hour": 100,
+    "min_title_share_of_hour": 0.01,
+    "min_ratio_to_reference_same_utc_hour_of_day": 3,
+    "reference_share_floor": 0.001
+  },
+  "results": {
+    "movie_hours_checked": 312639,
+    "flagged_movie_hours": 0,
+    "hours_with_a_flag": 0,
+    "peak_single_title_hour_share": 0.10566553999678094,
+    "largest_flagged_movie_hour": null
+  },
+  "scope": "Deduplicated first watch per user and title in the snapshot. Concentration alone cannot identify manipulated watches."
+}

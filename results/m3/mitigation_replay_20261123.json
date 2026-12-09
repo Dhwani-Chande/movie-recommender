@@ -1,0 +1,40 @@
+{
+  "scope": "Local, same-holdout comparison on November 23 archive",
+  "variant_artifact": {
+    "file": "model_a.json.gz",
+    "sha256": "76cc4ef2c0f13695396df9abdde2fc0b64220acb7d78237211bf15ad932472d2",
+    "bytes": 16287657
+  },
+  "ranking_policy": {
+    "name": "warm_discovery_v1",
+    "base_model_sha256": "18526d003bdaf585160fa7ef5ba9cbff16638741abda5a7c6d17899d0da4351a",
+    "base_manifest_sha256": "57da37078f924880c269235edc6939702aeb750997dcf664093ca77fa74980d2",
+    "reference_sha256": "785afea624ded81540bea350aaa69da8a31dd9904c2116df3eef17c769d7fe5a",
+    "policy_sha256": "389633c1e60ad789163370e8b1a9254ff519df219d0142038a98c29079a0d2af",
+    "warm_lists_changed": 134859
+  },
+  "evaluation": {
+    "snapshot_id": "data-20261123",
+    "baseline": {
+      "users_evaluated": 555599,
+      "relevant_user_movies": 1141109,
+      "hits": 508141,
+      "macro_recall_at_20": 0.4899235672626994,
+      "micro_recall_at_20": 0.44530452393242015
+    },
+    "discovery": {
+      "users_evaluated": 555599,
+      "relevant_user_movies": 1141109,
+      "hits": 507468,
+      "macro_recall_at_20": 0.4892523397526905,
+      "micro_recall_at_20": 0.44471474679456563
+    },
+    "warm_catalog_slots": {
+      "total": 12086120,
+      "head_before": 9592074,
+      "head_after": 9457215,
+      "fraction_before": 0.7936437831165006,
+      "fraction_after": 0.7824856115941261
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "scope": "Isolated local Docker, using archived November data",
+  "switches": [
+    {
+      "action": "deploy",
+      "started_at_utc": "2026-12-09T07:13:51.749942+00:00",
+      "status": "deployed",
+      "slot_before": "blue",
+      "sha256_before": "87e1452966327642d5383729dec3b2e6dfaea47f9e6d6e459e5d578e720d09f9",
+      "slot_target": "green",
+      "before_probe": {
+        "observed_at_utc": "2026-12-09T07:13:51.760061+00:00",
+        "ok": true,
+        "status": 200,
+        "sha256": "87e1452966327642d5383729dec3b2e6dfaea47f9e6d6e459e5d578e720d09f9",
+        "slot": "blue",
+        "movies": 20,
+        "latency_ms": 1.924,
+        "consecutive": 1
+      },
+      "release": "18526d003bdaf585-57da37078f924880",
+      "sha256_target": "18526d003bdaf585160fa7ef5ba9cbff16638741abda5a7c6d17899d0da4351a",
+      "standby_probe": {
+        "observed_at_utc": "2026-12-09T07:14:13.980829+00:00",
+        "ok": true,
+        "status": 200,
+        "sha256": "18526d003bdaf585160fa7ef5ba9cbff16638741abda5a7c6d17899d0da4351a",
+        "slot": null,
+        "movies": 20,
+        "latency_ms": 3.618,
+        "consecutive": 5
+      },
+      "switch_started_at_utc": "2026-12-09T07:14:13.984530+00:00",
+      "after_probe": {
+        "observed_at_utc": "2026-12-09T07:14:15.186449+00:00",
+        "ok": true,
+        "status": 200,
+        "sha256": "18526d003bdaf585160fa7ef5ba9cbff16638741abda5a7c6d17899d0da4351a",
+        "slot": "green",
+        "movies": 20,
+        "latency_ms": 4.545,
+        "consecutive": 5
+      },
+      "slot_after": "green",
+      "sha256_after": "18526d003bdaf585160fa7ef5ba9cbff16638741abda5a7c6d17899d0da4351a",
+      "finished_at_utc": "2026-12-09T07:14:15.191139+00:00",
+      "parallel_probe": {
+        "attempts": 541,
+        "timely_valid": 541,
+        "by_slot": {
+          "blue": 521,
+          "green": 20
+        },
+        "max_ms": 422.318,
+        "median_ms": 1.577
+      }
+    },
+    {
+      "action": "rollback",
+      "started_at_utc": "2026-12-09T07:14:15.255307+00:00",
+      "status": "rolled_back",
+      "slot_before": "green",
+      "sha256_before": "18526d003bdaf585160fa7ef5ba9cbff16638741abda5a7c6d17899d0da4351a",
+      "slot_target": "blue",
+      "sha256_target": "87e1452966327642d5383729dec3b2e6dfaea47f9e6d6e459e5d578e720d09f9",
+      "standby_probe": {
+        "observed_at_utc": "2026-12-09T07:14:16.087930+00:00",
+        "ok": true,
+        "status": 200,
+        "sha256": "87e1452966327642d5383729dec3b2e6dfaea47f9e6d6e459e5d578e720d09f9",
+        "slot": null,
+        "movies": 20,
+        "latency_ms": 4.305,
+        "consecutive": 5
+      },
+      "switch_started_at_utc": "2026-12-09T07:14:16.092321+00:00",
+      "after_probe": {
+        "observed_at_utc": "2026-12-09T07:14:17.242550+00:00",
+        "ok": true,
+        "status": 200,
+        "sha256": "87e1452966327642d5383729dec3b2e6dfaea47f9e6d6e459e5d578e720d09f9",
+        "slot": "blue",
+        "movies": 20,
+        "latency_ms": 3.804,
+        "consecutive": 5
+      },
+      "slot_after": "blue",
+      "sha256_after": "87e1452966327642d5383729dec3b2e6dfaea47f9e6d6e459e5d578e720d09f9",
+      "finished_at_utc": "2026-12-09T07:14:17.246451+00:00",
+      "parallel_probe": {
+        "attempts": 46,
+        "timely_valid": 46,
+        "by_slot": {
+          "green": 26,
+          "blue": 20
+        },
+        "max_ms": 6.038,
+        "median_ms": 4.735
+      }
+    }
+  ]
+}

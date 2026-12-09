@@ -1,0 +1,50 @@
+{
+  "scope": "Recommendation served by the isolated local proxy",
+  "http": {
+    "observed_at_utc": "2026-12-09T07:14:41.898874+00:00",
+    "status": 200,
+    "slot": "blue",
+    "sha256": "87e1452966327642d5383729dec3b2e6dfaea47f9e6d6e459e5d578e720d09f9",
+    "request_id": "898961ecbbbe4f1987cadeba06686387",
+    "latency_ms": 4.469601990422234,
+    "valid": true,
+    "response_sha256": "1ae000209a37acdf6b1a57814586e7443fc1828e819bf622a43f20572b2460b1"
+  },
+  "recommendation": {
+    "request_id": "898961ecbbbe4f1987cadeba06686387",
+    "served_at_utc": "2026-12-09T07:14:41.897251+00:00",
+    "response_sha256": "1ae000209a37acdf6b1a57814586e7443fc1828e819bf622a43f20572b2460b1",
+    "ranking": "model",
+    "model_sha256": "87e1452966327642d5383729dec3b2e6dfaea47f9e6d6e459e5d578e720d09f9",
+    "manifest_sha256": "f800cb738a4d012650d240fadb9526ff75deea52c3322061800d5168fc28020f",
+    "ranking_policy": "model_a"
+  },
+  "pipeline": {
+    "git_commit": null,
+    "code_sha256": "d2ef226ad322a310e4af91364117a766aae2e359a47e0cf745cb5abd30aabb5c",
+    "files": {
+      "requirements.txt": "ecac00ed471af9771ba0fa5d76206988a13d8c78057a9e3164a17e97f51b3c2e",
+      "retrain.sh": "5806241c259561c938537155f53dbab5b8020ca5ae6ae9c8444fdf0c1edf1904",
+      "scripts/model_a/data.py": "522071e92f96b1f1acc777f7c22c82ba0754a1611cd789c4a9c6357235da1811",
+      "scripts/model_a/evaluate.py": "98ee326f6c861ef3a941ce9660c0ec8cc69a34fb00d4cf65c7f5146754094591",
+      "scripts/model_a/experiment.py": "a787e24eb919d6790c478a5739ec6e3263f47e2016e9bb9b002dd703aa9f8634",
+      "scripts/model_a/retrain.py": "38a06b267fc3f6c6f3c311d7d6a20c76b67a9b8539415e6a892450e107652756",
+      "scripts/model_a/save.py": "bcfe2522eaa769542733d9f7f72121fed208b5fe60b290799fa6548aa479b796",
+      "scripts/model_a/train.py": "7afb40ba589e3e2204b99ffcdd0c5fbb474ccdad92a6d21e130775b2237429c2",
+      "service.py": "27ab6e5a1d536c96e301e2cd3c21329c4775e68854b82ebc81d72768e3f699bf"
+    }
+  },
+  "snapshot_id": "data-20261123",
+  "inputs": {
+    "train": {
+      "file": "train_watches.csv.gz",
+      "sha256": "ad8ef532dd034adc9cfc27c009f4e07a5bbc25422627a6854277f068c7c82347",
+      "latest_first_watch_utc": "2026-11-23T19:36:57+00:00"
+    },
+    "test": {
+      "file": "test_watches.csv.gz",
+      "sha256": "090da97c4cc4fd2813d0d071ffe733842fd115bad0f2bc3d20e0bb6312b0f995",
+      "latest_first_watch_utc": "2026-11-23T19:36:58+00:00"
+    }
+  }
+}
