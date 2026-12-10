@@ -1,0 +1,25 @@
+{
+  "scope": "Live monitoring drill: the dashboard's Kafka feed was stopped on purpose. The service was not touched.",
+  "steps": [
+    {
+      "event": "feed stopped",
+      "at_utc": "2026-12-10T15:31:44Z"
+    },
+    {
+      "event": "feed restarted",
+      "at_utc": "2026-12-10T15:37:08Z"
+    }
+  ],
+  "alerts_received": [
+    {
+      "received_at_utc": "2026-12-10T15:37:05.555814+00:00",
+      "text": "Team 4 M3 firing: kafka_telemetry_stale at 2026-12-10T15:37:05.347689+00:00",
+      "shown": true
+    },
+    {
+      "received_at_utc": "2026-12-10T15:38:05.734972+00:00",
+      "text": "Team 4 M3 recovered: kafka_telemetry_stale at 2026-12-10T15:38:05.577323+00:00",
+      "shown": true
+    }
+  ]
+}

@@ -110,6 +110,20 @@ def ingest(db, stream):
         ingest_batch(db, batch)
 
 
+def seed(db, watches):
+    """Load known first watches so a rewatch does not count as a hit, as in the Milestone 2 metric."""
+    with open_csv(watches) as source:
+        rows = csv.DictReader(source)
+        for batch in iter(lambda: list(islice(rows, 20_000)), []):
+            known = [(row["user_id"], row["movie_id"], seen.timestamp())
+                     for row in batch if (seen := request_time(row["first_ts"])) is not None]
+            with db:
+                db.executemany("""
+                    INSERT INTO watches VALUES (?, ?, ?)
+                    ON CONFLICT(user, movie) DO UPDATE SET ts=excluded.ts WHERE excluded.ts < watches.ts
+                """, known)
+
+
 def replay(db, requests, watches, ratings, cutoff):
     """Load a bounded window from one published, cleaned snapshot."""
     start = cutoff - DAY - 2 * HOUR
@@ -359,6 +373,7 @@ def main():
     parser.add_argument("--database", type=Path, required=True)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("ingest")
+    commands.add_parser("seed").add_argument("watches", type=Path, help="watches.csv.gz of the latest snapshot")
     past = commands.add_parser("replay")
     past.add_argument("requests", type=Path)
     past.add_argument("watches", type=Path)
@@ -381,6 +396,10 @@ def main():
             args.database.touch(mode=0o600, exist_ok=True)
             with open_database(args.database) as db:
                 ingest(db, sys.stdin)
+        elif args.command == "seed":
+            args.database.touch(mode=0o600, exist_ok=True)
+            with open_database(args.database) as db:
+                seed(db, args.watches)
         elif args.command == "replay":
             args.database.touch(mode=0o600, exist_ok=False)
             with open_database(args.database) as db:

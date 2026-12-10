@@ -1,0 +1,45 @@
+{
+    "as_of_utc": "2026-12-10T15:41:35.847101+00:00",
+    "availability": {
+        "window_minutes": 5,
+        "attempts": 2206,
+        "timely": 2206,
+        "observed_minute_buckets": 6,
+        "rate": 1.0,
+        "request_lag_seconds": 1.7657549381256104,
+        "collector_lag_seconds": 0.06917405128479004
+    },
+    "online_accuracy": {
+        "start_utc": "2026-12-09T14:00:00+00:00",
+        "end_utc": "2026-12-09T15:00:00+00:00",
+        "requests": 23524,
+        "hits": 13475,
+        "rate": 0.5728192484271383
+    },
+    "cost": {
+        "serving_hourly_usd": 0.192,
+        "serving_usd_per_1000_requests_last_hour": 0.007503810528784148,
+        "llm_last_24_hours": {
+            "calls": 0,
+            "failed_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "estimated_usd": 0.0
+        }
+    },
+    "drift": {
+        "rating": {
+            "adjusted_psi": 0.06780008322166649,
+            "observations": 73312
+        },
+        "event_kind": {
+            "adjusted_psi": 0.00220495079153963,
+            "observations": 13969795
+        },
+        "request_status": {
+            "adjusted_psi": 0.19305377210067215,
+            "observations": 113897
+        }
+    },
+    "alerts": []
+}

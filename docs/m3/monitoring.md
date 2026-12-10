@@ -19,6 +19,12 @@ python -m scripts.m3.monitor --database data/m3/monitor.db serve \
   --port 18090 --token-log data/m3/llm-usage.jsonl
 ```
 
+Before reading the hit rate, load the known watch history. About a third of watch starts are rewatches, and the Milestone 2 metric counts only a user's first watch of a movie. Without this step the rate is far too high.
+
+```bash
+python -m scripts.m3.monitor --database data/m3/monitor.db seed "$snapshot/watches.csv.gz"
+```
+
 The dashboard updates every 30 seconds. It shows timely valid replies over five minutes, the M2 hit definition over the latest hour with 24 hours of follow-up, serving dollars per 1,000 requests and actual metered LLM tokens priced at the declared rates. The hit calculation uses the first recorded watch per user and title within the capture and withholds the metric when follow-up has a request telemetry gap. Update the configured prices if the VM allocation or provider changes. Drift shows noise-adjusted PSI on request status, ratings and event mix over six completed UTC hours against the versioned M2 reference. The replay panel can show request status without raw event mix or the complete ratings event stream.
 
 The monitor alerts when the last five minutes of observed traffic fall below 95% timely replies or the collector or simulator request telemetry falls five minutes behind. An optional standby health probe supports the incident drill. A configured webhook receives firing and recovery messages. Use the team’s authorized recipient and confirm receipt and acknowledgement. Local logs record delivery status. Keep webhook credentials private.

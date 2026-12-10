@@ -8,15 +8,17 @@ We retrain with [`retrain.sh`](https://github.com/uic-cs544-f2026/project-team04
 
 In a [local rehearsal](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/switch_rehearsal_20261209.json) of one switch and one rollback, all 587 test requests were answered correctly in time (slowest: 422 ms). In Milestone 2, the same kind of update held requests for 44 seconds.
 
-> **TO ADD (Kaushik):** the three production updates, two of them in the last 72 hours.
+> **TO ADD (Kaushik):** the three production updates, two of them in the last 72 hours. The first two models are trained and ready to deploy ([December 8](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/candidate_20261208.json), [December 10](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/candidate_20261210.json)).
 >
 > | Update | Time (UTC) | Trained on data through | Model hash | Slowest request during switch |
 > | --- | --- | --- | --- | --- |
-> | 1 | | | | |
-> | 2 | | | | |
+> | 1 | | December 8, 14:00 | `d4b04946…` | |
+> | 2 | | December 10, 14:00 | `088a47ae…` | |
 > | 3 | | | | |
 
-> **TO ADD (Sravya):** share of requests answered correctly under 800 ms, and share of minutes with at least one such answer, over the 72 hours before submission. Run [`availability.py`](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/availability.py).
+**Availability.** In the 72 hours to December 10, 14:40, we answered **99.93%** of the simulator's 1,885,322 requests correctly and on time, with at least one such answer in 4,319 of 4,320 minutes ([results](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/availability_20261210.json), [code](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/availability.py)).
+
+> **TO ADD (Sravya):** replace these numbers with the 72 hours before submission.
 
 ## Monitoring
 
@@ -25,8 +27,8 @@ In a [local rehearsal](https://github.com/uic-cs544-f2026/project-team04/blob/ma
 | What we monitor | How |
 | --- | --- |
 | Availability | Requests in the last five minutes that the simulator logged as a valid list in under 800 ms, out of all requests it made. This counts failures our own server never sees. |
-| Online accuracy | The Milestone 2 metric: a request is a hit if the user starts a recommended movie within 24 hours. Shown for the most recent hour with a full 24 hours of follow-up. |
-| Cost | VM cost per 1,000 requests, plus LLM tokens at the provider's prices. |
+| Online accuracy | The Milestone 2 metric: a request is a hit if the user starts a recommended movie within 24 hours. Shown for the most recent hour with a full 24 hours of follow-up. Rewatches don't count, so we load the users' full watch history first. |
+| Cost | VM cost per 1,000 requests, plus LLM tokens at the provider's prices. Token cost is zero so far, because without self descriptions the LLM is never called. |
 | Data drift | PSI over the last six hours against the Milestone 1 reference, for ratings, request status and event types. |
 
 **Alerts** go to a webhook when one of these happens:
@@ -35,9 +37,13 @@ In a [local rehearsal](https://github.com/uic-cs544-f2026/project-team04/blob/ma
 * **No new Kafka data for five minutes.** Without it we can't tell whether the service is up.
 * **The standby container stops responding.** The service is still up, but we could not roll back.
 
-> **TO ADD (Sravya):** live dashboard screenshot, the TA's access link, and who receives the alert. Replace the screenshot below, which is a replay of November data.
+Alerts currently appear as notifications on Sravya's computer.
 
-![Dashboard replaying November 23 data](results/m3/monitor_replay_20261123.png)
+> **TO ADD (Sravya):** the TA's access link to the dashboard.
+
+![Live dashboard, December 10](results/m3/monitor_live_20261210.png)
+
+The live dashboard on December 10. Request status shows the most drift (0.193), but it's an improvement: 2.7% of requests failed in the reference period, and almost none do now.
 
 ## Experiment
 
@@ -79,17 +85,22 @@ Our [plan](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/i
 * **Recover:** stop any deployment in progress. Restart the standby if only that is down, or roll back if the live model is bad.
 * **Close:** confirm in Kafka that requests succeed again, then post what happened.
 
-**Drill.** We [rehearsed locally](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/incident_rehearsal_20261209.json) on December 9 by stopping the standby container:
+**Drill.** On December 10 we cut the live dashboard off from Kafka on purpose, leaving the service alone ([record](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/drill_20261210.json)). Monitoring noticed, alerted Sravya, and showed when it was fixed:
 
 ```
-07:14:17  standby stopped
-07:14:18  alert received: "Team 4 M3 firing: standby_unhealthy"
-07:14:19  live container still answering (200, valid list, 3.7 ms)
-07:14:40  standby restarted, returns the expected model hash
-07:14:41  alert received: "Team 4 M3 recovered: standby_unhealthy"
+15:31:44  feed stopped on purpose
+15:37:05  alert on Sravya's computer: "Team 4 M3 firing: kafka_telemetry_stale"
+15:37:08  feed restarted
+15:38:05  alert on Sravya's computer: "Team 4 M3 recovered: kafka_telemetry_stale"
 ```
 
-> **TO ADD (Kaushik):** repeat the drill with the alert going to a team member, and add their acknowledgement. The rehearsal alert went to a test receiver.
+![Dashboard during the drill](results/m3/drill_alert_20261210.png)
+
+The alert took just over five minutes, as designed. We also [rehearsed losing the standby container](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/incident_rehearsal_20261209.json) on a local copy: the alert came within a second, and the live container kept answering.
+
+**A real outage.** Kafka shows our VM could not be reached from at least 13:39 on December 3 until 00:08 on December 4. Every request in that time failed. The live alerts were not running yet. Today, the 95% alert would have fired within about five minutes.
+
+> **TO ADD (Kaushik):** what caused the December 3 outage and how it was fixed.
 
 ## Fairness
 
@@ -139,7 +150,19 @@ Three things help explain it:
 2. **Almost everyone got the same list.** One list went to 86% of users, including 63% of the most active ones. The live model was trained in October, so it most likely had no list for anyone who joined later.
 3. **Our data undercounts active users.** We keep only the first time a user watches a movie, so rewatching a recommended movie never counts as a hit. This affects users with long histories most.
 
-A fresher model helps with the second point: after we deployed the November 23 model, [90% of answers were personalized](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/data_quality/report_20261125.md). It may not be enough, though. Among the most active users, those with a different list did no better than those with the common one (37.6% each).
+**A newer model narrowed the gap but didn't close it.** We repeated the check for December 6–8, after the November 23 model went live ([results](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/fairness_history_depth_20261208.json)):
+
+| | November 19–21 | December 6–8 |
+| --- | ---: | ---: |
+| Hit rate, 0–1 earlier movies | 75.5% | 76.9% |
+| Hit rate, 2 or more | 48.4% | 61.2% |
+| **Gap** | **27.1 points** | **15.6 points** |
+| Hit rate, 10 or more | 37.6% | 57.2% |
+| Most active users who got the most common list | 62.5% | 0.5% |
+
+The model is probably not the only reason. We have no data for November 24 to December 3, so some rewatches in December look like first watches and count as hits.
+
+The improvement also wears off as the model ages. The share of answers that were the one common list rose from [21.9% on December 4 to 28.6% on December 10](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/list_sharing_20261210.json), which is why we should retrain regularly.
 
 **By age, requirement 1 is met.** For a 2% sample of the same users (9,606), we looked up age and gender in the user API ([code](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/fairness.py), [results](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/fairness_demographic_20261123.json)). Hit rates differed by 2.1 points at most. The smaller groups have wide intervals, so we can't rule out a gap above 5 points for them.
 
@@ -173,16 +196,19 @@ We traced the cycle from recommendations to watches to the next model, and liste
 
 ### What we found
 
-We checked the first loop ([results](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/feedback_baseline.json)). We took the 20 movies watched by the most users on November 16–18, then looked at the next three days:
+We checked the first loop. We took the 20 movies watched by the most users on November 16–18 and measured their share over the next three days ([results](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/feedback_baseline.json)). We then measured the same 20 again in December, after the November 23 model went live ([results](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/feedback_20261208.json)).
 
-| | Share going to those 20 movies |
-| --- | ---: |
-| Places in the lists we served (477,356 users) | **99.2%** |
-| First movies users then started (398,585 users) | **53.1%** |
+| Share going to those 20 movies | November 19–21 | December 6–8 |
+| --- | ---: | ---: |
+| Places in the lists we served | **99.2%** | **83.7%** |
+| First movies users then started | **53.1%** | **55.0%** |
+| Different movies in our lists | 62 | 5,092 |
 
-**The conditions for this loop are there.** Our lists are far more concentrated than what people watch. Only 62 different movies appeared across 9.5 million places. Nearly half the time, users started with a movie outside the top 20 even though we almost never showed one. Every retraining run then learns from users who were shown little else.
+**The conditions for this loop are there.** In both periods our lists were far more concentrated than what people watch. Nearly half the time, users started with a movie outside those 20, though we gave such movies few places.
 
-This does not prove that our lists changed what people watched. Users may have chosen those movies anyway, and we didn't show different lists at random to find out. The single shared list described under [Fairness](#fairness) is a large part of the 99.2%, so the number should fall with the newer model.
+**Giving more users their own list helped.** Our lists became much more varied once the newer model replaced the single shared list described under [Fairness](#fairness). What users watch first barely changed, so we see no sign that our lists are narrowing it.
+
+This does not prove the loop is harmless. Users may choose popular movies whatever we show, and we didn't show different lists at random to find out.
 
 ## Security
 

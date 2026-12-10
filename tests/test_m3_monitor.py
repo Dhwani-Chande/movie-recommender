@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 import json
 
-from scripts.m3.monitor import accuracy, alerts, ingest_batch, open_database, summarize
+from scripts.m3.monitor import accuracy, alerts, ingest_batch, open_database, seed, summarize
 
 
 def envelope(offset, timestamp, action):
@@ -38,6 +38,19 @@ def test_hit_rate_requires_the_full_follow_up_and_excludes_same_time_watches(tmp
         assert accuracy(db, now)["rate"] == 1
         db.execute("DELETE FROM requests WHERE ts=?", (start + 7 * 3600 + 5,))
         assert accuracy(db, now)["rate"] is None
+
+
+def test_seeded_history_stops_a_rewatch_from_counting_as_a_hit(tmp_path):
+    history = tmp_path / "watches.csv"
+    history.write_text("user_id,movie_id,max_minute,first_ts,last_ts\n1,a,90,2026-11-01T00:00:00,2026-11-01T01:30:00\n")
+    rewatch = datetime(2026, 12, 8, 2, tzinfo=timezone.utc).timestamp()
+    first = datetime(2026, 11, 1, tzinfo=timezone.utc).timestamp()
+    with open_database(tmp_path / "events.db") as db:
+        db.execute("INSERT INTO watches VALUES (?, ?, ?)", ("1", "a", rewatch))
+        db.commit()
+        seed(db, history)
+        seed(db, history)
+        assert db.execute("SELECT user, movie, ts FROM watches").fetchall() == [("1", "a", first)]
 
 
 def test_alerts_distinguish_no_data_from_downtime(tmp_path):

@@ -1,0 +1,47 @@
+{
+  "scope": "Trained locally, not yet deployed",
+  "manifest": {
+    "completed_at_utc": "2026-12-10T15:10:17.054544+00:00",
+    "pipeline": {
+      "git_commit": "77596fb25354f360b939b16e49f68d3f406f0e68",
+      "code_sha256": "ddaffe351ae7f1b526b8a14cd7c68f5595ce567cc8a39f28fe4db8f0cc766a58",
+      "files": {
+        "requirements.txt": "ecac00ed471af9771ba0fa5d76206988a13d8c78057a9e3164a17e97f51b3c2e",
+        "retrain.sh": "5806241c259561c938537155f53dbab5b8020ca5ae6ae9c8444fdf0c1edf1904",
+        "scripts/model_a/data.py": "522071e92f96b1f1acc777f7c22c82ba0754a1611cd789c4a9c6357235da1811",
+        "scripts/model_a/evaluate.py": "98ee326f6c861ef3a941ce9660c0ec8cc69a34fb00d4cf65c7f5146754094591",
+        "scripts/model_a/experiment.py": "a787e24eb919d6790c478a5739ec6e3263f47e2016e9bb9b002dd703aa9f8634",
+        "scripts/model_a/retrain.py": "38a06b267fc3f6c6f3c311d7d6a20c76b67a9b8539415e6a892450e107652756",
+        "scripts/model_a/save.py": "bcfe2522eaa769542733d9f7f72121fed208b5fe60b290799fa6548aa479b796",
+        "scripts/model_a/train.py": "7afb40ba589e3e2204b99ffcdd0c5fbb474ccdad92a6d21e130775b2237429c2",
+        "service.py": "14776af9f9804887a1edd30694f60cfdc8f7e31e1aca4c3bf98ffced9a82b577"
+      }
+    },
+    "snapshot_id": "data-20261208-1400Z",
+    "inputs": {
+      "train": {
+        "file": "train_watches.csv.gz",
+        "sha256": "6d91056ba3cc62643342c87ced29a8c61a0b591bb74bdcb7733f9b80cdfdc2d9",
+        "latest_first_watch_utc": "2026-12-08T13:59:57+00:00"
+      },
+      "test": {
+        "file": "test_watches.csv.gz",
+        "sha256": "404f10b2ce3fbf4593f453566f94fc2387a9682fda7a635d73a5d482c1294832",
+        "latest_first_watch_utc": "2026-12-08T13:59:59+00:00"
+      }
+    },
+    "model": {
+      "file": "model_a.json.gz",
+      "bytes": 28301111,
+      "sha256": "d4b04946e37c918593bee77ad5df6014b152a0872a0166583f560851f15c228c"
+    },
+    "metrics_file": "metrics.json"
+  },
+  "metrics": {
+    "users_evaluated": 722130,
+    "relevant_user_movies": 1654320,
+    "hits": 777707,
+    "macro_recall_at_20": 0.5181878792454446,
+    "micro_recall_at_20": 0.4701067508100005
+  }
+}
