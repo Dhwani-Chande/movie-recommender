@@ -131,7 +131,7 @@ We checked requirement 1 by past activity, on all 477,352 users who got a timely
 | 5–9 | 95,040 | 47.9% | 79.3% | 92.9% |
 | 10 or more | 150,262 | **37.6%** | 73.6% | 62.5% |
 
-**Requirement 1 is not met.** Users with at most one earlier movie had hits 75.5% of the time, against 48.4% for everyone else, a 27-point gap. We expected new users to be worse off, but our most active users are.
+**By past activity, requirement 1 is not met.** Users with at most one earlier movie had hits 75.5% of the time, against 48.4% for everyone else, a 27-point gap. We expected new users to be worse off, but our most active users are.
 
 Three things help explain it:
 
@@ -141,9 +141,17 @@ Three things help explain it:
 
 A fresher model helps with the second point: after we deployed the November 23 model, [90% of answers were personalized](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/data_quality/report_20261125.md). It may not be enough, though. Among the most active users, those with a different list did no better than those with the common one (37.6% each).
 
-**Requirement 2 is met by past activity.** In a [2% sample](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/fairness_history_20261123.json), 96.8% of users with at most one earlier movie got a timely answer, against 97.0% of the rest.
+**By age, requirement 1 is met.** For a 2% sample of the same users (9,606), we looked up age and gender in the user API ([code](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/fairness.py), [results](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/fairness_demographic_20261123.json)). Hit rates differed by 2.1 points at most. The smaller groups have wide intervals, so we can't rule out a gap above 5 points for them.
 
-> **TO ADD (Sravya):** the age and gender results, from [`fairness.py`](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/fairness.py).
+| Age | Users | Hit rate | 95% interval |
+| --- | ---: | ---: | ---: |
+| Under 18 | 124 | 53.2% | 44.5–61.8% |
+| 18–24 | 756 | 54.0% | 50.4–57.5% |
+| 25–44 | 8,286 | 55.3% | 54.3–56.4% |
+| 45–64 | 203 | 53.7% | 46.8–60.4% |
+| 65 and over | 141 | 54.6% | 46.4–62.6% |
+
+**Requirement 2 is met.** In the same sample, 96.5% of women and 97.1% of men got a timely first answer. By past activity it was [96.8% for users with at most one earlier movie and 97.0% for the rest](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/fairness_history_20261123.json).
 
 ## Feedback loops
 

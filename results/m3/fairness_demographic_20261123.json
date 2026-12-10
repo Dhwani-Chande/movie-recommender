@@ -1,0 +1,89 @@
+{
+  "start_utc": "2026-11-19T00:00:00Z",
+  "end_utc_exclusive": "2026-11-22T00:00:00Z",
+  "follow_up_hours": 24,
+  "sample_percent": 2.0,
+  "minimum_group_users": 50,
+  "sampled_users": 9606,
+  "requests_sha256": "082f1cf8fb01e227e3070bd93e66c8cdfbeb0ea056bc74ee9c7adc9e0d61970e",
+  "watches_sha256": "bbb8741f4f32ad5d7be3ce969262a727996d7b0f083815b2cfca24be563064b1",
+  "scope": "Available user metadata",
+  "metadata_sha256": "bed560415ae78e4d7d2d1dfde4411208ec910a31df99d9dd4fc5e8c2364d4e6b",
+  "age_band_hit_rate": {
+    "groups": {
+      "18–24": {
+        "users": 756,
+        "successes": 408,
+        "rate": 0.5396825396825397,
+        "wilson_95": [
+          0.5040414486081342,
+          0.5749223775366834
+        ]
+      },
+      "25–44": {
+        "users": 8286,
+        "successes": 4585,
+        "rate": 0.5533429881728217,
+        "wilson_95": [
+          0.5426161834361485,
+          0.5640203535032304
+        ]
+      },
+      "45–64": {
+        "users": 203,
+        "successes": 109,
+        "rate": 0.5369458128078818,
+        "wilson_95": [
+          0.46830165940297297,
+          0.6042176017127794
+        ]
+      },
+      "65+": {
+        "users": 141,
+        "successes": 77,
+        "rate": 0.5460992907801419,
+        "wilson_95": [
+          0.46378516802037467,
+          0.6259680520489975
+        ]
+      },
+      "under 18": {
+        "users": 124,
+        "successes": 66,
+        "rate": 0.532258064516129,
+        "wilson_95": [
+          0.4447896327073294,
+          0.6177878068741526
+        ]
+      }
+    },
+    "missing_attribute_users": 0,
+    "suppressed_groups": 0,
+    "observed_rate_gap": 0.021084923656692678
+  },
+  "gender_timeliness": {
+    "groups": {
+      "F": {
+        "users": 1649,
+        "successes": 1592,
+        "rate": 0.9654335961188599,
+        "wilson_95": [
+          0.9554786118788829,
+          0.9732250219115541
+        ]
+      },
+      "M": {
+        "users": 7957,
+        "successes": 7724,
+        "rate": 0.9707176071383687,
+        "wilson_95": [
+          0.9667798783284326,
+          0.9742010350463542
+        ]
+      }
+    },
+    "missing_attribute_users": 0,
+    "suppressed_groups": 0,
+    "observed_rate_gap": 0.005284011019508816
+  }
+}
