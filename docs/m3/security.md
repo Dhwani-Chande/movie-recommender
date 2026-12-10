@@ -23,6 +23,7 @@ Model A learns from deduplicated user–title watch pairs. Schema checks validat
 | Risk | Effect | Mitigation |
 | --- | --- | --- |
 | Coordinated watch inflation | Unusual activity can move a title up the popularity ranking and influence learned similarities. | Review title/hour concentrations against a fixed reference. Investigate competing explanations before quarantine, then compare candidate rankings with and without any confirmed bad interval. |
+| Open `/recommend` endpoint | Anyone can request any user's list. Model A omits watched movies, so a missing popular title hints that the user has seen it. Flooding could push real requests past 800 ms. | Accept only the course simulator's address and rate-limit in Nginx. |
 | Unapproved descriptions and excess LLM calls | An untrusted intake could submit unwanted content or incur token costs. | Authenticate any future intake, cap calls per user, keep text size and genre allowlists, and track tokens and failures. |
 
 ## Passive telemetry check

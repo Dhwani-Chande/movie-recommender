@@ -1,0 +1,92 @@
+{
+  "start_utc": "2026-11-19T00:00:00Z",
+  "end_utc_exclusive": "2026-11-22T00:00:00Z",
+  "follow_up_hours": 24,
+  "sample_percent": 100,
+  "requests_sha256": "082f1cf8fb01e227e3070bd93e66c8cdfbeb0ea056bc74ee9c7adc9e0d61970e",
+  "watches_sha256": "bbb8741f4f32ad5d7be3ce969262a727996d7b0f083815b2cfca24be563064b1",
+  "distinct_lists": 2911,
+  "users_given_most_common_list": 412830,
+  "groups": {
+    "all": {
+      "users": 477352,
+      "hits": 257253,
+      "hit_rate": 0.5389167742043607,
+      "started_any_movie_rate": 0.8349813135799159,
+      "hit_rate_among_users_who_started_a_movie": 0.6454237543278639,
+      "share_given_most_common_list": 0.864833498131358,
+      "hit_rate_most_common_list": 0.5608531356732795,
+      "hit_rate_other_lists": 0.3985617308824897
+    },
+    "history 0": {
+      "users": 54784,
+      "hits": 43060,
+      "hit_rate": 0.7859959112149533,
+      "started_any_movie_rate": 1.0,
+      "hit_rate_among_users_who_started_a_movie": 0.7859959112149533,
+      "share_given_most_common_list": 1.0,
+      "hit_rate_most_common_list": 0.7859959112149533,
+      "hit_rate_other_lists": null
+    },
+    "history 0-1": {
+      "users": 97154,
+      "hits": 73349,
+      "hit_rate": 0.7549766350330404,
+      "started_any_movie_rate": 0.97577042633345,
+      "hit_rate_among_users_who_started_a_movie": 0.7737236286919831,
+      "share_given_most_common_list": 0.9986927970026968,
+      "hit_rate_most_common_list": 0.7549651128036526,
+      "hit_rate_other_lists": 0.7637795275590551
+    },
+    "history 1": {
+      "users": 42370,
+      "hits": 30289,
+      "hit_rate": 0.7148690110927544,
+      "started_any_movie_rate": 0.944441822043899,
+      "hit_rate_among_users_who_started_a_movie": 0.756922231107557,
+      "share_given_most_common_list": 0.99700259617654,
+      "hit_rate_most_common_list": 0.7147219657694766,
+      "hit_rate_other_lists": 0.7637795275590551
+    },
+    "history 10+": {
+      "users": 150262,
+      "hits": 56457,
+      "hit_rate": 0.3757237358746722,
+      "started_any_movie_rate": 0.7364004205986876,
+      "hit_rate_among_users_who_started_a_movie": 0.5102166231371946,
+      "share_given_most_common_list": 0.6251147994835687,
+      "hit_rate_most_common_list": 0.3756374359902482,
+      "hit_rate_other_lists": 0.37586763948802615
+    },
+    "history 2+": {
+      "users": 380198,
+      "hits": 183904,
+      "hit_rate": 0.4837058585263468,
+      "started_any_movie_rate": 0.7990047291148297,
+      "hit_rate_among_users_who_started_a_movie": 0.6053854763315557,
+      "share_given_most_common_list": 0.8306277255535274,
+      "hit_rate_most_common_list": 0.5012143646513808,
+      "hit_rate_other_lists": 0.3978414473173383
+    },
+    "history 2-4": {
+      "users": 134896,
+      "hits": 81956,
+      "hit_rate": 0.6075495196299371,
+      "started_any_movie_rate": 0.8727315858142569,
+      "hit_rate_among_users_who_started_a_movie": 0.6961470508290296,
+      "share_given_most_common_list": 0.9899848772387617,
+      "hit_rate_most_common_list": 0.6070837545396682,
+      "hit_rate_other_lists": 0.6535899333826795
+    },
+    "history 5-9": {
+      "users": 95040,
+      "hits": 45491,
+      "hit_rate": 0.47865109427609426,
+      "started_any_movie_rate": 0.7933396464646465,
+      "hit_rate_among_users_who_started_a_movie": 0.6033369142826828,
+      "share_given_most_common_list": 0.9293665824915824,
+      "hit_rate_most_common_list": 0.4746906381967009,
+      "hit_rate_other_lists": 0.5307612095933264
+    }
+  }
+}

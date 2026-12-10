@@ -1,49 +1,229 @@
-# Team 4 Milestone 3
+# Milestone 3 Report, Team 4
 
-Working draft with evidence collected through December 9. The rehearsal records below come from the local Docker stack and the published November snapshot. The final grading window, production results and TA dashboard access are tracked in the [team handoff](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/handoff.md).
+Lakshmi Sravya Rachakonda, Dhwani Chande, Krishna Patel, Kaushik Prabhakar. All times are UTC unless noted.
 
 ## Model updates and availability
 
-[Retraining](https://github.com/uic-cs544-f2026/project-team04/blob/main/retrain.sh) publishes a model and a verified manifest. [Nginx and two Gunicorn origins](https://github.com/uic-cs544-f2026/project-team04/blob/main/compose.m3.yaml) keep the active slot serving while the next release warms. Our local [switch and rollback rehearsal](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/switch_rehearsal_20261209.json) returned 587 valid responses under 800 ms across 587 probes. The [December 9 VM probe](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/live_probe_20261209.json) returned the M2 hash at one instant. The team will add production records for three retrains and [Kafka availability for the actual final 72 hours](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/availability.md), including two updates inside that window.
+We retrain with [`retrain.sh`](https://github.com/uic-cs544-f2026/project-team04/blob/main/retrain.sh), which writes a model and a [manifest](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/provenance.md) of its code and data. [`m3_switch.py`](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/serving/m3_switch.py) then deploys it without downtime: Nginx sits in front of [two model containers](https://github.com/uic-cs544-f2026/project-team04/blob/main/compose.m3.yaml), blue and green, and keeps sending traffic to the old one while the new one loads. Traffic moves only after the new container returns five valid lists, each under 800 ms and with the expected model hash. If the public check then fails, traffic goes back to the old container.
+
+In a [local rehearsal](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/switch_rehearsal_20261209.json) of one switch and one rollback, all 587 test requests were answered correctly in time (slowest: 422 ms). In Milestone 2, the same kind of update held requests for 44 seconds.
+
+> **TO ADD (Kaushik):** the three production updates, two of them in the last 72 hours.
+>
+> | Update | Time (UTC) | Trained on data through | Model hash | Slowest request during switch |
+> | --- | --- | --- | --- | --- |
+> | 1 | | | | |
+> | 2 | | | | |
+> | 3 | | | | |
+
+> **TO ADD (Sravya):** share of requests answered correctly under 800 ms, and share of minutes with at least one such answer, over the 72 hours before submission. Run [`availability.py`](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/availability.py).
 
 ## Monitoring
 
-The [monitor](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/monitor.py) consumes Kafka offsets into SQLite, deduplicates repeated envelopes, and exports aggregates every 30 seconds. It displays valid responses under 800 ms in a five-minute window, the M2 24-hour hit metric over a mature exposure hour, serving and token costs, and adjusted PSI for ratings, status and event mix. The live alert warns on a timely-valid rate under 95%, stale collection or simulator telemetry, or a failing standby probe when enabled. The 95% threshold gives the team room to intervene ahead of the 70% assignment floor. The [dashboard screenshot](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/monitor_replay_20261123.png) shows the November replay at 19:36:58 UTC. It recorded 2,272 timely successes across 2,313 attempts in the last five minutes and a 46.92% hit rate for the selected November 22 exposure hour. Provide the live screenshot, TA access route and team alert receipt with the final report. [Setup](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/monitoring.md)
+[`monitor.py`](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/monitor.py) reads our Kafka topic continuously and refreshes a dashboard every 30 seconds ([setup](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/monitoring.md)).
+
+| What we monitor | How |
+| --- | --- |
+| Availability | Requests in the last five minutes that the simulator logged as a valid list in under 800 ms, out of all requests it made. This counts failures our own server never sees. |
+| Online accuracy | The Milestone 2 metric: a request is a hit if the user starts a recommended movie within 24 hours. Shown for the most recent hour with a full 24 hours of follow-up. |
+| Cost | VM cost per 1,000 requests, plus LLM tokens at the provider's prices. |
+| Data drift | PSI over the last six hours against the Milestone 1 reference, for ratings, request status and event types. |
+
+**Alerts** go to a webhook when one of these happens:
+
+* **Fewer than 95% of requests succeed for five minutes.** The requirement is 70%, so this leaves time to act. In November we averaged 96.4% even with a connection bug we have since fixed, so 95% should rarely fire without cause.
+* **No new Kafka data for five minutes.** Without it we can't tell whether the service is up.
+* **The standby container stops responding.** The service is still up, but we could not roll back.
+
+> **TO ADD (Sravya):** live dashboard screenshot, the TA's access link, and who receives the alert. Replace the screenshot below, which is a replay of November data.
+
+![Dashboard replaying November 23 data](results/m3/monitor_replay_20261123.png)
 
 ## Experiment
 
-The [cold-start protocol](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/experiment.md) freezes the cohort and base model before enrolling users. A stable keyed hash assigns eligible new users to popularity or description-derived genres. Treatment falls back to popularity when mapping produces no usable genres. The analysis uses each user’s first audited response, joins it to a unique simulator echo, and checks for a watch start within 24 hours. It reports arm counts, an absolute hit-rate difference with a 95% interval, and Fisher’s exact test for the two independent user cohorts. Local fixtures verified both ranking paths and ambiguous-echo exclusion. The production comparison is pending a confirmed description feed and a completed observation window. [Analysis code](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/experiment.py) · [Routing tests](https://github.com/uic-cs544-f2026/project-team04/blob/main/tests/test_m3_experiment.py)
+**Question.** Does our cold-start solution recommend better movies to new users than the popularity list?
+
+**How we split users.** Only users the model has no list for are included. A keyed hash of the user ID [assigns each one](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/cohort.py) to a group, half to each, so a user always stays in the same group. The control group gets the popularity list. The treatment group gets popular movies from up to three genres picked by the LLM. If it picks none, the user gets the popularity list but still counts as treatment. Both groups use the same model version throughout.
+
+**How we measure quality.** For each user we take the first recommendation in the experiment and check whether they start one of the recommended movies within 24 hours. [The analysis](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/experiment.py) matches our service log to the simulator's record in Kafka and drops any answer it can't match to exactly one request.
+
+**Statistical test.** Each user counts once and the outcome is yes or no, so we compare two independent proportions with a two-sided Fisher's exact test, which holds for any group size. We also report the difference with a 95% interval. In November, 75.5% of users with at most one earlier movie had a hit, so detecting a five-point difference needs about 1,200 users per group (80% power).
+
+**No self descriptions.** The user API returns only age, occupation and gender, as the course staff confirmed.
+
+> **TO ADD (Dhwani):** what the treatment group used instead of a self description, enrollment times, users per group, both hit rates, the difference with its interval, the p-value, and a screenshot.
 
 ## Provenance
 
-The service records a recommendation ID, UTC time, keyed user token, response digest, ranking policy, model digest and manifest digest. The manifest records the training revision and source checksums, snapshot ID and SHA-256 of both watch splits. In the [local replay trace](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/provenance_rehearsal_20261209.json), response `898961ecbbbe4f1987cadeba06686387` joined to model `87e14529…`, manifest `f800cb73…` and snapshot `data-20261123`. That replay ran from local training edits and records their fingerprint `d2ef226a…`. For production the operator will require a committed training tree and record a redacted trace from the active proxy. [Implementation and trace command](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/provenance.md)
+With provenance enabled, every recommendation gets an ID, returned in the `X-Recommendation-ID` header, and a [log entry](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/provenance.py). The entry holds the time, a keyed hash of the user ID, a hash of the list, which path produced it (model, cold start or popularity), and hashes of the model and its manifest. From there:
+
+| Question | Answered by |
+| --- | --- |
+| Which model made it? | The model's SHA-256 in the log entry |
+| Which pipeline code trained that model? | The Git commit in the manifest, plus a checksum of each training file. [`--require-committed`](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/model_a/retrain.py) stops a production model from being trained on uncommitted code. |
+| Which data was it trained on? | The snapshot name and the SHA-256 of both data files in the manifest |
+
+We log hashes instead of user IDs and lists so the log does not expose what a person watches.
+
+**Example, from our [local rehearsal](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/provenance_rehearsal_20261209.json).** Recommendation `898961ec…` was served at 07:14:41 on December 9 by the model path. The log gives model `87e14529…` and manifest `f800cb73…`. The manifest gives training code fingerprint `d2ef226a…` and snapshot [`data-20261123`](https://github.com/uic-cs544-f2026/project-team04/releases/tag/data-20261123), whose newest training watch is from November 23, 19:36:57.
+
+> **TO ADD (Kaushik):** replace this with a recommendation from production. The rehearsal model was trained before its code was committed, so it has a fingerprint but no Git commit.
 
 ## Incident response
 
-The [response plan](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/incident_response.md) assigns primary and backup responders, requires UTC communication, and covers rollback and confirmation. During our [isolated standby drill](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/incident_rehearsal_20261209.json), the HTTP test receiver accepted the standby-down alert at 07:14:18 UTC and recovery at 07:14:41 UTC on December 9. The proxy answered from blue during the failure and green returned its expected hash after restart. Repeat delivery with the actual team recipient and include the acknowledgement.
+Our [plan](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/incident_response.md) covers who responds, how we communicate, and how we recover:
+
+* **Notice:** one of the alerts above fires.
+* **Who acts:** Kaushik restores the service. Sravya checks the data collector and dashboard. Dhwani is backup, and takes over if nobody acknowledges within five minutes.
+* **Communicate:** the responder posts the start time, impact and current model in the team channel.
+* **Recover:** stop any deployment in progress. Restart the standby if only that is down, or roll back if the live model is bad.
+* **Close:** confirm in Kafka that requests succeed again, then post what happened.
+
+**Drill.** We [rehearsed locally](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/incident_rehearsal_20261209.json) on December 9 by stopping the standby container:
+
+```
+07:14:17  standby stopped
+07:14:18  alert received: "Team 4 M3 firing: standby_unhealthy"
+07:14:19  live container still answering (200, valid list, 3.7 ms)
+07:14:40  standby restarted, returns the expected model hash
+07:14:41  alert received: "Team 4 M3 recovered: standby_unhealthy"
+```
+
+> **TO ADD (Kaushik):** repeat the drill with the alert going to a team member, and add their acknowledgement. The rehearsal alert went to a test receiver.
 
 ## Fairness
 
-We reviewed how the popularity prior and sparse watch history affect who gets relevant movies and how often groups receive timely replies. The [audit](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/fairness.md) proposes a maximum five-point gap in age-group 24-hour hit rate and a two-point gap in gender-group timely service. For the first, compare per-user hits after the first timely recommendation, inspect history depth, and test fallback improvements in groups with lower measured relevance. For the second, compare valid first replies under 800 ms and keep costly work in the background with the same fast fallback. Cohort counts, Wilson intervals and missing metadata are needed to interpret each rate.
+### Process
 
-In the [November telemetry rehearsal](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/fairness_history_20261123.json), the two history-depth groups differed by 27.52 points in hit rate (76.87% vs 49.35%). Their first-request timely rates were 96.82% and 97.02%. History depth describes the observed viewing record. The age and gender comparisons require the approved course-profile sample.
+We followed the data from collection to the served list and asked at each step who could end up with worse recommendations ([notes](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/fairness.md)).
+
+| Step | What could go wrong | Who is affected |
+| --- | --- | --- |
+| Collection | Most users are similar. Of 3,300 user lookups from our [data quality history](https://github.com/uic-cs544-f2026/project-team04/tree/main/results/data_quality/history), 83% were men and 83% were aged 25 to 34. Under 4% were 50 or older. | Women and older users, whose tastes count for less |
+| Training | Popularity is 75% of Model A's score, so majority taste dominates. | Anyone with unusual taste |
+| Retraining | Users who joined after the last training run have no list of their own. | Users who are new to the model |
+| Serving | Extra work for one group could push its answers past 800 ms. | New users, if cold start were slow |
+
+**Harms.** A poor list costs a user little, and recommending a movie to one person doesn't take it from another. The main harm is unequal quality: the service works well for some groups and poorly for others.
+
+**Protected attributes.** The user API gives age and gender. Model A uses neither, but it can still treat groups differently through what they watch. Occupation can stand in for income, so we treat it as sensitive too.
+
+**Goals that conflict.**
+* *Equal treatment and relevance.* Giving everyone the same list is perfectly equal, but ignores what people like.
+* *Average and group accuracy.* Retraining for the best average can leave a small group behind unnoticed, which is why we measure groups separately.
+* *Cold start and neutrality.* With no self descriptions, age and gender are among the few facts we have about a new user. Choosing genres from them would turn protected attributes into model inputs and could reinforce stereotypes.
+
+### Requirements
+
+| Requirement | Measure | If it isn't met |
+| --- | --- | --- |
+| **1. Recommendations work equally well for every group.** | The 24-hour hit rate differs by at most 5 points between groups, by past activity and by age. | Retrain more often so active users get their own lists, and test ranking changes on the worse-off group before release. |
+| **2. Every group gets an answer in time.** | The share of users whose first request is answered in under 800 ms differs by at most 2 points between groups, by past activity and by gender. | Keep slow work such as LLM calls out of the request, and give every group the same fast fallback. |
+
+### What we found
+
+We checked requirement 1 by past activity, on all 477,352 users who got a timely answer between November 19 and 21 ([code](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/history_equity.py), [results](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/fairness_history_depth_20261123.json)). "Earlier movies" counts those a user started before their first recommendation in that period.
+
+| Earlier movies | Users | Hit rate | Started any movie | Got the most common list |
+| --- | ---: | ---: | ---: | ---: |
+| 0–1 | 97,154 | **75.5%** | 97.6% | 99.9% |
+| 2–4 | 134,896 | 60.8% | 87.3% | 99.0% |
+| 5–9 | 95,040 | 47.9% | 79.3% | 92.9% |
+| 10 or more | 150,262 | **37.6%** | 73.6% | 62.5% |
+
+**Requirement 1 is not met.** Users with at most one earlier movie had hits 75.5% of the time, against 48.4% for everyone else, a 27-point gap. We expected new users to be worse off, but our most active users are.
+
+Three things help explain it:
+
+1. **New users are more likely to watch something.** Counting only users who started a movie, the gap falls to 17 points (77.4% and 60.5%).
+2. **Almost everyone got the same list.** One list went to 86% of users, including 63% of the most active ones. The live model was trained in October, so it most likely had no list for anyone who joined later.
+3. **Our data undercounts active users.** We keep only the first time a user watches a movie, so rewatching a recommended movie never counts as a hit. This affects users with long histories most.
+
+A fresher model helps with the second point: after we deployed the November 23 model, [90% of answers were personalized](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/data_quality/report_20261125.md). It may not be enough, though. Among the most active users, those with a different list did no better than those with the common one (37.6% each).
+
+**Requirement 2 is met by past activity.** In a [2% sample](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/fairness_history_20261123.json), 96.8% of users with at most one earlier movie got a timely answer, against 97.0% of the rest.
+
+> **TO ADD (Sravya):** the age and gender results, from [`fairness.py`](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/fairness.py).
 
 ## Feedback loops
 
-We traced the path from watched movies to Model A popularity and similarity, then from returned lists to future training events. Showing head titles repeatedly can reinforce their exposure rank. Repeated genre choices can also narrow future training signals. Interventions are one eligible discovery slot for returning users and a genre-coverage constraint when catalog metadata supports it.
+### Process
 
-In the [November telemetry analysis](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/feedback_baseline.json), a fixed set of 20 popular titles occupied 99.15% of slots across 477,356 first valid replies. These titles made up 53.07% of subsequent first observed starts among 398,585 viewers with a recorded start in 24 hours. This measures concentration in served lists and viewed titles. The archive contains first watches and gives no randomized exposure assignment. [Methods and reproduction](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/feedback.md)
+We traced the cycle from recommendations to watches to the next model, and listed what the model assumes at each step ([notes](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/feedback.md)).
+
+| We assume | But in reality |
+| --- | --- |
+| A watch shows what the user likes | Users can only pick from what they see, and we choose part of it |
+| A movie nobody watches is unpopular | It may never have been shown |
+| A user's past genres are their taste | They partly reflect our earlier lists |
+
+### Two possible loops
+
+**1. Popular movies stay popular.** We recommend the most-watched movies, which gets them watched more, so the next model ranks them higher still. Over time the rest of our 26,855 movies would almost never be shown. *Mitigation:* reserve one place in the list for a movie outside the most popular. We built this one (see [Mitigation](#mitigation)).
+
+**2. Users get stuck in a genre.** Someone who watches two thrillers gets more thrillers, watches those, and looks like a thriller fan to the next model. Their lists narrow even if their taste didn't. *Mitigation:* require several genres in each list, and track how many genres each user is shown and watches.
+
+### What we found
+
+We checked the first loop ([results](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/feedback_baseline.json)). We took the 20 movies watched by the most users on November 16–18, then looked at the next three days:
+
+| | Share going to those 20 movies |
+| --- | ---: |
+| Places in the lists we served (477,356 users) | **99.2%** |
+| First movies users then started (398,585 users) | **53.1%** |
+
+**The conditions for this loop are there.** Our lists are far more concentrated than what people watch. Only 62 different movies appeared across 9.5 million places. Nearly half the time, users started with a movie outside the top 20 even though we almost never showed one. Every retraining run then learns from users who were shown little else.
+
+This does not prove that our lists changed what people watched. Users may have chosen those movies anyway, and we didn't show different lists at random to find out. The single shared list described under [Fairness](#fairness) is a large part of the 99.2%, so the number should fall with the newer model.
 
 ## Security
 
-The [threat model](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/security.md) follows Kafka intake through training, artifact validation and serving, and follows the internal description hook to the external mapper. Coordinated watch inflation could bias Model A’s popularity and similarity. Screen for anomalous volume shares and review them before deciding whether to quarantine data. Unapproved description submission could consume token budget or provide untrusted content. Keep intake authorized, cap calls, and accept only listed genres.
+### Process
 
-The [passive watch screen](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/watch_integrity_20261123.json) compared each title’s hourly share with its pooled share at the same hour of day in a fixed reference. None of 312,639 nonempty title-hour cells met all three thresholds. The data and thresholds cover pronounced bursts. Gradual changes and shifts present in the reference are limitations.
+We drew the [data flows](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/security.md) in our system and asked what an attacker could do at each point where data crosses into it.
+
+| Data flow | Threat | What protects us now | Gap |
+| --- | --- | --- | --- |
+| Kafka → training data | Fake watches that promote a movie | Format checks; each user counts once per movie | **No check for unusual volume** |
+| Training data → model | Altered data | SHA-256 of the data in each manifest | None found |
+| Model → service | A swapped or corrupt model | Hash check before and after each switch | None found |
+| Internet → `/recommend` | Reading other users' lists; flooding | User ID format check | **No login or rate limit** |
+| Service → LLM | Prompt injection; running up cost | Only known genres accepted; no public input | Small, as no descriptions exist |
+
+### Two issues
+
+**1. Fake watches that push a movie up (an attack on the model).** Popularity is 75% of Model A's score, so an attacker controlling many accounts could stream one movie on all of them and get it recommended to everyone. It would survive retraining, because the fake watches stay in our data. Counting each user once per movie means the attacker needs many accounts rather than one busy one. *Mitigation:* before each retraining, flag movies whose hourly share of watches jumps. Have a person review them, and retrain without any watches found to be fake.
+
+**2. Anyone can read any user's recommendations.** Port 8082 is open to the internet with no login, and user IDs are just numbers. Model A leaves out movies a user has already watched, so a popular movie missing from a list hints that they have seen it. The same opening lets someone flood the service until real requests miss the 800 ms limit. *Mitigation:* accept requests only from the course simulator's address, and limit the request rate in Nginx.
+
+### What we found
+
+We checked for the first issue in the November data ([code](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/watch_integrity.py), [results](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/watch_integrity_20261123.json)). For each movie and hour on November 19–21, we compared its share of all watches with its share at the same time of day on November 16–18. We flagged a movie if it had at least 100 watches that hour, at least 1% of the total, and at least three times its usual share.
+
+**We found no sign of an attack.** Across 927,880 watches and 312,639 movie-hours, nothing was flagged. The largest share any movie reached was 10.6%.
+
+The check would miss an attack that built up slowly, stayed under 1%, or was already under way on November 16.
 
 ## Mitigation
 
-We [implemented a discovery slot](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/discovery.py) for warm users. It replaces the last position only when that title is in the fixed popularity head and an eligible unseen title outside the head is available. On the same November holdout, 134,859 lists changed. Popularity-head share in saved warm lists fell from 79.36% to 78.25%. Macro Recall@20 moved from 48.99% to 48.93%, with 673 fewer held-out hits. The [local rollout](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/discovery_rehearsal_20261209.json) confirmed the discovery artifact’s hash at the proxy. The team will compare head share, mature hit rate and p95 latency across matched production windows using the same base model. [Recorded comparison](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/mitigation_replay_20261123.json)
+**Issue.** Popular movies stay popular, the first [feedback loop](#feedback-loops).
 
-## AI use
+**Fix.** [`discovery.py`](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/discovery.py) changes the last of the 20 places in a list. If it holds one of the 20 most popular movies, we replace it with the most-watched movie outside that group that the user hasn't seen. The first 19 places never change, so the cost to any user is small. It applies only to users who have their own list.
 
-Krishna used Codex to help implement, test and document the local tooling and verify the November analyses. Logs and measurements in this draft identify their environment and data window.
+**Offline result.** We built the model with and without the fix and tested both on the [same data](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/mitigation_replay_20261123.json). The fix changed 134,859 of 604,306 lists (22%).
+
+| | Before | After |
+| --- | ---: | ---: |
+| Share of places held by the top 20 movies | 79.4% | 78.2% |
+| Macro Recall@20 | 48.99% | 48.93% |
+| Correct recommendations | 508,141 | 507,468 |
+
+**Tradeoff.** The fix costs a little accuracy, 673 fewer correct recommendations (0.13%), for a 1.1-point drop in concentration. The effect is small because it changes one place out of 20. A stronger version would change more places and cost more accuracy. Latency should not change, as lists are computed before any request arrives.
+
+> **TO ADD (Kaushik and Dhwani):** the deployment record, and before and after numbers from production for equal time periods on the same base model: share of places held by the top 20, hit rate, and p95 latency.
+
+## Use of AI tools
+
+Krishna used Codex to help implement, test and document the local tools and to verify the November analyses.
+
+> **TO ADD (everyone):** your own use of AI tools on this milestone.
