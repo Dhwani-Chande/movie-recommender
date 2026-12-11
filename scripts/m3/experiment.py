@@ -1,5 +1,3 @@
-"""Compare the first eligible production exposure per user after a 10-hour follow-up."""
-
 import argparse
 import csv
 import hashlib
@@ -23,7 +21,6 @@ FOLLOW_UP = timedelta(hours=10)
 
 
 def read_exposures(log, cohort):
-    """Keep the first audited response per enrolled user and enforce the pinned release."""
     first = {}
     for line in log:
         _, marker, entry = line.partition(MARKER)
@@ -46,7 +43,6 @@ def read_exposures(log, cohort):
 
 
 def join_kafka(path, cohort, first):
-    """Join unique timely echoes and count uncertain exposures separately."""
     start, end = (utc_time(stamp.isoformat()) for stamp in (cohort.start, cohort.end))
     required_end = end + FOLLOW_UP
     coverage = set()

@@ -28,12 +28,12 @@ class RecentUnknownUsersTest(unittest.TestCase):
     def test_skips_known_old_and_invalid_users_and_orders_by_last_seen(self):
         t = lambda hour: datetime(2026, 12, 9, hour)
         rows = [
-            (t(1), "1", "200", ""),   # before --since
+            (t(1), "1", "200", ""),  
             (t(5), "2", "200", ""),
-            (t(6), "3", "200", ""),   # known to the model
-            (t(7), "abc", "200", ""),  # invalid ID
-            (t(8), "4", "0", ""),     # any status counts: they asked
-            (t(9), "2", "200", ""),   # user 2 seen again, later
+            (t(6), "3", "200", ""),  
+            (t(7), "abc", "200", ""), 
+            (t(8), "4", "0", ""),    
+            (t(9), "2", "200", ""),  
         ]
         users = recent_unknown_users(rows, {"3": []}, since=t(2))
         self.assertEqual(users, ["2", "4"])
