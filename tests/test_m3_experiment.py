@@ -4,7 +4,7 @@ import json
 
 from scripts.m3.cohort import arm_for, token_for
 from scripts.cold_start.store import ColdStartStore
-from scripts.m3.experiment import compare, join_kafka
+from scripts.m3.experiment import FOLLOW_UP, compare, join_kafka
 from scripts.m3.feedback import Exposure
 from service import create_app
 
@@ -15,7 +15,7 @@ def test_experiment_follows_first_response_and_reports_unscored_assignments():
         ("1", "control"), ("2", "control"), ("3", "treatment"), ("4", "treatment"),
     )}
     exposures = {user: Exposure(start, ("film",), 10) for user in ("1", "3", "4")}
-    watches = [(start, "1", "film"), (start + timedelta(hours=24), "3", "film")]
+    watches = [(start, "1", "film"), (start + FOLLOW_UP, "3", "film")]
     result = compare(assignments, exposures, watches)
     assert result["arms"]["control"] == {"assigned": 2, "scored": 1, "hits": 0}
     assert result["arms"]["treatment"] == {"assigned": 2, "scored": 2, "hits": 1}
