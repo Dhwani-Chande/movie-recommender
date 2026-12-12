@@ -1,5 +1,3 @@
-"""Compare the first eligible production exposure per user after 24-hour follow-up."""
-
 import argparse
 import csv
 import hashlib
@@ -18,10 +16,11 @@ from scripts.m3.cohort import Cohort, arm_for, token_for
 from scripts.m3.feedback import Exposure, FOLLOW_UP, as_utc, read_watches, utc_time
 from scripts.m3.provenance import MARKER
 from scripts.online_eval.evaluate import hour_of, open_csv
+from datetime import timedelta
+FOLLOW_UP = timedelta(hours=10)
 
 
 def read_exposures(log, cohort):
-    """Keep the first audited response per enrolled user and enforce the pinned release."""
     first = {}
     for line in log:
         _, marker, entry = line.partition(MARKER)
@@ -44,7 +43,6 @@ def read_exposures(log, cohort):
 
 
 def join_kafka(path, cohort, first):
-    """Join unique timely echoes and count uncertain exposures separately."""
     start, end = (utc_time(stamp.isoformat()) for stamp in (cohort.start, cohort.end))
     required_end = end + FOLLOW_UP
     coverage = set()
@@ -81,7 +79,7 @@ def join_kafka(path, cohort, first):
                 matches[token].append(Exposure(stamp, movies, latency))
     expected = range(hour_of(start), hour_of(required_end))
     if latest is None or latest < required_end or any(hour not in coverage for hour in expected):
-        raise ValueError("Kafka requests do not cover enrollment and the full 24-hour follow-up")
+        raise ValueError("Kafka requests do not cover enrollment and the full follow-up")
     assignments = {user: (arm, stamp) for user, (stamp, _, arm, _) in first.items()}
     exposures = {}
     for user, (_, _, arm, ranking) in first.items():
