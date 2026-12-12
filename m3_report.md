@@ -16,9 +16,7 @@ In a [local rehearsal](https://github.com/uic-cs544-f2026/project-team04/blob/ma
 > | 2 | | December 10, 14:00 | `088a47ae…` | |
 > | 3 | | | | |
 
-**Availability.** In the 72 hours to December 10, 14:40, we answered **99.93%** of the simulator's 1,885,322 requests correctly and on time, with at least one such answer in 4,319 of 4,320 minutes ([results](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/availability_20261210.json), [code](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/availability.py)).
-
-> **TO ADD (Sravya):** replace these numbers with the 72 hours before submission.
+**Availability.** In the 72 hours to December 12, 01:20 (7:20 PM Chicago time on December 11), we answered **99.94%** of the simulator's 1,974,864 requests correctly and on time, with at least one such answer in all 4,320 minutes. The 95th-percentile response time was 100 ms ([results](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/availability_20261212.json), [code](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/availability.py)). An earlier window, to December 10, 14:40, gave [99.93%](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/availability_20261210.json).
 
 ## Monitoring
 

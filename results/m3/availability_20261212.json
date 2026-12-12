@@ -1,0 +1,30 @@
+{
+  "window_start_utc": "2026-12-09T01:20:00+00:00",
+  "submission_utc": "2026-12-12T01:20:00+00:00",
+  "deadline_ms_exclusive": 800,
+  "requests_in_window": 1974864,
+  "statuses": {
+    "0": 1071,
+    "200": 1973792
+  },
+  "outcomes": {
+    "timely_success": 1973773,
+    "over_deadline": 19,
+    "non_200": 1071,
+    "invalid_recommendations": 0,
+    "invalid_telemetry": 1
+  },
+  "fraction_of_attempts_timely": 0.999447556895057,
+  "valid_200_latency_ms": {
+    "p95": 100.0,
+    "p99": 126.0
+  },
+  "minutes": {
+    "total": 4320,
+    "with_timely_success": 4320,
+    "with_attempts_without_timely_success": 0,
+    "without_observed_attempts": 0,
+    "fraction_with_timely_success": 1.0
+  },
+  "request_rows_without_usable_time_in_input": 0
+}
