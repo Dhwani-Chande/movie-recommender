@@ -37,9 +37,9 @@ In a [local rehearsal](https://github.com/uic-cs544-f2026/project-team04/blob/ma
 
 Alerts currently appear as notifications on Sravya's computer.
 
-**Access.** The dashboard runs on Sravya's computer and reads Kafka through the course server. We did not get it onto the VM in time, so there is no link the TA can open; the screenshot below shows it live.
+**Access.** The dashboard runs on our VM at [http://131.193.32.34:18090](http://131.193.32.34:18090), with the raw numbers at [`/metrics.json`](http://131.193.32.34:18090/metrics.json). It reads Kafka through the course server. Until December 12 it ran on Sravya's computer, which is where the screenshots below come from.
 
-**A real alert.** At 17:38 on December 10 the stale-data alert fired for real. The dashboard's feed kept dropping while Sravya's computer slept, and each time it resumed it re-read every message, including the later watch chunks it never uses, so it could not catch up. It stayed about a day behind until December 12, when we made the resumed feed skip those chunks too; it then caught up at about 80 times real time. The service itself was not affected (see Availability). The lesson is that the dashboard belongs on an always-on machine, not a laptop.
+**A real alert.** At 17:38 on December 10 the stale-data alert fired for real. The dashboard's feed kept dropping while Sravya's computer slept, and each time it resumed it re-read every message, including the later watch chunks it never uses, so it could not catch up. It stayed about a day behind until December 12, when we made the resumed feed skip those chunks too; it then caught up at about 80 times real time. The service itself was not affected (see Availability). The lesson is that the dashboard belongs on an always-on machine, not a laptop, so on December 12 we moved it to the VM, where it restarts on its own after a crash or reboot.
 
 ![Live dashboard, December 10](results/m3/monitor_live_20261210.png)
 
