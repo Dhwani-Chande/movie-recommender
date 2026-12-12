@@ -1,6 +1,6 @@
 # Milestone 3 Report, Team 4
 
-Lakshmi Sravya Rachakonda, Dhwani Chande, Krishna Patel, Kaushik Prabhakar. All times are UTC unless noted.
+Lakshmi Sravya Rachakonda, Dhwani Auvnish Chande, Krishna Patel, Kaushik Prabhakar. All times are UTC unless noted.
 
 ## Model updates and availability
 
@@ -28,7 +28,7 @@ In a [local rehearsal](https://github.com/uic-cs544-f2026/project-team04/blob/ma
 | --- | --- |
 | Availability | Requests in the last five minutes that the simulator logged as a valid list in under 800 ms, out of all requests it made. This counts failures our own server never sees. |
 | Online accuracy | The Milestone 2 metric: a request is a hit if the user starts a recommended movie within 24 hours. Shown for the most recent hour with a full 24 hours of follow-up. Rewatches don't count, so we load the users' full watch history first. |
-| Cost | VM cost per 1,000 requests, plus LLM tokens at the provider's prices. Token cost is zero so far, because without self descriptions the LLM is never called. |
+| Cost | VM cost per 1,000 requests, plus LLM tokens at the provider's prices. Live requests never call the LLM, because there are no self descriptions. The only LLM use was about 600 calls to prepare the cold-start experiment, all on Groq's free tier. |
 | Data drift | PSI over the last six hours against the Milestone 1 reference, for ratings, request status and event types. |
 
 **Alerts** go to a webhook when one of these happens:
@@ -51,13 +51,23 @@ The live dashboard on December 10. Request status shows the most drift (0.193), 
 
 **How we split users.** Only users the model has no list for are included. A keyed hash of the user ID [assigns each one](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/cohort.py) to a group, half to each, so a user always stays in the same group. The control group gets the popularity list. The treatment group gets popular movies from up to three genres picked by the LLM. If it picks none, the user gets the popularity list but still counts as treatment. Both groups use the same model version throughout.
 
-**How we measure quality.** For each user we take the first recommendation in the experiment and check whether they start one of the recommended movies within 24 hours. [The analysis](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/experiment.py) matches our service log to the simulator's record in Kafka and drops any answer it can't match to exactly one request.
+**How we measure quality.** For each user we take the first recommendation in the experiment and check whether they start one of the recommended movies within 10 hours. [The analysis](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/experiment.py) matches our service log to the simulator's record in Kafka and drops any answer it can't match to exactly one request.
 
 **Statistical test.** Each user counts once and the outcome is yes or no, so we compare two independent proportions with a two-sided Fisher's exact test, which holds for any group size. We also report the difference with a 95% interval. In November, 75.5% of users with at most one earlier movie had a hit, so detecting a five-point difference needs about 1,200 users per group (80% power).
 
 **No self descriptions.** The user API returns only age, occupation and gender, as the course staff confirmed.
 
-> **TO ADD (Dhwani):** what the treatment group used instead of a self description, enrollment times, users per group, both hit rates, the difference with its interval, the p-value, and a screenshot.
+**What the treatment group used.** Each user's profile became one line, like "I am 24 years old and work as a college/grad student". Gender was left out. Our M2 prompt replies with no genres when a description says nothing about taste, so for this test we [changed it](https://github.com/uic-cs544-f2026/project-team04/blob/dhwani/m3-cold-start/scripts/m3/prepare_throttled.py) to pick genres likely to suit that age and occupation. The Fairness section treats both as sensitive, so we see this as a short, measured test, not something to ship as is.
+
+**Enrollment.** We prepared 1,100 users, 553 in control and 547 in treatment, and all 547 got genres from gpt-oss-20b. Enrollment ran on December 11 from 5:40 to 11:40 AM Chicago time on model `5efea6c6`, with one restart of about a minute at 5:53. Because of the deadline, follow-up was 10 hours instead of the 24 we planned. One manual test request had no record in Kafka, so the analysis dropped it.
+
+**Results.** [X] control and [Y] treatment users were exposed. Hit rate: control [a]%, treatment [b]%, a difference of [d] points (95% CI [l, u]), Fisher p = [p].
+
+**What we learned.**
+* We had to choose users ahead of time, from the previous day's traffic, and most never came back. In one three-hour period only 32 of 3,679 new users made a second request. A model deployed at 4:24 AM Chicago time also learned 839 of our 1,100 users, which left 261 eligible.
+* So the test reached about [n] users, far short of the 1,200 per group we need. It can't show a difference either way.
+* Groq's free tier allows 8,000 tokens a minute and 1,000 requests a day. Our first run hit the limit within seconds, so we added pauses and retries.
+* A real test needs genres on a user's very first request. Calling the LLM live for about 20 new users a minute is over the free limit. But age and occupation only form a few hundred combinations, so genres could be computed once per combination and cached. That's cheap, and it also works for users we've never seen.
 
 ## Provenance
 
@@ -259,5 +269,7 @@ The check would miss an attack that built up slowly, stayed under 1%, or was alr
 ## Use of AI tools
 
 Krishna used Codex to help implement, test and document the local tools and to verify the November analyses.
+
+Dhwani used Claude to help debug the cold-start experiment scripts and draft the experiment section.
 
 > **TO ADD (everyone):** your own use of AI tools on this milestone.
