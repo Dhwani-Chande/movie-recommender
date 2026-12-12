@@ -8,15 +8,21 @@ We retrain with [`retrain.sh`](https://github.com/uic-cs544-f2026/project-team04
 
 In a [local rehearsal](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/switch_rehearsal_20261209.json) of one switch and one rollback, all 587 test requests were answered correctly in time (slowest: 422 ms). In Milestone 2, the same kind of update held requests for 44 seconds.
 
-> **TO ADD (Kaushik):** the three production updates, two of them in the last 72 hours. The first two models are trained and ready to deploy ([December 8](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/candidate_20261208.json), [December 10](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/candidate_20261210.json)).
->
-> | Update | Time (UTC) | Trained on data through | Model hash | Slowest request during switch |
-> | --- | --- | --- | --- | --- |
-> | 1 | | December 8, 14:00 | `d4b04946…` | |
-> | 2 | | December 10, 14:00 | `088a47ae…` | |
-> | 3 | | | | |
+**Production updates.** We made three updates on the VM, all within 72 hours of submitting. Each model was trained on newer data than the one before it ([records](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/updates_20261212.json)).
 
-**Availability.** In the 72 hours to December 12, 04:20 (10:20 PM Chicago time on December 11), we answered **99.94%** of the simulator's 1,982,318 requests correctly and on time, with at least one such answer in all 4,320 minutes. The 95th-percentile response time was 102 ms ([results](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/availability_20261212.json), [code](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/availability.py)). An earlier window, to December 10, 14:40, gave [99.93%](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/availability_20261210.json).
+| Update | Switched at (Chicago time) | Trained on data through (Chicago time) | Model hash | Failed requests | Slowest request |
+| --- | --- | --- | --- | ---: | ---: |
+| 1 | December 11, 4:25 AM | December 8, 8:00 AM | `5efea6c6…` | 7 of 1,715 | 604 ms |
+| 2 | December 11, 6:17 PM | December 10, 10:00 PM | `a8c03258…` | 15 of 3,710 | 608 ms |
+| 3 | December 11, 8:23 PM | December 11, 6:00 PM | `6cbdbfb4…` | 0 of 3,084 | 180 ms |
+
+The last two columns come from Kafka and cover one minute before each switch to five minutes after. The linked records use UTC, which is six hours ahead.
+
+The failures in updates 1 and 2 were 504 errors in the minutes after the switch. The likely cause is Python's garbage collector. Its first full pass over the loaded model paused a worker for about 1.3 seconds in our test, and Nginx gives up after 600 ms. [`gunicorn.conf.py`](https://github.com/uic-cs544-f2026/project-team04/blob/main/gunicorn.conf.py) now excludes the model from garbage collection. We have deployed twice since then, the [mitigation](#mitigation) and update 3, and no requests failed around either switch.
+
+Moving port 8082 from the Milestone 2 container to Nginx took the service down for about four seconds, and setting up the experiment on December 11 restarted the live container three times, for about a minute each. Both are included in the availability below.
+
+**Availability.** In the 72 hours to 10:20 PM Chicago time on December 11, we answered **99.94%** of the simulator's 1,982,318 requests correctly and on time, with at least one such answer in all 4,320 minutes. The 95th-percentile response time was 102 ms ([results](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/availability_20261212.json), [code](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/availability.py)). An earlier window, to December 10, 14:40, gave [99.93%](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/availability_20261210.json).
 
 ## Monitoring
 
@@ -35,19 +41,19 @@ In a [local rehearsal](https://github.com/uic-cs544-f2026/project-team04/blob/ma
 * **No new Kafka data for five minutes.** Without it we can't tell whether the service is up.
 * **The standby container stops responding.** The service is still up, but we could not roll back.
 
-Alerts currently appear as notifications on Sravya's computer.
+Alerts appear as notifications on Sravya's computer.
 
-**Access.** The dashboard runs on our VM at [http://131.193.32.34:18090](http://131.193.32.34:18090), with the raw numbers at [`/metrics.json`](http://131.193.32.34:18090/metrics.json). It reads Kafka through the course server. Until December 12 it ran on Sravya's computer, which is where the screenshots below come from.
+**Access.** The dashboard runs on our VM at [http://131.193.32.34:18090](http://131.193.32.34:18090), with the raw numbers at [`/metrics.json`](http://131.193.32.34:18090/metrics.json), and needs no login. It reads Kafka through the course server. Until late on December 11, Chicago time, it ran on Sravya's computer, which is where the screenshots below come from.
 
-**A real alert.** At 17:38 on December 10 the stale-data alert fired for real. The dashboard's feed kept dropping while Sravya's computer slept, and each time it resumed it re-read every message, including the later watch chunks it never uses, so it could not catch up. It stayed about a day behind until December 12, when we made the resumed feed skip those chunks too; it then caught up at about 80 times real time. The service itself was not affected (see Availability). The lesson is that the dashboard belongs on an always-on machine, not a laptop, so on December 12 we moved it to the VM, where it restarts on its own after a crash or reboot.
+**A real alert.** At 17:38 on December 10 the stale-data alert fired on its own. The dashboard's feed kept dropping while Sravya's computer slept, and each time it resumed it re-read every message, including the later watch chunks it never uses, so it could not catch up. It stayed about a day behind until the evening of December 11, Chicago time, when we made the resumed feed skip those chunks too; it then caught up at about 80 times real time. The service itself was not affected (see Availability). We then moved the dashboard to the VM, where it restarts on its own after a crash or reboot.
 
 ![Live dashboard, December 10](results/m3/monitor_live_20261210.png)
 
 The live dashboard on December 10. Request status shows the most drift (0.193), but it's an improvement: 2.7% of requests failed in the reference period, and almost none do now.
 
-![Live dashboard, December 12](results/m3/monitor_live_20261212.png)
+![Live dashboard, evening of December 11](results/m3/monitor_live_20261212.png)
 
-The same dashboard on December 12, after it caught up. Event kind now shows a large drift (3.2), but that comes from our fix, not from users: the feed now skips the later watch chunks that the reference period still counts. The LLM count is zero because the dashboard counts only the service's own LLM calls; the experiment's calls were made separately.
+The same dashboard at 8:18 PM Chicago time on December 11 (02:18 UTC in the image), after it caught up. Event kind now shows a large drift (3.2), because the feed now skips the later watch chunks that the reference period still counts. The LLM count is zero because the dashboard counts only the service's own LLM calls; the experiment's calls were made separately.
 
 ## Experiment
 
@@ -61,17 +67,19 @@ The same dashboard on December 12, after it caught up. Event kind now shows a la
 
 **No self descriptions.** The user API returns only age, occupation and gender, as the course staff confirmed.
 
-**What the treatment group used.** Each user's profile became one line, like "I am 24 years old and work as a college/grad student". Gender was left out. Our M2 prompt replies with no genres when a description says nothing about taste, so for this test we [changed it](https://github.com/uic-cs544-f2026/project-team04/blob/dhwani/m3-cold-start/scripts/m3/prepare_throttled.py) to pick genres likely to suit that age and occupation. The Fairness section treats both as sensitive, so we see this as a short, measured test, not something to ship as is.
+**What the treatment group used.** Each user's profile became one line, like "I am 24 years old and work as a college/grad student". Gender was left out. Our M2 prompt replies with no genres when a description says nothing about taste, so for this test we [changed it](https://github.com/uic-cs544-f2026/project-team04/blob/main/scripts/m3/prepare_throttled.py) to pick genres likely to suit that age and occupation. The Fairness section treats both as sensitive, so we used this prompt only for the experiment.
 
-**Enrollment.** We prepared 1,100 users, 553 in control and 547 in treatment, and all 547 got genres from gpt-oss-20b. Enrollment ran on December 11 from 5:40 to 11:40 AM Chicago time on model `5efea6c6`, with one restart of about a minute at 5:53. Because of the deadline, follow-up was 10 hours instead of the 24 we planned. One manual test request had no record in Kafka, so the analysis dropped it.
+**Enrollment.** We prepared 1,100 users, 553 in control and 547 in treatment, and all 547 got genres from gpt-oss-20b. Enrollment ran on December 11 from 5:40 to 11:40 AM Chicago time on model `5efea6c6`, with one restart of about a minute at 5:53. We shortened the follow-up from 24 hours to 10. One manual test request had no record in Kafka, so the analysis dropped it.
 
-**Results.** 6 control and 11 treatment users were exposed and scored. Hit rate: control 66.7% (4 of 6), treatment 81.8% (9 of 11), a difference of +15.2 points (95% CI −22.7 to 54.1), Fisher p = 0.58 ([result](https://github.com/uic-cs544-f2026/project-team04/blob/dhwani/m3-cold-start/results/m3/experiment_20261211.json)).
+**Results.** 6 control and 11 treatment users were exposed and scored. Hit rate: control 66.7% (4 of 6), treatment 81.8% (9 of 11), a difference of +15.2 points (95% CI −22.7 to 54.1), Fisher p = 0.58 ([result](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/experiment_20261211.json)).
+
+![Experiment result](results/m3/experiment_result_20261211.png)
 
 **What we learned.**
 * We had to choose users ahead of time, from the previous day's traffic, and most never came back. In one three-hour period only 32 of 3,679 new users made a second request. A model deployed at 4:24 AM Chicago time also learned 839 of our 1,100 users, which left 261 eligible.
-* So the test reached 17 users, far short of the 1,200 per group we need. It can't show a difference either way.
+* The test reached 17 users, and a five-point difference needs about 1,200 per group. The result is inconclusive.
 * Groq's free tier allows 8,000 tokens a minute and 1,000 requests a day. Our first run hit the limit within seconds, so we added pauses and retries.
-* A real test needs genres on a user's very first request. Calling the LLM live for about 20 new users a minute is over the free limit. But age and occupation only form a few hundred combinations, so genres could be computed once per combination and cached. That's cheap, and it also works for users we've never seen.
+* Genres have to be ready on a user's very first request. Calling the LLM live for about 20 new users a minute is over the free limit. Age and occupation form only a few hundred combinations, so computing genres once per combination would stay within it.
 
 ## Provenance
 
@@ -85,9 +93,15 @@ With provenance enabled, every recommendation gets an ID, returned in the `X-Rec
 
 We log hashes instead of user IDs and lists so the log does not expose what a person watches.
 
-**Example, from our [local rehearsal](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/provenance_rehearsal_20261209.json).** Recommendation `898961ec…` was served at 07:14:41 on December 9 by the model path. The log gives model `87e14529…` and manifest `f800cb73…`. The manifest gives training code fingerprint `d2ef226a…` and snapshot [`data-20261123`](https://github.com/uic-cs544-f2026/project-team04/releases/tag/data-20261123), whose newest training watch is from November 23, 19:36:57.
+**Example.** Recommendation `35b498fd…` was served in production at 10:26:00 UTC on December 11, which is 4:26 AM Chicago time. Looking up its ID in the log, and then the manifest the log entry points to, gives ([full trace](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/provenance_production_20261211.json)):
 
-> **TO ADD (Kaushik):** replace this with a recommendation from production. The rehearsal model was trained before its code was committed, so it has a fingerprint but no Git commit.
+| Question | Answer |
+| --- | --- |
+| Model | `5efea6c6…`, deployed in update 1. The list came from the user's own ranking, not the popularity fallback. |
+| Pipeline code | Commit [`376b13f`](https://github.com/uic-cs544-f2026/project-team04/commit/376b13f274f53e2eeff50a554517fe88e71b204d) |
+| Training data | Snapshot `data-20261208-1400Z`, training file `8551e560…`. Its newest watch is from December 8, 13:59:57. |
+
+Kafka keeps only seven days of messages, so this snapshot has no watches between November 23, 19:37 and December 4, 03:40.
 
 ## Incident response
 
@@ -111,10 +125,6 @@ Our [plan](https://github.com/uic-cs544-f2026/project-team04/blob/main/docs/m3/i
 ![Dashboard during the drill](results/m3/drill_alert_20261210.png)
 
 The alert took just over five minutes, as designed. We also [rehearsed losing the standby container](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/incident_rehearsal_20261209.json) on a local copy: the alert came within a second, and the live container kept answering.
-
-**A real outage.** Kafka shows our VM could not be reached from at least 13:39 on December 3 until 00:08 on December 4. Every request in that time failed. The live alerts were not running yet. Today, the 95% alert would have fired within about five minutes.
-
-> **TO ADD (Kaushik):** what caused the December 3 outage and how it was fixed.
 
 ## Fairness
 
@@ -222,7 +232,7 @@ We checked the first loop. We took the 20 movies watched by the most users on No
 
 **Giving more users their own list helped.** Our lists became much more varied once the newer model replaced the single shared list described under [Fairness](#fairness). What users watch first barely changed, so we see no sign that our lists are narrowing it.
 
-This does not prove the loop is harmless. Users may choose popular movies whatever we show, and we didn't show different lists at random to find out.
+These numbers don't separate the effect of our lists from users' own preference for popular movies.
 
 ## Security
 
@@ -266,9 +276,18 @@ The check would miss an attack that built up slowly, stayed under 1%, or was alr
 | Macro Recall@20 | 48.99% | 48.93% |
 | Correct recommendations | 508,141 | 507,468 |
 
-**Tradeoff.** The fix costs a little accuracy, 673 fewer correct recommendations (0.13%), for a 1.1-point drop in concentration. The effect is small because it changes one place out of 20. A stronger version would change more places and cost more accuracy. Latency should not change, as lists are computed before any request arrives.
+**Production result.** We deployed the fix at 6:50 PM Chicago time on December 11 ([record](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/updates_20261212.json)), on the same base model that was already live (update 2). We compared 30 minutes before and after, counting users who have their own list and giving each one hour to start a recommended movie ([before](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/mitigation_before_20261212.json), [after](https://github.com/uic-cs544-f2026/project-team04/blob/main/results/m3/mitigation_after_20261212.json)).
 
-> **TO ADD (Kaushik and Dhwani):** the deployment record, and before and after numbers from production for equal time periods on the same base model: share of places held by the top 20, hit rate, and p95 latency.
+| | Before (6:19–6:49 PM) | After (6:51–7:21 PM) |
+| --- | ---: | ---: |
+| Users | 17,501 | 16,941 |
+| Share of places held by the top 20 movies | 60.1% | 58.8% |
+| Hit rate within one hour | 49.7% | 49.4% |
+| 95th-percentile response time | 117 ms | 125 ms |
+
+The top 20 lost 1.3 points of their share, close to the offline result. The hit rate fell by 0.25 points (95% interval −1.3 to +0.8), which is too small to tell apart from chance. The response times also reflect the garbage collection fix, which went out in the same deployment. Any effect on the loop itself would only show after several rounds of retraining. The fix is still live as part of update 3.
+
+**Tradeoff.** The fix costs a little accuracy, 673 fewer correct recommendations (0.13%), for a 1.1-point drop in concentration. The effect is small because it changes one place out of 20. A stronger version would change more places and cost more accuracy. The fix adds no work at request time, because lists are computed before any request arrives.
 
 ## Use of AI tools
 
@@ -278,4 +297,4 @@ Dhwani used Claude to help debug the cold-start experiment scripts and draft the
 
 Sravya used an AI coding assistant to help write and run the data collection, availability, fairness and monitoring scripts and their tests, and to draft parts of this report.
 
-> **TO ADD (Kaushik):** your own use of AI tools on this milestone.
+Kaushik used Claude to train and deploy the three updates, find and fix the 504 errors, measure the mitigation in production, and draft those parts of this report.
