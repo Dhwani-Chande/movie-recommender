@@ -37,7 +37,9 @@ In a [local rehearsal](https://github.com/uic-cs544-f2026/project-team04/blob/ma
 
 Alerts currently appear as notifications on Sravya's computer.
 
-> **TO ADD (Sravya):** the TA's access link to the dashboard.
+**Access.** The dashboard runs on Sravya's computer and reads Kafka through the course server. We did not get it onto the VM in time, so there is no link the TA can open; the screenshot below shows it live.
+
+**A real alert.** At 17:38 on December 10 the stale-data alert fired for real. The dashboard's feed kept dropping while Sravya's computer slept, and each time it resumed it re-read every message, including the later watch chunks it never uses, so it could not catch up. It stayed about a day behind until December 12, when we made the resumed feed skip those chunks too; it then caught up at about 80 times real time. The service itself was not affected (see Availability). The lesson is that the dashboard belongs on an always-on machine, not a laptop.
 
 ![Live dashboard, December 10](results/m3/monitor_live_20261210.png)
 
@@ -270,4 +272,6 @@ Krishna used Codex to help implement, test and document the local tools and to v
 
 Dhwani used Claude to help debug the cold-start experiment scripts and draft the experiment section.
 
-> **TO ADD (everyone):** your own use of AI tools on this milestone.
+Sravya used an AI coding assistant to help write and run the data collection, availability, fairness and monitoring scripts and their tests, and to draft parts of this report.
+
+> **TO ADD (Kaushik):** your own use of AI tools on this milestone.
