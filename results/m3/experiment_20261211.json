@@ -1,0 +1,48 @@
+{
+  "arms": {
+    "control": {
+      "assigned": 6,
+      "scored": 6,
+      "hits": 4
+    },
+    "treatment": {
+      "assigned": 12,
+      "scored": 11,
+      "hits": 9
+    }
+  },
+  "outcome": "scored",
+  "control_hit_rate": 0.6666666666666666,
+  "treatment_hit_rate": 0.8181818181818182,
+  "difference_percentage_points": 15.15151515151516,
+  "difference_ci_95_percentage_points": [
+    -22.674715654563034,
+    54.070235274718584
+  ],
+  "fisher_two_sided_p": 0.584033613445378,
+  "odds_ratio_ci_95": [
+    0.11576450485085014,
+    40.240535416433424
+  ],
+  "experiment": "cold-start-m3",
+  "eligible_from_description_feed": {
+    "treatment": 547,
+    "control": 553
+  },
+  "match_quality": {
+    "control": {
+      "matched": 6,
+      "popularity_ranked": 6
+    },
+    "treatment": {
+      "unmatched": 1,
+      "matched": 11,
+      "genre_ranked": 11
+    }
+  },
+  "enrollment_utc": [
+    "2026-12-11T11:40:00+00:00",
+    "2026-12-11T17:40:00+00:00"
+  ],
+  "full_follow_up_at_utc": "2026-12-12T03:40:00Z"
+}
