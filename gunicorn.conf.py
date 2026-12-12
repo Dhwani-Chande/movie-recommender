@@ -19,3 +19,11 @@ capture_output = True
 control_socket_disable = True
 # Application logs record status/timing without user IDs or raw request paths.
 accesslog = None
+
+
+def when_ready(_server):
+    """Keep the preloaded model out of garbage collection, so a full pass cannot stall a worker."""
+    import gc
+
+    gc.collect()
+    gc.freeze()
