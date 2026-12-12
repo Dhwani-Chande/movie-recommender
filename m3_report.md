@@ -65,11 +65,11 @@ The same dashboard on December 12, after it caught up. Event kind now shows a la
 
 **Enrollment.** We prepared 1,100 users, 553 in control and 547 in treatment, and all 547 got genres from gpt-oss-20b. Enrollment ran on December 11 from 5:40 to 11:40 AM Chicago time on model `5efea6c6`, with one restart of about a minute at 5:53. Because of the deadline, follow-up was 10 hours instead of the 24 we planned. One manual test request had no record in Kafka, so the analysis dropped it.
 
-**Results.** [X] control and [Y] treatment users were exposed. Hit rate: control [a]%, treatment [b]%, a difference of [d] points (95% CI [l, u]), Fisher p = [p].
+**Results.** 6 control and 11 treatment users were exposed and scored. Hit rate: control 66.7% (4 of 6), treatment 81.8% (9 of 11), a difference of +15.2 points (95% CI −22.7 to 54.1), Fisher p = 0.58 ([result](https://github.com/uic-cs544-f2026/project-team04/blob/dhwani/m3-cold-start/results/m3/experiment_20261211.json)).
 
 **What we learned.**
 * We had to choose users ahead of time, from the previous day's traffic, and most never came back. In one three-hour period only 32 of 3,679 new users made a second request. A model deployed at 4:24 AM Chicago time also learned 839 of our 1,100 users, which left 261 eligible.
-* So the test reached about [n] users, far short of the 1,200 per group we need. It can't show a difference either way.
+* So the test reached 17 users, far short of the 1,200 per group we need. It can't show a difference either way.
 * Groq's free tier allows 8,000 tokens a minute and 1,000 requests a day. Our first run hit the limit within seconds, so we added pauses and retries.
 * A real test needs genres on a user's very first request. Calling the LLM live for about 20 new users a minute is over the free limit. But age and occupation only form a few hundred combinations, so genres could be computed once per combination and cached. That's cheap, and it also works for users we've never seen.
 
