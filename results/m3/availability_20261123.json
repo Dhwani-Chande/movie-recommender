@@ -1,0 +1,38 @@
+{
+  "scope": "Historical rehearsal ending at the November 23 snapshot cutoff",
+  "source": {
+    "release": "data-20261123",
+    "file": "requests.csv.gz",
+    "sha256": "082f1cf8fb01e227e3070bd93e66c8cdfbeb0ea056bc74ee9c7adc9e0d61970e"
+  },
+  "availability": {
+    "window_start_utc": "2026-11-20T19:36:58+00:00",
+    "submission_utc": "2026-11-23T19:36:58+00:00",
+    "deadline_ms_exclusive": 800,
+    "requests_in_window": 1451728,
+    "statuses": {
+      "0": 51964,
+      "200": 1399764
+    },
+    "outcomes": {
+      "timely_success": 1399696,
+      "over_deadline": 68,
+      "non_200": 51964,
+      "invalid_recommendations": 0,
+      "invalid_telemetry": 0
+    },
+    "fraction_of_attempts_timely": 0.9641585751600851,
+    "valid_200_latency_ms": {
+      "p95": 72.0,
+      "p99": 94.0
+    },
+    "minutes": {
+      "total": 4320,
+      "with_timely_success": 4307,
+      "with_attempts_without_timely_success": 13,
+      "without_observed_attempts": 0,
+      "fraction_with_timely_success": 0.9969907407407408
+    },
+    "request_rows_without_usable_time_in_input": 0
+  }
+}

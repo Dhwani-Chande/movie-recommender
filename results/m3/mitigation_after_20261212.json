@@ -1,0 +1,63 @@
+{
+  "inputs": {
+    "requests_file": "requests.csv.gz",
+    "requests_sha256": "d3c106dffebfbc2c5fb6120604b0491d2bc58cc0ae634f33e5e6eb79cf5031b0",
+    "watches_file": "watches.csv.gz",
+    "watches_sha256": "4f50a343cacd14a24bddb09239d638d74e704ed46edd15b4bda4eaa2d41ff938"
+  },
+  "reference": {
+    "start_utc": "2026-11-16T00:00:00Z",
+    "end_utc_exclusive": "2026-11-19T00:00:00Z",
+    "movie_ids": [
+      "the+shawshank+redemption+1994",
+      "inception+2010",
+      "interstellar+2014",
+      "the+lord+of+the+rings+the+fellowship+of+the+ring+2001",
+      "star+wars+1977",
+      "my+neighbor+totoro+1988",
+      "spirited+away+2001",
+      "the+dark+knight+2008",
+      "fight+club+1999",
+      "raiders+of+the+lost+ark+1981",
+      "the+matrix+1999",
+      "the+lord+of+the+rings+the+two+towers+2002",
+      "harry+potter+and+the+deathly+hallows+part+2+2011",
+      "the+godfather+1972",
+      "pulp+fiction+1994",
+      "forrest+gump+1994",
+      "the+lord+of+the+rings+the+return+of+the+king+2003",
+      "howls+moving+castle+2004",
+      "big+hero+6+2014",
+      "princess+mononoke+1997"
+    ]
+  },
+  "window": {
+    "start_utc": "2026-12-12T00:51:00Z",
+    "end_utc_exclusive": "2026-12-12T01:21:00Z",
+    "follow_up_hours": 1.0,
+    "cohort": "earliest valid status-200 list per user; unique warm audit match",
+    "model_sha256": "d11d9c5ddcc4da853b6c962e4bc3075428944e6e73597905bf466ac71e2f896f",
+    "coverage_check": "request telemetry present in each UTC hour through follow-up"
+  },
+  "selection": {
+    "status_counts": {
+      "200": 17659
+    },
+    "invalid_success_rows_considered_for_selection": 0,
+    "same_timestamp_ties_resolved": 0,
+    "outside_trusted_warm_release_or_unmatched": 683
+  },
+  "metrics": {
+    "users_with_valid_successful_response": 16941,
+    "recommended_slots": 338820,
+    "slots_in_fixed_popularity_head": 199071,
+    "head_slot_share": 0.587542057729768,
+    "distinct_recommended_titles": 1335,
+    "users_with_next_start_within_24h": 14311,
+    "next_starts_in_fixed_popularity_head": 7456,
+    "next_start_head_share": 0.5209978338341136,
+    "users_with_any_recommended_start_within_24h": 8376,
+    "first_response_24h_hit_rate": 0.494421816893926,
+    "first_response_p95_ms": 125.0
+  }
+}

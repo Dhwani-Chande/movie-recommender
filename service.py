@@ -11,11 +11,15 @@ import logging
 import os
 import re
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 from flask import Flask, Response, g, request
 
+from scripts.cold_start.rank import rank_for_genres
 from scripts.cold_start.store import ColdStartStore
+from scripts.m3.cohort import Cohort
+from scripts.m3.provenance import RecommendationAudit
 
 LOGGER = logging.getLogger(__name__)
 MAX_RECOMMENDATIONS = 20
@@ -63,8 +67,10 @@ def load_model(model_path: Path) -> tuple[dict, str]:
 
 def create_app(model_path: Path | str | None = None, cold_start: ColdStartStore | None = None) -> Flask:
     started = time.perf_counter()
-    path = Path(model_path) if model_path is not None else Path(os.environ.get("MODEL_PATH", DEFAULT_MODEL_PATH))
+    path = (Path(model_path) if model_path is not None else Path(os.environ.get("MODEL_PATH", DEFAULT_MODEL_PATH))).resolve()
     model, digest = load_model(path)
+    audit = RecommendationAudit.from_environment(path, digest)
+    cohort = Cohort.from_environment(audit, digest)
     recommendations = model["recommendations"]
     fallback = model["popular_movies"]
     limit = min(model.get("limit", MAX_RECOMMENDATIONS), MAX_RECOMMENDATIONS)
@@ -98,14 +104,27 @@ def create_app(model_path: Path | str | None = None, cold_start: ColdStartStore 
     def recommend(user_id: str) -> Response:
         if len(user_id) > 64 or re.fullmatch(r"[0-9]+", user_id) is None:
             return Response("invalid user ID\n", status=400, mimetype="text/plain")
+        experiment = None
         if user_id in recommendations:
             g.fallback = False
             result = recommendations[user_id]
         else:
-            personalized = cold_start.rank(user_id) if cold_start else None
+            choice = cohort.select(user_id, datetime.now(timezone.utc)) if cohort else None
+            if choice is None:
+                personalized = cold_start.rank(user_id) if cold_start else None
+            else:
+                arm, genres = choice
+                experiment = {"id": cohort.study, "cohort_sha256": cohort.digest, "arm": arm}
+                personalized = None
+                if arm == "treatment" and genres and cold_start is not None:
+                    personalized = rank_for_genres(genres, cold_start.catalog, fallback, limit=limit)
             g.fallback = "cold_start" if personalized else True
             result = personalized or fallback
-        return Response(",".join(result[:limit]), mimetype="text/plain")
+        response = Response(",".join(result[:limit]), mimetype="text/plain")
+        if audit:
+            ranking = "cold_start" if g.fallback == "cold_start" else "popularity" if g.fallback else "model"
+            response.headers["X-Recommendation-ID"] = audit.record(user_id, response.get_data(), ranking, experiment)
+        return response
 
     @app.get("/health")
     def health() -> Response:

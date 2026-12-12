@@ -1,0 +1,62 @@
+{
+  "inputs": {
+    "requests_file": "requests.csv.gz",
+    "requests_sha256": "082f1cf8fb01e227e3070bd93e66c8cdfbeb0ea056bc74ee9c7adc9e0d61970e",
+    "watches_file": "watches.csv.gz",
+    "watches_sha256": "bbb8741f4f32ad5d7be3ce969262a727996d7b0f083815b2cfca24be563064b1"
+  },
+  "reference": {
+    "start_utc": "2026-11-16T00:00:00Z",
+    "end_utc_exclusive": "2026-11-19T00:00:00Z",
+    "movie_ids": [
+      "the+shawshank+redemption+1994",
+      "inception+2010",
+      "interstellar+2014",
+      "the+lord+of+the+rings+the+fellowship+of+the+ring+2001",
+      "star+wars+1977",
+      "my+neighbor+totoro+1988",
+      "spirited+away+2001",
+      "the+dark+knight+2008",
+      "fight+club+1999",
+      "raiders+of+the+lost+ark+1981",
+      "the+matrix+1999",
+      "the+lord+of+the+rings+the+two+towers+2002",
+      "harry+potter+and+the+deathly+hallows+part+2+2011",
+      "the+godfather+1972",
+      "pulp+fiction+1994",
+      "forrest+gump+1994",
+      "the+lord+of+the+rings+the+return+of+the+king+2003",
+      "howls+moving+castle+2004",
+      "big+hero+6+2014",
+      "princess+mononoke+1997"
+    ]
+  },
+  "window": {
+    "start_utc": "2026-11-19T00:00:00Z",
+    "end_utc_exclusive": "2026-11-22T00:00:00Z",
+    "follow_up_hours": 24.0,
+    "cohort": "earliest valid status-200 list per user; all serving paths",
+    "coverage_check": "request telemetry present in each UTC hour through follow-up"
+  },
+  "selection": {
+    "status_counts": {
+      "200": 1355786,
+      "0": 43932
+    },
+    "invalid_success_rows_considered_for_selection": 0,
+    "same_timestamp_ties_resolved": 0
+  },
+  "metrics": {
+    "users_with_valid_successful_response": 477356,
+    "recommended_slots": 9547120,
+    "slots_in_fixed_popularity_head": 9466300,
+    "head_slot_share": 0.9915346198644198,
+    "distinct_recommended_titles": 62,
+    "users_with_next_start_within_24h": 398585,
+    "next_starts_in_fixed_popularity_head": 211541,
+    "next_start_head_share": 0.5307299572236788,
+    "users_with_any_recommended_start_within_24h": 257258,
+    "first_response_24h_hit_rate": 0.5389227327193961,
+    "first_response_p95_ms": 70.0
+  }
+}

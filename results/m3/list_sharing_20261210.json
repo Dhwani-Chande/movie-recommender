@@ -1,0 +1,47 @@
+{
+  "requests_sha256": "6364433d927913a99a1396cdaa027855e876c811f7916b68da65f512e489c345",
+  "days": {
+    "2026-12-04": {
+      "answers": 586608,
+      "most_common_list": 128338,
+      "share": 0.21877983252870742,
+      "distinct_lists": 148129
+    },
+    "2026-12-05": {
+      "answers": 610259,
+      "most_common_list": 141806,
+      "share": 0.2323701903617972,
+      "distinct_lists": 149688
+    },
+    "2026-12-06": {
+      "answers": 610817,
+      "most_common_list": 148958,
+      "share": 0.24386682099548637,
+      "distinct_lists": 148189
+    },
+    "2026-12-07": {
+      "answers": 624974,
+      "most_common_list": 158818,
+      "share": 0.25411937136584883,
+      "distinct_lists": 149049
+    },
+    "2026-12-08": {
+      "answers": 600598,
+      "most_common_list": 161030,
+      "share": 0.2681161109427604,
+      "distinct_lists": 137415
+    },
+    "2026-12-09": {
+      "answers": 639335,
+      "most_common_list": 177176,
+      "share": 0.27712545066358013,
+      "distinct_lists": 139257
+    },
+    "2026-12-10": {
+      "answers": 320621,
+      "most_common_list": 91591,
+      "share": 0.28566750150489206,
+      "distinct_lists": 87074
+    }
+  }
+}

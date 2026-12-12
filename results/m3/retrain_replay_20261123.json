@@ -1,0 +1,47 @@
+{
+  "scope": "Local retraining on the November 23 archive",
+  "manifest": {
+    "completed_at_utc": "2026-12-09T07:11:45.416795+00:00",
+    "pipeline": {
+      "git_commit": null,
+      "code_sha256": "ddaffe351ae7f1b526b8a14cd7c68f5595ce567cc8a39f28fe4db8f0cc766a58",
+      "files": {
+        "requirements.txt": "ecac00ed471af9771ba0fa5d76206988a13d8c78057a9e3164a17e97f51b3c2e",
+        "retrain.sh": "5806241c259561c938537155f53dbab5b8020ca5ae6ae9c8444fdf0c1edf1904",
+        "scripts/model_a/data.py": "522071e92f96b1f1acc777f7c22c82ba0754a1611cd789c4a9c6357235da1811",
+        "scripts/model_a/evaluate.py": "98ee326f6c861ef3a941ce9660c0ec8cc69a34fb00d4cf65c7f5146754094591",
+        "scripts/model_a/experiment.py": "a787e24eb919d6790c478a5739ec6e3263f47e2016e9bb9b002dd703aa9f8634",
+        "scripts/model_a/retrain.py": "38a06b267fc3f6c6f3c311d7d6a20c76b67a9b8539415e6a892450e107652756",
+        "scripts/model_a/save.py": "bcfe2522eaa769542733d9f7f72121fed208b5fe60b290799fa6548aa479b796",
+        "scripts/model_a/train.py": "7afb40ba589e3e2204b99ffcdd0c5fbb474ccdad92a6d21e130775b2237429c2",
+        "service.py": "14776af9f9804887a1edd30694f60cfdc8f7e31e1aca4c3bf98ffced9a82b577"
+      }
+    },
+    "snapshot_id": "data-20261123",
+    "inputs": {
+      "train": {
+        "file": "train_watches.csv.gz",
+        "sha256": "ad8ef532dd034adc9cfc27c009f4e07a5bbc25422627a6854277f068c7c82347",
+        "latest_first_watch_utc": "2026-11-23T19:36:57+00:00"
+      },
+      "test": {
+        "file": "test_watches.csv.gz",
+        "sha256": "090da97c4cc4fd2813d0d071ffe733842fd115bad0f2bc3d20e0bb6312b0f995",
+        "latest_first_watch_utc": "2026-11-23T19:36:58+00:00"
+      }
+    },
+    "model": {
+      "file": "model_a.json.gz",
+      "bytes": 16299025,
+      "sha256": "18526d003bdaf585160fa7ef5ba9cbff16638741abda5a7c6d17899d0da4351a"
+    },
+    "metrics_file": "metrics.json"
+  },
+  "metrics": {
+    "users_evaluated": 555599,
+    "relevant_user_movies": 1141109,
+    "hits": 508141,
+    "macro_recall_at_20": 0.4899235672626994,
+    "micro_recall_at_20": 0.44530452393242015
+  }
+}
