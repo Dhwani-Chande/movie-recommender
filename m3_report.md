@@ -45,6 +45,10 @@ Alerts currently appear as notifications on Sravya's computer.
 
 The live dashboard on December 10. Request status shows the most drift (0.193), but it's an improvement: 2.7% of requests failed in the reference period, and almost none do now.
 
+![Live dashboard, December 12](results/m3/monitor_live_20261212.png)
+
+The same dashboard on December 12, after it caught up. Event kind now shows a large drift (3.2), but that comes from our fix, not from users: the feed now skips the later watch chunks that the reference period still counts. The LLM count is zero because the dashboard counts only the service's own LLM calls; the experiment's calls were made separately.
+
 ## Experiment
 
 **Question.** Does our cold-start solution recommend better movies to new users than the popularity list?
